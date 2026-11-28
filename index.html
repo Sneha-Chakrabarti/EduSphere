@@ -931,7 +931,7 @@ body.preview-mode { padding-bottom: 64px; }
 
   <div class="wl-sec">
     <h2 class="wl-rv">What you can study.</h2>
-    <div class="wl-study wl-rv"><span>Tripura TET I and II</span><span>STPGT Physics</span><span>STGT</span><span>CBSE Class 9-12</span></div>
+    <div class="wl-study wl-rv"><span>Tripura TET I and II</span><span>STPGT Physics</span><span>STGT</span><span>CUET</span><span>CBSE Class 9-12</span></div>
   </div>
 
   <div class="wl-sec">
@@ -1225,6 +1225,7 @@ function copyText(t, btn) {
       <button class="hub-btn" onclick="openCategory('cbse')"><span class="hub-icon">📚</span><span class="hub-title">CBSE Class 9-12</span><span class="hub-sub">Science and Social Science, Classes IX to XII</span></button>
       <button class="hub-btn" onclick="openCategory('stpgt')"><span class="hub-icon">🎓</span><span class="hub-title">STPGT</span><span class="hub-sub">Selection Test for Post Graduate Teachers</span></button>
       <button class="hub-btn" onclick="openCategory('stgt')"><span class="hub-icon">🎓</span><span class="hub-title">STGT</span><span class="hub-sub">Selection Test for Graduate Teachers</span></button>
+      <button class="hub-btn" onclick="openCategory('cuet')"><span class="hub-icon">🎯</span><span class="hub-title">CUET UG and PG</span><span class="hub-sub">Physics, Chemistry, Biology and Math</span></button>
       <button class="hub-btn" onclick="openJunior(false)"><span class="hub-icon">🦜</span><span class="hub-title">Junior Classes 1 to 5</span><span class="hub-sub">Play and Learn games and quizzes, with a parents overview</span></button>
     </div>
   </div>
@@ -2194,7 +2195,7 @@ function copyText(t, btn) {
   function money(n) { return '₹' + n.toFixed(2); }
 
   // ── Catalogue categories ──
-  const CAT_TITLES = { cbse: 'CBSE', tet: 'TET I and TET II Study Materials', science: 'CBSE Class 9-12 Science', sst: 'CBSE SST Class 9-10', stpgt: 'STPGT', stgt: 'STGT' };
+  const CAT_TITLES = { cbse: 'CBSE', tet: 'TET I and TET II Study Materials', science: 'CBSE Class 9-12 Science', sst: 'CBSE SST Class 9-10', stpgt: 'STPGT', stgt: 'STGT', cuet: 'CUET' };
   const CAT_OF = {
     'TET Paper I: Complete Notes': 'tet',
     'TET Paper II: Complete Notes': 'tet',
@@ -2487,8 +2488,9 @@ function copyText(t, btn) {
         return String(it.subj).startsWith('combo') && !String(e.subj).startsWith('combo') && TET[it.tet].combos[+it.subj.slice(5)].subjects.includes(e.subj);
       }
       if (e.stgt) return it.stgt === e.stgt && it.level === e.level;
+      if (e.cuet) return it.cuet === e.cuet && it.level === e.level;
       if (e.stpgt) return it.stpgt === e.stpgt && it.level === e.level;
-      if (it.title || it.tet || it.stpgt || it.stgt) return false;
+      if (it.title || it.tet || it.stpgt || it.stgt || it.cuet) return false;
       if (it.courseId !== e.courseId || it.level !== e.level) return false;
       if (it.ch === 'all') return true;
       if (e.ch === 'all') return false;
@@ -2504,6 +2506,11 @@ function copyText(t, btn) {
       if (it.stgt) {
         const k = 'stgt|' + it.stgt + '|' + it.level;
         if (!seen.has(k)) { seen.add(k); out.push({ stgt: it.stgt, level: it.level }); }
+        return;
+      }
+      if (it.cuet) {
+        const k = 'cuet|' + it.cuet + '|' + it.level;
+        if (!seen.has(k)) { seen.add(k); out.push({ cuet: it.cuet, level: it.level }); }
         return;
       }
       if (it.stpgt) {
@@ -2533,9 +2540,9 @@ function copyText(t, btn) {
     const g = {};
     const order = [];
     expandOwned(sid).forEach(it => {
-      const k = it.title ? 't|' + it.title : it.stgt ? 'stgt|' + it.stgt + '|' + it.level : it.stpgt ? 'stpgt|' + it.stpgt + '|' + it.level : it.tet ? 'tet|' + it.tet + '|' + it.slab : it.courseId + '|' + it.level;
-      if (!g[k]) { g[k] = it.title ? { title: it.title } : it.stgt ? { stgt: it.stgt, level: it.level } : it.stpgt ? { stpgt: it.stpgt, level: it.level } : it.tet ? { tet: it.tet, slab: it.slab, subs: [] } : { courseId: it.courseId, level: it.level, chs: [] }; order.push(k); }
-      if (it.tet) g[k].subs.push(it.subj); else if (!it.title && !it.stpgt && !it.stgt) g[k].chs.push(it.ch);
+      const k = it.title ? 't|' + it.title : it.cuet ? 'cuet|' + it.cuet + '|' + it.level : it.stgt ? 'stgt|' + it.stgt + '|' + it.level : it.stpgt ? 'stpgt|' + it.stpgt + '|' + it.level : it.tet ? 'tet|' + it.tet + '|' + it.slab : it.courseId + '|' + it.level;
+      if (!g[k]) { g[k] = it.title ? { title: it.title } : it.cuet ? { cuet: it.cuet, level: it.level } : it.stgt ? { stgt: it.stgt, level: it.level } : it.stpgt ? { stpgt: it.stpgt, level: it.level } : it.tet ? { tet: it.tet, slab: it.slab, subs: [] } : { courseId: it.courseId, level: it.level, chs: [] }; order.push(k); }
+      if (it.tet) g[k].subs.push(it.subj); else if (!it.title && !it.stpgt && !it.stgt && !it.cuet) g[k].chs.push(it.ch);
     });
     return order.map(k => g[k]);
   }
@@ -2835,10 +2842,10 @@ function copyText(t, btn) {
   }
 
   // Student dashboard: Purchases / Activity
-  function groupName(g) { return g.title ? g.title : g.stgt ? stgtName(g.stgt, g.level) : g.stpgt ? 'STPGT ' + STPGT.subjects[g.stpgt].name + ' (' + STPGT.subjects[g.stpgt].levels[g.level].name + ' course)' : g.tet ? 'Tripura TET ' + g.tet + ' (' + SLABS[g.slab] + ')' : classTitle(COURSES[g.courseId]) + ' (' + LEVELS[g.level] + ')'; }
+  function groupName(g) { return g.title ? g.title : g.cuet ? cuetName(g.cuet, g.level) : g.stgt ? stgtName(g.stgt, g.level) : g.stpgt ? 'STPGT ' + STPGT.subjects[g.stpgt].name + ' (' + STPGT.subjects[g.stpgt].levels[g.level].name + ' course)' : g.tet ? 'Tripura TET ' + g.tet + ' (' + SLABS[g.slab] + ')' : classTitle(COURSES[g.courseId]) + ' (' + LEVELS[g.level] + ')'; }
   function groupSummary(g) {
     if (g.title) return 'Study material';
-    if (g.stgt) return 'Answers & Explanations';
+    if (g.stgt || g.cuet) return 'Answers & Explanations';
     if (g.stpgt) { const m = STPGT.subjects[g.stpgt].levels[g.level].mcq; return (m ? m + ' MCQs with ' : '') + 'Answers & Explanations'; }
     if (g.tet) return g.subs.join(', ');
     const c = COURSES[g.courseId];
@@ -2863,11 +2870,11 @@ function copyText(t, btn) {
     }
     const empty = '<p style="color:var(--text-muted);font-size:13px">No purchased material yet. Open the catalogue to get started.</p>';
     document.querySelector('#dash-home .materials-list').innerHTML = groups.length ? groups.slice(-4).reverse().map(g => {
-      const open = g.title ? `data-t="${esc(g.title)}" onclick="openViewer(this.dataset.t)"` : g.stgt ? `onclick="openStgt('${g.stgt}',${g.level})"` : g.stpgt ? `onclick="openStpgt('${g.stpgt}',${g.level})"` : g.tet ? `data-tet="${g.tet}" data-slab="${g.slab}" data-subj="${esc(g.subs[0])}" onclick="openTet(this.dataset.tet, +this.dataset.slab, this.dataset.subj)"` : `onclick="openChapter('${g.courseId}',${g.level},${g.chs[0]})"`;
+      const open = g.title ? `data-t="${esc(g.title)}" onclick="openViewer(this.dataset.t)"` : g.cuet ? `onclick="openCuet('${g.cuet}',${g.level})"` : g.stgt ? `onclick="openStgt('${g.stgt}',${g.level})"` : g.stpgt ? `onclick="openStpgt('${g.stpgt}',${g.level})"` : g.tet ? `data-tet="${g.tet}" data-slab="${g.slab}" data-subj="${esc(g.subs[0])}" onclick="openTet(this.dataset.tet, +this.dataset.slab, this.dataset.subj)"` : `onclick="openChapter('${g.courseId}',${g.level},${g.chs[0]})"`;
       return `<div class="dash-material-card" ${open}><div class="pdf-icon">📕</div><div><h4>${esc(groupName(g))}</h4><p>${esc(groupSummary(g))}</p><span class="open-btn">Open Viewer ▶</span></div></div>`;
     }).join('') : empty;
     document.querySelector('#dash-materials .materials-list').innerHTML = groups.length ? groups.map(g => {
-      const btns = g.title ? `<button class="btn btn-secondary btn-sm" data-t="${esc(g.title)}" onclick="openViewer(this.dataset.t)">Open</button>` : g.stgt ? `<button class="btn btn-secondary btn-sm" onclick="openStgt('${g.stgt}',${g.level})">Open</button>` : g.stpgt ? `<button class="btn btn-secondary btn-sm" onclick="openStpgt('${g.stpgt}',${g.level})">Open</button>` : g.tet ? g.subs.map(s => `<button class="btn btn-secondary btn-sm" data-tet="${g.tet}" data-slab="${g.slab}" data-subj="${esc(s)}" onclick="openTet(this.dataset.tet, +this.dataset.slab, this.dataset.subj)">${esc(s)}</button>`).join('') : g.chs.map(ch => `<button class="btn btn-secondary btn-sm" onclick="openChapter('${g.courseId}',${g.level},${ch})">Chapter ${ch}</button>`).join('');
+      const btns = g.title ? `<button class="btn btn-secondary btn-sm" data-t="${esc(g.title)}" onclick="openViewer(this.dataset.t)">Open</button>` : g.cuet ? `<button class="btn btn-secondary btn-sm" onclick="openCuet('${g.cuet}',${g.level})">Open</button>` : g.stgt ? `<button class="btn btn-secondary btn-sm" onclick="openStgt('${g.stgt}',${g.level})">Open</button>` : g.stpgt ? `<button class="btn btn-secondary btn-sm" onclick="openStpgt('${g.stpgt}',${g.level})">Open</button>` : g.tet ? g.subs.map(s => `<button class="btn btn-secondary btn-sm" data-tet="${g.tet}" data-slab="${g.slab}" data-subj="${esc(s)}" onclick="openTet(this.dataset.tet, +this.dataset.slab, this.dataset.subj)">${esc(s)}</button>`).join('') : g.chs.map(ch => `<button class="btn btn-secondary btn-sm" onclick="openChapter('${g.courseId}',${g.level},${ch})">Chapter ${ch}</button>`).join('');
       return `<div class="card card-p"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap"><div><h4 style="font-size:14px">${esc(groupName(g))}</h4><p style="font-size:12px;color:var(--text-muted)">${esc(groupSummary(g))}</p></div><span class="badge badge-green">Active</span></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">${btns}</div></div>`;
     }).join('') : empty;
     const badge = s => s === 'Paid' ? '<span class="badge badge-green">Paid</span>' : s === 'Rejected' ? '<span class="badge badge-red">Rejected</span>' : '<span class="badge badge-orange">Awaiting verification</span>';
@@ -2911,6 +2918,11 @@ function copyText(t, btn) {
     const S = {};
     S['STPGT'] = { head: ['Subject', 'Course levels and fees', 'Actions'], rows: Object.keys(STPGT.subjects).map(id => { const s = STPGT.subjects[id]; return [`<strong>${s.name}</strong>`, s.levels.map(l => l.name + ' ' + inr(l.fee)).join(', '), up('STPGT ' + s.name)]; }) };
     S['STGT'] = { head: ['Group', 'Course', 'Levels and fees', 'Uploaded', 'Actions'], rows: [] };
+    S['CUET'] = { head: ['Test', 'Subject', 'Levels and fees', 'Uploaded', 'Actions'], rows: [] };
+    if (typeof CUET !== 'undefined') Object.keys(CUET.tests).forEach(t => {
+      const T = CUET.tests[t];
+      CUET.subjects.forEach(s => S['CUET'].rows.push([T.name, '<strong>' + s[1] + '</strong>', CUET.levels.map((l, i) => l + ' ' + inr(T.fees[i])).join(', '), CUET.levels.filter((l, i) => CUET_PDF[t + '/' + s[0] + '/' + i]).length + ' of 5', up(T.name + ' ' + s[1])]));
+    });
     // STGT is defined by a later script, so this is skipped on the very first call at page load.
     if (typeof STGT !== 'undefined') Object.keys(STGT.groups).forEach(g => {
       const G = STGT.groups[g];
@@ -3190,6 +3202,7 @@ function copyText(t, btn) {
 
   // ── Overview ──
   function catOfItem(it) {
+    if (it.cuet) return 'CUET';
     if (it.stgt) return 'STGT';
     if (it.stpgt) return 'STPGT';
     if (it.tet) return 'Tripura TET';
@@ -3844,6 +3857,74 @@ function copyText(t, btn) {
     }
     __browseBackCbse();
   };
+</script>
+<style id="cuetCss">
+  .cuet-lv{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+</style>
+<script id="cuetJs">
+  // ── CUET UG and CUET PG: Physics, Chemistry, Biology, Math. Five levels each. Fees are per subject. ──
+  // Entitlement: { cuet: 'ug/physics', level: i }. File path: cuet/<ug|pg>/<subject>/<level>.
+  const CUET = {
+    levels: ['Short', 'Medium', 'Expanded', 'Full', 'Advanced'],
+    subjects: [['physics', 'Physics'], ['chemistry', 'Chemistry'], ['biology', 'Biology'], ['math', 'Math']],
+    tests: {
+      ug: { name: 'CUET UG', fees: [999, 1999, 2999, 3999, 4999] },
+      pg: { name: 'CUET PG', fees: [1499, 2999, 4499, 5999, 7499] }
+    }
+  };
+  // Key 'ug/physics/2' -> { pages, mcq }. Filled from the materials table on the live site. Sample entries are for the demo only.
+  const CUET_PDF = { 'ug/physics/0': { pages: 80 }, 'ug/physics/1': { pages: 160 } };
+  function cuetSubjName(sid) { const s = CUET.subjects.filter(x => x[0] === sid)[0]; return s ? s[1] : sid; }
+  function cuetName(key, lvl) { const p = key.split('/'); return CUET.tests[p[0]].name + ' ' + cuetSubjName(p[1]) + ' (' + CUET.levels[lvl] + ' Course)'; }
+  function cuetItem(key, lvl) { return { name: cuetName(key, lvl), price: CUET.tests[key.split('/')[0]].fees[lvl], entitle: [{ cuet: key, level: lvl }] }; }
+  function cuetKey() { return browse.test + '/' + browse.sid; }
+  function addCuet() { pushCart(cuetItem(cuetKey(), browse.level)); renderBrowse(); }
+  function buyCuet() { checkoutFromCart = false; renderCheckout([cuetItem(cuetKey(), browse.level)]); }
+  function openCuet(key, lvl) {
+    const title = cuetName(key, lvl), info = CUET_PDF[key + '/' + lvl];
+    showViewer(title, `<h2>${esc(title)}</h2><p>On the live site the PDF${info && info.pages ? ' (' + info.pages + ' pages)' : ''} opens here, page by page, through the secure viewer.</p>`);
+    totalPages = (info && info.pages) || 1;
+    updatePageNum();
+  }
+  function pickCuetTest(t) { browse.test = t; browse.sid = CUET.subjects[0][0]; browse.level = 0; renderBrowse(); window.scrollTo(0, 0); }
+  function pickCuetSubj(sid) { browse.sid = sid; browse.level = 0; renderBrowse(); }
+  function setCuetLevel(i) { browse.level = i; renderBrowse(); }
+  function renderCuet() {
+    const el = document.getElementById('browseBody');
+    const T = browse.test ? CUET.tests[browse.test] : null;
+    const crumbs = ['CUET'];
+    if (T) crumbs.push(T.name, cuetSubjName(browse.sid));
+    let html = `<div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap"><button class="btn btn-secondary btn-sm" onclick="browseBack()">← Back</button><strong style="font-size:15px">${esc(crumbs.join(' / '))}</strong></div>`;
+    if (!T) {
+      html += `<h2 style="font-size:24px;font-weight:700;margin-bottom:6px">CUET: choose your test</h2><p style="color:var(--text-muted);margin-bottom:20px">Common University Entrance Test. Subject-wise courses in five levels.</p><div class="class-grid">` +
+        Object.keys(CUET.tests).map(t => `<button class="class-tile" onclick="pickCuetTest('${t}')"><span class="ct-title">${CUET.tests[t].name}</span><span class="ct-sub">${CUET.subjects.map(s => s[1]).join(', ')}</span></button>`).join('') + '</div>';
+    } else {
+      const key = cuetKey(), lv = browse.level, nm = cuetSubjName(browse.sid);
+      html += '<div class="stgt-tabs">' + CUET.subjects.map(s => `<button class="stgt-tab ${s[0] === browse.sid ? 'on' : ''}" onclick="pickCuetSubj('${s[0]}')">${s[1]}</button>`).join('') + '</div>';
+      html += `<h2 style="font-size:24px;font-weight:700;margin:16px 0 4px">${esc(T.name + ' ' + nm)}</h2><p style="color:var(--text-muted);font-size:13px">Choose a course level.</p>`;
+      html += '<div class="level-grid cuet-lv">' + CUET.levels.map((x, i) => {
+        const info = CUET_PDF[key + '/' + i];
+        return `<div class="level-card ${i === lv ? 'sel' : ''}" onclick="setCuetLevel(${i})"><div class="lv-name">${x} course</div><div class="lv-price">${inr(T.fees[i])}</div><div class="lv-pat">${esc(T.name + ' ' + nm)}</div>${info ? (info.pages ? `<div style="font-size:12px;margin-top:8px;color:var(--text-muted)">${info.pages} pages</div>` : '') : SOON_TAG}</div>`;
+      }).join('') + '</div>';
+      const info = CUET_PDF[key + '/' + lv], owned = entOwned({ cuet: key, level: lv });
+      html += `<div class="whole-box"><div style="flex:1;min-width:200px"><div style="font-weight:700">${esc(T.name + ' ' + nm)}, ${CUET.levels[lv]} course: ${inr(T.fees[lv])}</div><div style="font-size:12px;color:var(--text-muted)">${info ? (info.pages ? info.pages + ' pages' : 'Available') : 'Not uploaded yet'}</div></div>` +
+        (!info ? SOON : owned ? `<span class="badge badge-green">Purchased</span><button class="btn btn-secondary btn-sm" onclick="openCuet('${key}',${lv})">Open</button>` : `<button class="btn btn-secondary btn-sm" onclick="addCuet()">Add to Cart</button><button class="btn btn-primary btn-sm" onclick="buyCuet()">Buy Now</button>`) + '</div>';
+    }
+    el.innerHTML = html;
+  }
+  const __renderBrowseCuet = renderBrowse;
+  renderBrowse = function () { if (browse.cat === 'cuet') { renderCuet(); return; } __renderBrowseCuet(); };
+  const __browseBackCuet = browseBack;
+  browseBack = function () {
+    if (browse.cat === 'cuet') {
+      if (browse.test) { browse.test = null; browse.sid = null; browse.level = 0; renderBrowse(); }
+      else showScreen('home');
+      return;
+    }
+    __browseBackCuet();
+  };
+  // The admin Materials table is first drawn before this script runs, so draw it again now.
+  try { renderAdminMaterials(); } catch (e) {}
 </script>
 <script id="kidsJs">
 (function () {
@@ -6317,6 +6398,7 @@ function copyText(t, btn) {
       var out = [];
       try { Object.keys(STPGT.subjects).forEach(function (id) { STPGT.subjects[id].levels.forEach(function (l, i) { out.push({ stpgt: id, level: i }); }); }); } catch (e) {}
       try { Object.keys(STGT_PDF).forEach(function (k) { var p = k.split("/"); out.push({ stgt: p[0] + "/" + p[1], level: +p[2] }); }); } catch (e) {}
+      try { Object.keys(CUET_PDF).forEach(function (k) { var p = k.split("/"); out.push({ cuet: p[0] + "/" + p[1], level: +p[2] }); }); } catch (e) {}
       try { Object.keys(SUBJ_PDF).forEach(function (k) { var p = k.split("|"); out.push({ tet: p[0], slab: +p[2], subj: p[1] }); }); } catch (e) {}
       try {
         Object.keys(CBSE_PDF).forEach(function (k) {
