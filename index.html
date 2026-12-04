@@ -2385,7 +2385,7 @@ function copyText(t, btn) {
     '10-sci':  { cls: 'X',   name: 'Science',        cat: 'science', n: 13, per: [400, 500, 550], whole: [4500, 5500, 6500] },
     '9-sci':   { cls: 'IX',  name: 'Science',        cat: 'science', n: 13, per: [350, 400, 450], whole: [4000, 4500, 5000] },
     '10-sst':  { cls: 'X',   name: 'Social Science', cat: 'sst',     n: 22, per: [300, 400, 450], whole: [5500, 7500, 8500] },
-    '9-sst':   { cls: 'IX',  name: 'Social Science', cat: 'sst',     n: 24, per: [300, 350, 400], whole: [4000, 4500, 5000] }
+    '9-sst':   { cls: 'IX',  name: 'Social Science', cat: 'sst',     n: 15, per: [300, 350, 400], whole: [4000, 4500, 5000] }
   };
 
   const COMP_DESC = { MCQ: 'multiple choice questions', VSA: 'very short answer questions', SA: 'short answer questions', CBQ: 'case-based questions', LA: 'long answer questions', Notes: 'chapter-wise comprehensive notes' };
@@ -3751,13 +3751,11 @@ function copyText(t, btn) {
       'Manufacturing Industries', 'Lifeline of National Economy', 'Resources & Development', 'Forest & Wildlife Resources', 'Water Resource', 'Agriculture', 'Minerals & Energy Resources',
       'Power Sharing', 'Federalism', 'Gender, Religion & Caste', 'Political Parties', 'Outcomes of Democracy',
       'Development', 'Sectors of Indian Economy', 'Money & Credit', 'Globalisation & the Indian Economy', 'Consumer Rights'],
-    '9-sst': ['The French Revolution', 'Socialism in Europe and the Russian Revolution', 'Nazism and the Rise of Hitler', 'Forest Society and Colonialism', 'Pastoralists in the Modern World', 'Peasants and Farmers', 'History and Sport: The Story of Cricket', 'Clothing: A Social History',
-      'Democracy in the Contemporary World', 'What is Democracy? Why Democracy?', 'Constitutional Design', 'Electoral Politics', 'Working of Institutions', 'Democratic Rights',
-      'The Story of Village Palampur', 'People as Resource', 'Poverty as a Challenge', 'Food Security in India',
-      'India: Size and Location', 'Physical Features of India', 'Drainage', 'Climate', 'Natural Vegetation and Wildlife', 'Population']
+    '9-sst': ['Understanding of Social Science', 'Shaping the Earth Surface', 'Atmosphere & Climate', 'Early Humans and Beginning of Civilisation', 'State & Society', 'Democracy', 'Elections',
+      'Building Blocks in Economics', 'The Price Puzzle: What Drives the Market', 'Oceans & Life', 'Life on Earth', 'Resistance & Resilience', 'Governance & Public Authority', 'Managing Your Personal Finance', 'From Ideas to Startups']
   };
   // Social Science chapters are grouped by subject. [heading, number of chapters]
-  const CB_SECTIONS = { '10-sst': [['History', 5], ['Geography', 7], ['Political Science', 5], ['Economics', 5]], '9-sst': [['History', 8], ['Political Science', 6], ['Economics', 4], ['Geography', 6]] };
+  const CB_SECTIONS = { '10-sst': [['History', 5], ['Geography', 7], ['Political Science', 5], ['Economics', 5]] };
   // Question counts per chapter and level [MCQ, VSA, SA, case based, LA]. Add a chapter here when its counts are known.
   const CB_COUNTS = { '12-phy': { 1: [[100, 100, 100, 75, 50], [200, 150, 100, 75, 50], [300, 150, 100, 75, 50]] } };
   const CB_MARKS = { MCQ: '1 mark MCQ', VSA: '2 mark VSA', SA: '3 mark SA', CBQ: '4 mark case based', LA: '5 mark LA' };
