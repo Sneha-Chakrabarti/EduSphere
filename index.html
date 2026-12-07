@@ -2554,7 +2554,7 @@ function copyText(t, btn) {
   }
   function wholeItem(id, lvl) {
     const c = COURSES[id];
-    return { name: classTitle(c) + ' (' + LEVELS[lvl] + '), Whole course', price: c.whole[lvl], entitle: [{ courseId: id, level: lvl, ch: 'all' }] };
+    return { name: classTitle(c) + ' (' + LEVELS[lvl] + '), Whole subject', price: c.whole[lvl], entitle: [{ courseId: id, level: lvl, ch: 'all' }] };
   }
 
   function pushCart(item) {
@@ -2933,7 +2933,7 @@ function copyText(t, btn) {
     ['I', 'II'].forEach(p => {
       S['TET ' + p] = { head: ['Subject or combo', 'Fees (Short / Intermediate / Expanded / Full)', 'Actions'], rows: TET[p].subjects.concat(TET[p].combos.map(c => [c.name, c.fees])).map(s => [`<strong>${esc(s[0])}</strong>`, s[1].map(inr).join(' / '), up('Tripura TET ' + p)]) };
     });
-    S['CBSE'] = { head: ['Class', 'Subject', 'Chapters', 'Per chapter (S / M / F)', 'Whole course (S / M / F)', 'Actions'], rows: Object.keys(COURSES).map(id => { const c = COURSES[id]; return ['Class ' + c.cls, `<strong>${c.name}</strong>`, c.n, c.per.map(inr).join(' / '), c.whole.map(inr).join(' / '), up('Class ' + c.cls + ' ' + c.name)]; }) };
+    S['CBSE'] = { head: ['Class', 'Subject', 'Chapter Wise: chapters, per chapter (S / M / F)', 'Whole Subject (S / M / F)', 'Other folders', 'Actions'], rows: Object.keys(COURSES).map(id => { const c = COURSES[id]; return ['Class ' + c.cls, `<strong>${c.name}</strong>`, c.n + ' chapters: ' + c.per.map(inr).join(' / '), c.whole.map(inr).join(' / '), 'Syllabus 2026-27' + ((c.cls === 'X' || c.cls === 'XII') ? ', Previous years\' papers' : '') + ' (free)', up('Class ' + c.cls + ' ' + c.name)]; }) };
     const names = Object.keys(S);
     if (!S[adminMatExam]) adminMatExam = names[0];
     const cur = S[adminMatExam];
@@ -3570,6 +3570,9 @@ function copyText(t, btn) {
   // To publish a section, add its PDF entry to SUBJ_PDF, COMBO_PDF or CBSE_PDF; the label then disappears by itself.
   // CBSE_PDF key: courseId|levelIndex, value 'all' or an array of chapter numbers. Nothing is uploaded yet.
   const CBSE_PDF = {};
+  // Whole Subject files, key courseId|levelIndex. Syllabus and previous-year papers, key courseId|syllabus or courseId|pyq.
+  const CBSE_WHOLE = {};
+  const CBSE_DOCS = {};
   const SOON = '<span class="badge badge-gray">Coming soon</span>';
   const SOON_TAG = '<div style="font-size:11px;font-weight:700;color:var(--warning);margin-top:8px">Coming soon</div>';
   const hasKey = (map, prefix) => Object.keys(map).some(k => k.indexOf(prefix) === 0);
@@ -3769,7 +3772,9 @@ function copyText(t, btn) {
     });
   }
   const CB_STREAMS = [['sci', 'Science'], ['arts', 'Arts'], ['com', 'Commerce']];
-  function cbHas(id, lvl) { return lvl == null ? hasKey(CBSE_PDF, id + '|') : !!CBSE_PDF[id + '|' + lvl]; }
+  function cbHas(id, lvl) { return lvl == null ? (hasKey(CBSE_PDF, id + '|') || hasKey(CBSE_WHOLE, id + '|') || hasKey(CBSE_DOCS, id + '|')) : !!CBSE_PDF[id + '|' + lvl]; }
+  function cbOnBoard(c) { return c.cls === 'X' || c.cls === 'XII'; }
+  const CB_MODES = { chap: 'Chapter Wise', whole: 'Whole Subject', syl: 'CBSE Syllabus 2026-27', pyq: "CBSE Previous Years' Question Papers" };
   function cbCoursesFor(cls) { return Object.keys(COURSES).filter(k => COURSES[k].cls === cls); }
   function cbHasClass(cls) { return cbCoursesFor(cls).some(id => cbHas(id)); }
   const CB_CLASSES = ['IX', 'X', 'XI', 'XII'];
@@ -3779,6 +3784,14 @@ function copyText(t, btn) {
   function cbPickMode(m) { browse.mode = m; browse.level = 0; renderBrowse(); window.scrollTo(0, 0); }
   function cbSetLevel(i) { browse.level = i; renderBrowse(); }
   function cbOpenWhole() { browse.mode = 'chap'; renderBrowse(); }
+  function cbOpenWholeFile() {
+    const id = browse.courseId, lv = browse.level, title = classTitle(COURSES[id]) + ' (' + LEVELS[lv] + '), Whole subject';
+    showViewer(title, `<h2>${esc(title)}</h2><p>On the live site the whole-subject PDF opens here, page by page, through the secure viewer.</p>`);
+  }
+  function cbOpenDoc(kind) {
+    const id = browse.courseId, title = classTitle(COURSES[id]) + ': ' + (kind === 'syllabus' ? 'CBSE Syllabus 2026-27' : "CBSE Previous Years' Question Papers");
+    showViewer(title, `<h2>${esc(title)}</h2><p>On the live site the PDF opens here, page by page, through the secure viewer.</p>`);
+  }
   function renderCbse() {
     const el = document.getElementById('browseBody');
     const c = browse.courseId ? COURSES[browse.courseId] : null;
@@ -3786,7 +3799,7 @@ function copyText(t, btn) {
     if (browse.cls) crumbs.push('Class ' + browse.cls);
     if (browse.stream) crumbs.push('Science');
     if (c) crumbs.push(c.name);
-    if (c && browse.mode) crumbs.push(browse.mode === 'whole' ? 'Whole Course' : 'Chapter Wise');
+    if (c && browse.mode) crumbs.push(CB_MODES[browse.mode]);
     let html = `<div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap"><button class="btn btn-secondary btn-sm" onclick="browseBack()">← Back</button><strong style="font-size:15px">${esc(crumbs.join(' / '))}</strong></div>`;
     const tile = (onclick, title, sub, soon) => `<button class="class-tile ${soon ? 'cb-soon' : ''}" ${soon ? 'disabled' : `onclick="${onclick}"`}><span class="ct-title">${title}</span><span class="ct-sub">${soon ? 'Coming soon' : sub}</span></button>`;
     if (!browse.cls) {
@@ -3801,22 +3814,29 @@ function copyText(t, btn) {
     } else if (!browse.mode) {
       const id = browse.courseId;
       html += `<h2 style="font-size:24px;font-weight:700;margin-bottom:6px">${esc(classTitle(c))}</h2><p style="color:var(--text-muted);margin-bottom:20px">${c.n} chapters. Short, Medium and Full courses.</p><div class="class-grid">` +
-        tile("cbPickMode('whole')", 'Whole Course', 'All ' + c.n + ' chapters together. Short, Medium, Full', !CB_LEVELS.some(i => CBSE_PDF[id + '|' + i] === 'all')) +
-        tile("cbPickMode('chap')", 'Chapter Wise', 'Buy one chapter at a time. Short, Medium, Full', !cbHas(id)) + '</div>';
+        tile("cbPickMode('chap')", 'Chapter Wise', 'Buy one chapter at a time. Short, Medium, Full', !hasKey(CBSE_PDF, id + '|')) +
+        tile("cbPickMode('whole')", 'Whole Subject', 'All ' + c.n + ' chapters in one file. Short, Medium, Full', !hasKey(CBSE_WHOLE, id + '|')) +
+        tile("cbPickMode('syl')", 'CBSE Syllabus 2026-27', 'Free for students', !CBSE_DOCS[id + '|syllabus']) +
+        (cbOnBoard(c) ? tile("cbPickMode('pyq')", "CBSE Previous Years' Question Papers", 'Board papers. Free for students', !CBSE_DOCS[id + '|pyq']) : '') + '</div>';
+    } else if (browse.mode === 'syl' || browse.mode === 'pyq') {
+      const kind = browse.mode === 'syl' ? 'syllabus' : 'pyq', info = CBSE_DOCS[browse.courseId + '|' + kind], nm = CB_MODES[browse.mode];
+      html += `<h2 style="font-size:24px;font-weight:700;margin-bottom:4px">${esc(classTitle(c))}: ${esc(nm)}</h2><p style="color:var(--text-muted);font-size:13px">Free for every registered student.</p>` +
+        `<div class="whole-box"><div style="flex:1;min-width:200px"><div style="font-weight:700">${esc(nm)}</div><div style="font-size:12px;color:var(--text-muted)">${info ? (info.pages ? info.pages + ' pages' : 'Available') : 'Not uploaded yet'}</div></div>` +
+        (info ? `<span class="badge badge-green">Free</span><button class="btn btn-primary btn-sm" onclick="cbOpenDoc('${kind}')">Open</button>` : SOON) + '</div>';
     } else {
       const id = browse.courseId, lv = browse.level, whole = browse.mode === 'whole';
-      html += `<h2 style="font-size:24px;font-weight:700;margin-bottom:4px">${esc(classTitle(c))}: ${whole ? 'Whole Course' : 'Chapter Wise'}</h2><p style="color:var(--text-muted);font-size:13px">${whole ? 'Every chapter at the level you choose. Short is all chapter-wise Short courses together, and so on.' : 'Choose a level, then pick the chapters you want.'}</p>`;
+      html += `<h2 style="font-size:24px;font-weight:700;margin-bottom:4px">${esc(classTitle(c))}: ${whole ? 'Whole Subject' : 'Chapter Wise'}</h2><p style="color:var(--text-muted);font-size:13px">${whole ? 'One file for the whole subject at the level you choose. It also unlocks every chapter-wise file at that level.' : 'Choose a level, then pick the chapters you want.'}</p>`;
       html += '<div class="level-grid">' + CB_LEVELS.map(i => {
-        const have = whole ? CBSE_PDF[id + '|' + i] === 'all' : cbHas(id, i);
+        const have = whole ? !!CBSE_WHOLE[id + '|' + i] : cbHas(id, i);
         const part = CBSE_PDF[id + '|' + i], cnt = part === 'all' ? c.n : (part ? part.length : 0);
         const note = whole ? (have ? '' : SOON_TAG) : (have ? `<div style="font-size:12px;margin-top:8px;color:var(--text-muted)">${cnt} of ${c.n} chapters available</div>` : SOON_TAG);
         const price = whole ? c.whole[i] : c.per[i];
-        return `<div class="level-card ${i === lv ? 'sel' : ''}" onclick="cbSetLevel(${i})"><div class="lv-name">${LEVELS[i]} course</div><div class="lv-price">${inr(price)} <small style="font-size:12px;font-weight:500;color:var(--text-muted)">${whole ? 'whole course' : 'per chapter'}</small></div><div class="lv-pat">${cbParts(id, 1, i, true).join(' + ')}</div>${note}</div>`;
+        return `<div class="level-card ${i === lv ? 'sel' : ''}" onclick="cbSetLevel(${i})"><div class="lv-name">${LEVELS[i]} course</div><div class="lv-price">${inr(price)} <small style="font-size:12px;font-weight:500;color:var(--text-muted)">${whole ? 'whole subject' : 'per chapter'}</small></div><div class="lv-pat">${cbParts(id, 1, i, true).join(' + ')}</div>${note}</div>`;
       }).join('') + '</div>';
       if (whole) {
-        const save = c.per[lv] * c.n - c.whole[lv], own = entOwned({ courseId: id, level: lv, ch: 'all' }), have = CBSE_PDF[id + '|' + lv] === 'all';
-        html += `<div class="whole-box"><div style="flex:1;min-width:200px"><div style="font-weight:700">Whole ${LEVELS[lv]} course: ${inr(c.whole[lv])}</div><div style="font-size:12px;color:var(--text-muted)">All ${c.n} chapters${save > 0 ? '. Saves ' + inr(save) + ' compared with buying chapters one by one.' : ''}</div></div>` +
-          (own ? `<span class="badge badge-green">Purchased</span><button class="btn btn-secondary btn-sm" onclick="cbOpenWhole()">Open chapters</button>` : !have ? SOON : `<button class="btn btn-secondary btn-sm" onclick="addWhole()">Add to Cart</button><button class="btn btn-primary btn-sm" onclick="buyWhole()">Buy Now</button>`) + '</div>';
+        const save = c.per[lv] * c.n - c.whole[lv], own = entOwned({ courseId: id, level: lv, ch: 'all' }), winfo = CBSE_WHOLE[id + '|' + lv], have = !!winfo;
+        html += `<div class="whole-box"><div style="flex:1;min-width:200px"><div style="font-weight:700">Whole ${LEVELS[lv]} subject: ${inr(c.whole[lv])}</div><div style="font-size:12px;color:var(--text-muted)">All ${c.n} chapters in one file${winfo && winfo.pages ? ', ' + winfo.pages + ' pages' : ''}${save > 0 ? '. Saves ' + inr(save) + ' compared with buying chapters one by one.' : ''}</div></div>` +
+          (own ? `<span class="badge badge-green">Purchased</span>${have ? '<button class="btn btn-primary btn-sm" onclick="cbOpenWholeFile()">Open</button>' : ''}<button class="btn btn-secondary btn-sm" onclick="cbOpenWhole()">Chapter files</button>` : !have ? SOON : `<button class="btn btn-secondary btn-sm" onclick="addWhole()">Add to Cart</button><button class="btn btn-primary btn-sm" onclick="buyWhole()">Buy Now</button>`) + '</div>';
         html += `<div class="cb-sec">What each chapter holds at ${LEVELS[lv]} level</div><div class="cb-chips" style="margin-top:12px">${cbParts(id, 1, lv, true).map(p => `<span class="cb-chip ${/notes/.test(p) ? 'n' : ''}">${p}</span>`).join('')}</div>`;
       } else {
         const secs = CB_SECTIONS[id] || [];
@@ -3840,6 +3860,8 @@ function copyText(t, btn) {
   const CB_LEVELS = [0, 1, 2];
   // Demo only: sample uploads so every state can be seen. The live site replaces these from the materials table.
   Object.assign(CBSE_PDF, { '12-phy|0': 'all', '12-phy|1': [1, 2, 3, 4], '12-phy|2': [1, 2], '10-sci|0': [1, 2, 3] });
+  Object.assign(CBSE_WHOLE, { '12-phy|0': { pages: 120 } });
+  Object.assign(CBSE_DOCS, { '12-phy|syllabus': { pages: 12 }, '12-phy|pyq': { pages: 96 } });
   const __renderBrowseCbse = renderBrowse;
   renderBrowse = function () { if (browse.cat === 'cbse') { renderCbse(); return; } __renderBrowseCbse(); };
   const __browseBackCbse = browseBack;
