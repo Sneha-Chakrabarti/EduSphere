@@ -271,7 +271,10 @@
       var c = COURSES[e.courseId];
       var chs = e.ch === 'all' ? Array.from({ length: c.n }, function (_, i) { return i + 1; }) : [e.ch];
       var out = chs.map(function (ch) { return 'cbse/' + e.courseId + '/' + e.level + '/ch' + ch; });
-      if (e.ch === 'all') out.push('cbse/' + e.courseId + '/' + e.level + '/whole');
+      if (e.ch === 'all') {
+        out = e.level > 2 ? [] : out;
+        out.push('cbse/' + e.courseId + '/' + e.level + '/whole');
+      }
       return out;
     }
     return [];
@@ -533,7 +536,7 @@
   openChapter = function (id, lvl, ch) { openSecure('cbse/' + id + '/' + lvl + '/ch' + ch, classTitle(COURSES[id]) + ' (' + LEVELS[lvl] + '), Chapter ' + ch); };
   window.cbOpenWholeFile = function () {
     var id = browse.courseId, lv = browse.level;
-    openSecure('cbse/' + id + '/' + lv + '/whole', classTitle(COURSES[id]) + ' (' + LEVELS[lv] + '), Whole subject');
+    openSecure('cbse/' + id + '/' + lv + '/whole', classTitle(COURSES[id]) + ' (' + WLEVELS[lv] + '), Whole subject');
   };
   window.cbOpenDoc = function (kind) {
     var id = browse.courseId;
@@ -673,7 +676,7 @@
       STGT.groups[g].subjects.forEach(function (s) { folders.push('stgt/' + g + '/' + s[0]); });
     });
     Object.keys(CUET.tests).forEach(function (t) { CUET.subjects.forEach(function (s) { folders.push('cuet/' + t + '/' + s[0]); }); });
-    Object.keys(COURSES).forEach(function (id) { folders.push('cbse/' + id); [0, 1, 2].forEach(function (l) { folders.push('cbse/' + id + '/' + l); }); });
+    Object.keys(COURSES).forEach(function (id) { folders.push('cbse/' + id); [0, 1, 2, 3].forEach(function (l) { folders.push('cbse/' + id + '/' + l); }); });
     var files = {};
     var parts = await Promise.all(folders.map(listFolder));
     parts.forEach(function (o) { Object.keys(o).forEach(function (k) { files[k] = o[k]; }); });
@@ -708,8 +711,8 @@
           items.push({ exam: 'CBSE', course: id, group: 'Chapter Wise', cat: 'CBSE ' + classTitle(c), name: 'Chapter ' + ch + ': ' + (CHAPTERS[id] ? CHAPTERS[id][ch - 1] : ''), level: LEVELS[l], path: 'cbse/' + id + '/' + l + '/ch' + ch, fee: c.per[l], mcq: null });
         });
       }
-      [0, 1, 2].forEach(function (l) {
-        items.push({ exam: 'CBSE', course: id, group: 'Whole Subject', cat: 'CBSE ' + classTitle(c), name: 'Whole Subject', level: LEVELS[l], path: 'cbse/' + id + '/' + l + '/whole', fee: c.whole[l], mcq: null });
+      [0, 1, 2, 3].forEach(function (l) {
+        items.push({ exam: 'CBSE', course: id, group: 'Whole Subject', cat: 'CBSE ' + classTitle(c), name: 'Whole Subject', level: WLEVELS[l], path: 'cbse/' + id + '/' + l + '/whole', fee: c.whole[l], mcq: null });
       });
       items.push({ exam: 'CBSE', course: id, group: 'CBSE Syllabus 2026-27', cat: 'CBSE ' + classTitle(c), name: 'CBSE Syllabus 2026-27', level: 'Free', path: 'cbse/' + id + '/syllabus', fee: null, free: true, mcq: null });
       if (c.cls === 'X' || c.cls === 'XII') items.push({ exam: 'CBSE', course: id, group: "CBSE Previous Years' Question Papers", cat: 'CBSE ' + classTitle(c), name: "CBSE Previous Years' Question Papers", level: 'Free', path: 'cbse/' + id + '/pyq', fee: null, free: true, mcq: null });

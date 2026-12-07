@@ -2374,18 +2374,20 @@ function copyText(t, btn) {
 
   // ── CBSE course catalogue (from the fee and course pattern documents) ──
   const LEVELS = ['Short', 'Medium', 'Full'];
+  // Whole Subject has a fourth file, Advanced. Its price is null until it is announced.
+  const WLEVELS = ['Short', 'Medium', 'Full', 'Advanced'];
   const COURSES = {
-    '12-phy':  { cls: 'XII', name: 'Physics',        cat: 'science', n: 14, per: [500, 600, 700], whole: [5000, 6500, 7999] },
-    '12-chem': { cls: 'XII', name: 'Chemistry',      cat: 'science', n: 10, per: [500, 600, 700], whole: [4000, 5000, 5999] },
-    '12-bio':  { cls: 'XII', name: 'Biology',        cat: 'science', n: 13, per: [500, 600, 700], whole: [5000, 6000, 6999] },
-    '12-math': { cls: 'XII', name: 'Math',           cat: 'science', n: 13, per: [500, 600, 700], whole: [6000, 7500, 8500] },
-    '11-phy':  { cls: 'XI',  name: 'Physics',        cat: 'science', n: 14, per: [400, 500, 600], whole: [4500, 5500, 6500] },
-    '11-chem': { cls: 'XI',  name: 'Chemistry',      cat: 'science', n: 9,  per: [400, 500, 600], whole: [3000, 4000, 5000] },
-    '11-bio':  { cls: 'XI',  name: 'Biology',        cat: 'science', n: 19, per: [300, 400, 500], whole: [4500, 6000, 7500] },
-    '10-sci':  { cls: 'X',   name: 'Science',        cat: 'science', n: 13, per: [400, 500, 550], whole: [4500, 5500, 6500] },
-    '9-sci':   { cls: 'IX',  name: 'Science',        cat: 'science', n: 13, per: [350, 400, 450], whole: [4000, 4500, 5000] },
-    '10-sst':  { cls: 'X',   name: 'Social Science', cat: 'sst',     n: 22, per: [300, 400, 450], whole: [5500, 7500, 8500] },
-    '9-sst':   { cls: 'IX',  name: 'Social Science', cat: 'sst',     n: 15, per: [300, 350, 400], whole: [4000, 4500, 5000] }
+    '12-phy':  { cls: 'XII', name: 'Physics',        cat: 'science', n: 14, per: [500, 600, 700], whole: [5000, 6500, 7500, null] },
+    '12-chem': { cls: 'XII', name: 'Chemistry',      cat: 'science', n: 10, per: [500, 600, 700], whole: [4000, 5000, 6000, null] },
+    '12-bio':  { cls: 'XII', name: 'Biology',        cat: 'science', n: 13, per: [500, 600, 700], whole: [4500, 6000, 7000, null] },
+    '12-math': { cls: 'XII', name: 'Math',           cat: 'science', n: 13, per: [500, 600, 700], whole: [6000, 7500, 8500, null] },
+    '11-phy':  { cls: 'XI',  name: 'Physics',        cat: 'science', n: 14, per: [400, 500, 600], whole: [4000, 5500, 7000, null] },
+    '11-chem': { cls: 'XI',  name: 'Chemistry',      cat: 'science', n: 9,  per: [400, 500, 600], whole: [3000, 4000, 4500, null] },
+    '11-bio':  { cls: 'XI',  name: 'Biology',        cat: 'science', n: 19, per: [300, 400, 500], whole: [4000, 5500, 7000, null] },
+    '10-sci':  { cls: 'X',   name: 'Science',        cat: 'science', n: 13, per: [400, 500, 550], whole: [4500, 5500, 6500, null] },
+    '9-sci':   { cls: 'IX',  name: 'Science',        cat: 'science', n: 13, per: [350, 400, 450], whole: [4000, 4500, 5000, null] },
+    '10-sst':  { cls: 'X',   name: 'Social Science', cat: 'sst',     n: 22, per: [300, 400, 450], whole: [5500, 7500, 8500, null] },
+    '9-sst':   { cls: 'IX',  name: 'Social Science', cat: 'sst',     n: 15, per: [300, 350, 400], whole: [4000, 4500, 5000, null] }
   };
 
   const COMP_DESC = { MCQ: 'multiple choice questions', VSA: 'very short answer questions', SA: 'short answer questions', CBQ: 'case-based questions', LA: 'long answer questions', Notes: 'chapter-wise comprehensive notes' };
@@ -2554,7 +2556,7 @@ function copyText(t, btn) {
   }
   function wholeItem(id, lvl) {
     const c = COURSES[id];
-    return { name: classTitle(c) + ' (' + LEVELS[lvl] + '), Whole subject', price: c.whole[lvl], entitle: [{ courseId: id, level: lvl, ch: 'all' }] };
+    return { name: classTitle(c) + ' (' + WLEVELS[lvl] + '), Whole subject', price: c.whole[lvl], entitle: [{ courseId: id, level: lvl, ch: 'all' }] };
   }
 
   function pushCart(item) {
@@ -2933,7 +2935,7 @@ function copyText(t, btn) {
     ['I', 'II'].forEach(p => {
       S['TET ' + p] = { head: ['Subject or combo', 'Fees (Short / Intermediate / Expanded / Full)', 'Actions'], rows: TET[p].subjects.concat(TET[p].combos.map(c => [c.name, c.fees])).map(s => [`<strong>${esc(s[0])}</strong>`, s[1].map(inr).join(' / '), up('Tripura TET ' + p)]) };
     });
-    S['CBSE'] = { head: ['Class', 'Subject', 'Chapter Wise: chapters, per chapter (S / M / F)', 'Whole Subject (S / M / F)', 'Other folders', 'Actions'], rows: Object.keys(COURSES).map(id => { const c = COURSES[id]; return ['Class ' + c.cls, `<strong>${c.name}</strong>`, c.n + ' chapters: ' + c.per.map(inr).join(' / '), c.whole.map(inr).join(' / '), 'Syllabus 2026-27' + ((c.cls === 'X' || c.cls === 'XII') ? ', Previous years\' papers' : '') + ' (free)', up('Class ' + c.cls + ' ' + c.name)]; }) };
+    S['CBSE'] = { head: ['Class', 'Subject', 'Chapter Wise: chapters, per chapter (S / M / F)', 'Whole Subject (S / M / F / Advanced)', 'Other folders', 'Actions'], rows: Object.keys(COURSES).map(id => { const c = COURSES[id]; return ['Class ' + c.cls, `<strong>${c.name}</strong>`, c.n + ' chapters: ' + c.per.map(inr).join(' / '), c.whole.slice(0, 3).map(inr).join(' / ') + ' / Advanced: not set', 'Syllabus 2026-27' + ((c.cls === 'X' || c.cls === 'XII') ? ', Previous years\' papers' : '') + ' (free)', up('Class ' + c.cls + ' ' + c.name)]; }) };
     const names = Object.keys(S);
     if (!S[adminMatExam]) adminMatExam = names[0];
     const cur = S[adminMatExam];
@@ -3785,7 +3787,7 @@ function copyText(t, btn) {
   function cbSetLevel(i) { browse.level = i; renderBrowse(); }
   function cbOpenWhole() { browse.mode = 'chap'; renderBrowse(); }
   function cbOpenWholeFile() {
-    const id = browse.courseId, lv = browse.level, title = classTitle(COURSES[id]) + ' (' + LEVELS[lv] + '), Whole subject';
+    const id = browse.courseId, lv = browse.level, title = classTitle(COURSES[id]) + ' (' + WLEVELS[lv] + '), Whole subject';
     showViewer(title, `<h2>${esc(title)}</h2><p>On the live site the whole-subject PDF opens here, page by page, through the secure viewer.</p>`);
   }
   function cbOpenDoc(kind) {
@@ -3825,19 +3827,19 @@ function copyText(t, btn) {
         (info ? `<span class="badge badge-green">Free</span><button class="btn btn-primary btn-sm" onclick="cbOpenDoc('${kind}')">Open</button>` : SOON) + '</div>';
     } else {
       const id = browse.courseId, lv = browse.level, whole = browse.mode === 'whole';
-      html += `<h2 style="font-size:24px;font-weight:700;margin-bottom:4px">${esc(classTitle(c))}: ${whole ? 'Whole Subject' : 'Chapter Wise'}</h2><p style="color:var(--text-muted);font-size:13px">${whole ? 'One file for the whole subject at the level you choose. It also unlocks every chapter-wise file at that level.' : 'Choose a level, then pick the chapters you want.'}</p>`;
-      html += '<div class="level-grid">' + CB_LEVELS.map(i => {
+      html += `<h2 style="font-size:24px;font-weight:700;margin-bottom:4px">${esc(classTitle(c))}: ${whole ? 'Whole Subject' : 'Chapter Wise'}</h2><p style="color:var(--text-muted);font-size:13px">${whole ? 'One file for the whole subject at the level you choose. Short, Medium and Full also unlock every chapter-wise file at that level.' : 'Choose a level, then pick the chapters you want.'}</p>`;
+      html += '<div class="level-grid">' + (whole ? CB_WHOLE_LEVELS : CB_LEVELS).map(i => {
         const have = whole ? !!CBSE_WHOLE[id + '|' + i] : cbHas(id, i);
         const part = CBSE_PDF[id + '|' + i], cnt = part === 'all' ? c.n : (part ? part.length : 0);
         const note = whole ? (have ? '' : SOON_TAG) : (have ? `<div style="font-size:12px;margin-top:8px;color:var(--text-muted)">${cnt} of ${c.n} chapters available</div>` : SOON_TAG);
         const price = whole ? c.whole[i] : c.per[i];
-        return `<div class="level-card ${i === lv ? 'sel' : ''}" onclick="cbSetLevel(${i})"><div class="lv-name">${LEVELS[i]} course</div><div class="lv-price">${inr(price)} <small style="font-size:12px;font-weight:500;color:var(--text-muted)">${whole ? 'whole subject' : 'per chapter'}</small></div><div class="lv-pat">${cbParts(id, 1, i, true).join(' + ')}</div>${note}</div>`;
+        return `<div class="level-card ${i === lv ? 'sel' : ''}" onclick="cbSetLevel(${i})"><div class="lv-name">${WLEVELS[i]} course</div><div class="lv-price">${price == null ? 'Price to be announced' : inr(price)} <small style="font-size:12px;font-weight:500;color:var(--text-muted)">${whole ? 'whole subject' : 'per chapter'}</small></div><div class="lv-pat">${i > 2 ? 'Advanced level whole-subject file' : cbParts(id, 1, i, true).join(' + ')}</div>${note}</div>`;
       }).join('') + '</div>';
       if (whole) {
-        const save = c.per[lv] * c.n - c.whole[lv], own = entOwned({ courseId: id, level: lv, ch: 'all' }), winfo = CBSE_WHOLE[id + '|' + lv], have = !!winfo;
-        html += `<div class="whole-box"><div style="flex:1;min-width:200px"><div style="font-weight:700">Whole ${LEVELS[lv]} subject: ${inr(c.whole[lv])}</div><div style="font-size:12px;color:var(--text-muted)">All ${c.n} chapters in one file${winfo && winfo.pages ? ', ' + winfo.pages + ' pages' : ''}${save > 0 ? '. Saves ' + inr(save) + ' compared with buying chapters one by one.' : ''}</div></div>` +
-          (own ? `<span class="badge badge-green">Purchased</span>${have ? '<button class="btn btn-primary btn-sm" onclick="cbOpenWholeFile()">Open</button>' : ''}<button class="btn btn-secondary btn-sm" onclick="cbOpenWhole()">Chapter files</button>` : !have ? SOON : `<button class="btn btn-secondary btn-sm" onclick="addWhole()">Add to Cart</button><button class="btn btn-primary btn-sm" onclick="buyWhole()">Buy Now</button>`) + '</div>';
-        html += `<div class="cb-sec">What each chapter holds at ${LEVELS[lv]} level</div><div class="cb-chips" style="margin-top:12px">${cbParts(id, 1, lv, true).map(p => `<span class="cb-chip ${/notes/.test(p) ? 'n' : ''}">${p}</span>`).join('')}</div>`;
+        const wp = c.whole[lv], save = lv > 2 || wp == null ? 0 : c.per[lv] * c.n - wp, own = entOwned({ courseId: id, level: lv, ch: 'all' }), winfo = CBSE_WHOLE[id + '|' + lv], have = !!winfo;
+        html += `<div class="whole-box"><div style="flex:1;min-width:200px"><div style="font-weight:700">Whole ${WLEVELS[lv]} subject: ${wp == null ? 'price to be announced' : inr(wp)}</div><div style="font-size:12px;color:var(--text-muted)">All ${c.n} chapters in one file${winfo && winfo.pages ? ', ' + winfo.pages + ' pages' : ''}${save > 0 ? '. Saves ' + inr(save) + ' compared with buying chapters one by one.' : ''}</div></div>` +
+          (own ? `<span class="badge badge-green">Purchased</span>${have ? '<button class="btn btn-primary btn-sm" onclick="cbOpenWholeFile()">Open</button>' : ''}${lv < 3 ? '<button class="btn btn-secondary btn-sm" onclick="cbOpenWhole()">Chapter files</button>' : ''}` : !have || wp == null ? SOON : `<button class="btn btn-secondary btn-sm" onclick="addWhole()">Add to Cart</button><button class="btn btn-primary btn-sm" onclick="buyWhole()">Buy Now</button>`) + '</div>';
+        if (lv < 3) html += `<div class="cb-sec">What each chapter holds at ${LEVELS[lv]} level</div><div class="cb-chips" style="margin-top:12px">${cbParts(id, 1, lv, true).map(p => `<span class="cb-chip ${/notes/.test(p) ? 'n' : ''}">${p}</span>`).join('')}</div>`;
       } else {
         const secs = CB_SECTIONS[id] || [];
         let si = 0, acc = 0;
@@ -3858,6 +3860,7 @@ function copyText(t, btn) {
     el.innerHTML = html;
   }
   const CB_LEVELS = [0, 1, 2];
+  const CB_WHOLE_LEVELS = [0, 1, 2, 3];
   // Demo only: sample uploads so every state can be seen. The live site replaces these from the materials table.
   Object.assign(CBSE_PDF, { '12-phy|0': 'all', '12-phy|1': [1, 2, 3, 4], '12-phy|2': [1, 2], '10-sci|0': [1, 2, 3] });
   Object.assign(CBSE_WHOLE, { '12-phy|0': { pages: 120 } });
