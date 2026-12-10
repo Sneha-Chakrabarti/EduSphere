@@ -2386,7 +2386,7 @@ function copyText(t, btn) {
     '11-bio':  { cls: 'XI',  name: 'Biology',        cat: 'science', n: 19, per: [300, 400, 500], whole: [4000, 5500, 7000, 7500] },
     '10-sci':  { cls: 'X',   name: 'Science',        cat: 'science', n: 13, per: [400, 500, 550], whole: [4000, 5000, 6000, 6500] },
     '9-sci':   { cls: 'IX',  name: 'Science',        cat: 'science', n: 13, per: [350, 400, 450], whole: [4000, 4500, 5000, 5500] },
-    '10-sst':  { cls: 'X',   name: 'Social Science', cat: 'sst',     n: 22, per: [300, 400, 450], whole: [5500, 7500, 8500, 7500] },
+    '10-sst':  { cls: 'X',   name: 'Social Science', cat: 'sst',     n: 22, per: [300, 400, 450], whole: [5500, 7000, 7500, 8000] },
     '9-sst':   { cls: 'IX',  name: 'Social Science', cat: 'sst',     n: 15, per: [300, 350, 400], whole: [4000, 4500, 5000, 5500] }
   };
 
@@ -6464,6 +6464,95 @@ function copyText(t, btn) {
     showScreen("admin");
   };
 })();
+</script>
+<style id="sampleCss">
+  .smp { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-top: 24px; }
+  .smp-h { font-weight: 700; font-size: 15px; }
+  .smp-s { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .smp-q { font-weight: 600; margin: 14px 0 10px; line-height: 1.5; }
+  .smp-o { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .smp-o div { border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 14px; }
+  .smp details { margin-top: 14px; }
+  .smp summary { cursor: pointer; font-weight: 600; font-size: 13px; color: var(--primary, #1d4ed8); }
+  .smp-a { margin-top: 10px; padding: 12px 14px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; font-size: 14px; line-height: 1.55; }
+  @media (max-width: 560px) { .smp-o { grid-template-columns: 1fr; } }
+</style>
+<script id="sampleJs">
+  // One sample question with its answer, shown on every folder page. Key: exam:subject.
+  // [subject label, question, [four options], index of correct option, explanation]
+  const SAMPLES = {
+    'cbse:12-phy': ['Class XII Physics', 'The electric field at a distance r from a long straight wire carrying uniform linear charge density λ varies as', ['1/r²', '1/r', 'r', 'It does not depend on r'], 1, 'By Gauss\'s law, E = λ / (2π ε₀ r). The field falls off as 1/r, not 1/r², because the charge is spread along a line.'],
+    'cbse:12-chem': ['Class XII Chemistry', 'The unit of the rate constant of a first order reaction is', ['mol L⁻¹ s⁻¹', 's⁻¹', 'L mol⁻¹ s⁻¹', 'mol² L⁻² s⁻¹'], 1, 'For a first order reaction, rate = k[A]. The rate has units mol L⁻¹ s⁻¹ and [A] has mol L⁻¹, so k has units s⁻¹.'],
+    'cbse:12-bio': ['Class XII Biology', 'In a dihybrid cross RrYy × RrYy, the phenotypic ratio in the F₂ generation is', ['3 : 1', '9 : 3 : 3 : 1', '1 : 2 : 1', '1 : 1 : 1 : 1'], 1, 'The two genes assort independently, so the four phenotypes appear in the ratio 9 : 3 : 3 : 1 (Mendel\'s law of independent assortment).'],
+    'cbse:12-math': ['Class XII Math', 'If A is a square matrix of order 3 and |A| = 4, then |2A| is equal to', ['8', '16', '32', '64'], 2, 'For a matrix of order n, |kA| = kⁿ|A|. Here n = 3, so |2A| = 2³ × 4 = 32.'],
+    'cbse:11-phy': ['Class XI Physics', 'A ball is thrown vertically upward with a speed of 20 m/s. Taking g = 10 m/s², the maximum height it reaches is', ['10 m', '20 m', '40 m', '5 m'], 1, 'At the top v = 0, so v² = u² − 2gh gives h = u² / 2g = 400 / 20 = 20 m.'],
+    'cbse:11-chem': ['Class XI Chemistry', 'The number of significant figures in 0.00250 is', ['2', '3', '4', '5'], 1, 'Leading zeros are not significant. The digits 2, 5 and the trailing 0 after the decimal point are significant, so there are 3.'],
+    'cbse:11-bio': ['Class XI Biology', 'The fluid mosaic model of the plasma membrane was proposed by', ['Robertson', 'Singer and Nicolson', 'Schleiden and Schwann', 'Watson and Crick'], 1, 'Singer and Nicolson proposed it in 1972. Proteins float in or on a fluid lipid bilayer.'],
+    'cbse:10-sci': ['Class X Science', 'A concave mirror forms a real, inverted image of the same size as the object. The object is placed', ['At the focus F', 'Between F and C', 'At the centre of curvature C', 'Beyond C'], 2, 'When u = −2f (the object is at C), the image forms at C as well. It is real, inverted and the same size (m = −1).'],
+    'cbse:9-sci': ['Class IX Science', 'Which of the following is a vector quantity?', ['Distance', 'Speed', 'Displacement', 'Time'], 2, 'Displacement has both magnitude and direction. Distance, speed and time have magnitude only.'],
+    'cbse:10-sst': ['Class X Social Science', 'Mahatma Gandhi started the Salt March (Dandi March) in the year', ['1919', '1930', '1942', '1920'], 1, 'The march began on 12 March 1930 from Sabarmati Ashram and reached Dandi on 6 April, starting the Civil Disobedience Movement.'],
+    'cbse:9-sst': ['Class IX Social Science', 'The ozone layer is found in which layer of the atmosphere?', ['Troposphere', 'Stratosphere', 'Mesosphere', 'Exosphere'], 1, 'The ozone layer lies in the stratosphere, roughly 15 to 35 km above the surface, and absorbs most harmful ultraviolet radiation.'],
+    'cuet:ug/physics': ['CUET UG Physics', 'A charged particle enters a uniform magnetic field with its velocity perpendicular to the field. Its path is', ['A straight line', 'A parabola', 'A circle', 'A helix'], 2, 'The magnetic force qv×B is always perpendicular to the velocity, so it changes only the direction. It supplies the centripetal force and the path is a circle of radius mv / qB.'],
+    'cuet:ug/chemistry': ['CUET UG Chemistry', 'The IUPAC name of CH₃CH₂CHO is', ['Propanone', 'Propanal', 'Ethanal', 'Butanal'], 1, 'The chain has three carbons and the –CHO group, so the parent name is propane with the suffix "al": propanal.'],
+    'cuet:ug/biology': ['CUET UG Biology', 'In humans, fertilisation normally takes place in the', ['Uterus', 'Ampullary region of the fallopian tube', 'Cervix', 'Ovary'], 1, 'The sperm and ovum fuse in the ampullary–isthmic junction of the fallopian tube. The zygote then moves to the uterus for implantation.'],
+    'cuet:ug/math': ['CUET UG Math', '∫ x eˣ dx is equal to', ['x eˣ + C', '(x − 1) eˣ + C', '(x + 1) eˣ + C', 'eˣ / x + C'], 1, 'Integrate by parts with u = x and dv = eˣ dx: x eˣ − ∫ eˣ dx = x eˣ − eˣ + C = (x − 1) eˣ + C.'],
+    'cuet:pg/physics': ['CUET PG Physics', 'For a particle in a one-dimensional infinite potential well of width L, the energy of the nth level is proportional to', ['n', 'n²', '1/n', '1/n²'], 1, 'Eₙ = n² π² ħ² / (2 m L²). The levels grow as n².'],
+    'cuet:pg/chemistry': ['CUET PG Chemistry', 'The point group of the ammonia molecule (NH₃) is', ['C₂ᵥ', 'C₃ᵥ', 'D₃ₕ', 'T_d'], 1, 'NH₃ is trigonal pyramidal. It has one C₃ axis and three vertical mirror planes, and no horizontal plane, so the point group is C₃ᵥ.'],
+    'cuet:pg/biology': ['CUET PG Biology', 'Okazaki fragments are formed during the synthesis of the', ['Leading strand', 'Lagging strand', 'mRNA', 'tRNA'], 1, 'DNA polymerase can add nucleotides only in the 5′→3′ direction. The lagging strand is made discontinuously as short Okazaki fragments, later joined by DNA ligase.'],
+    'cuet:pg/math': ['CUET PG Math', 'The eigenvalues of a 2 × 2 matrix A are the roots of λ² − 5λ + 6 = 0. The determinant of A is', ['5', '6', '−5', '−6'], 1, 'The eigenvalues are 2 and 3. The determinant is the product of the eigenvalues, 2 × 3 = 6 (and the trace is their sum, 5).'],
+    'stgt:bio/zoology': ['STGT Zoology', 'The main nitrogenous waste excreted by birds is', ['Ammonia', 'Urea', 'Uric acid', 'Creatinine'], 2, 'Birds are uricotelic. Uric acid needs very little water to excrete, which suits flight and egg-laying on land.'],
+    'stgt:bio/botany': ['STGT Botany', 'Which plant hormone is mainly responsible for the ripening of fruits?', ['Auxin', 'Gibberellin', 'Ethylene', 'Cytokinin'], 2, 'Ethylene is a gaseous hormone that triggers ripening, for example in bananas and tomatoes.'],
+    'stgt:bio/physiology': ['STGT Physiology', 'The natural pacemaker of the human heart is the', ['AV node', 'SA node', 'Bundle of His', 'Purkinje fibres'], 1, 'The sinoatrial (SA) node in the right atrium generates impulses at the highest rate and sets the heartbeat.'],
+    'stgt:pure/physics': ['STGT Physics', 'The dimensional formula of work is', ['M L T⁻²', 'M L² T⁻²', 'M L² T⁻³', 'M L T⁻¹'], 1, 'Work = force × distance = (M L T⁻²)(L) = M L² T⁻².'],
+    'stgt:pure/chemistry': ['STGT Chemistry', 'Which element has the highest electronegativity?', ['Oxygen', 'Chlorine', 'Fluorine', 'Nitrogen'], 2, 'Fluorine is the most electronegative element (4.0 on the Pauling scale).'],
+    'stgt:pure/math': ['STGT Math', 'The sum of the first 20 natural numbers is', ['190', '200', '210', '220'], 2, 'Sum = n(n + 1) / 2 = 20 × 21 / 2 = 210.'],
+    'stgt:soc/political-science': ['STGT Political Science', 'The Constituent Assembly of India adopted the Constitution on', ['15 August 1947', '26 November 1949', '26 January 1950', '9 December 1946'], 1, 'The Constitution was adopted on 26 November 1949 and came into force on 26 January 1950.'],
+    'stgt:soc/history': ['STGT History', 'The Battle of Plassey was fought in the year', ['1757', '1764', '1857', '1526'], 0, 'Robert Clive defeated Siraj-ud-Daulah at Plassey in 1757. The battle of Buxar followed in 1764.'],
+    'stgt:soc/geography': ['STGT Geography', 'The longest river of peninsular India is the', ['Krishna', 'Godavari', 'Kaveri', 'Narmada'], 1, 'The Godavari, about 1,465 km long, is the longest peninsular river. It is often called the Dakshin Ganga.'],
+    'stgt:soc/economics': ['STGT Economics', 'If the demand for a good rises while its supply stays the same, the equilibrium price', ['Falls', 'Rises', 'Stays the same', 'Becomes zero'], 1, 'The demand curve shifts right, so it meets the supply curve at a higher price and a higher quantity.'],
+    'stpgt:phy': ['STPGT Physics', 'In Young\'s double slit experiment the slit separation is halved and the screen distance is doubled. The fringe width becomes', ['Unchanged', '2 times', '4 times', '1/4 times'], 2, 'Fringe width β = λD / d. Halving d doubles β and doubling D doubles it again, so β becomes 4 times.'],
+    'tet:I/Child Development & Pedagogy': ['TET I Child Development & Pedagogy', 'According to Piaget, a child of 7 to 11 years is in the', ['Sensorimotor stage', 'Preoperational stage', 'Concrete operational stage', 'Formal operational stage'], 2, 'Between about 7 and 11 years children think logically about concrete objects and events. This is Piaget\'s concrete operational stage.'],
+    'tet:I/English': ['TET I English', 'Choose the correct form: "She ___ to school every day."', ['go', 'goes', 'going', 'gone'], 1, 'With a singular third person subject in the simple present, the verb takes -s: she goes.'],
+    'tet:I/Bengali': ['TET I Bengali', '\'আকাশ\' শব্দের সমার্থক শব্দ কোনটি?', ['সাগর', 'পাহাড়', 'গগন', 'অরণ্য'], 2, '\'আকাশ\'-এর সমার্থক শব্দ গগন, নভ, অম্বর। সাগর (sea), পাহাড় (hill) ও অরণ্য (forest) অন্য অর্থ বোঝায়।'],
+    'tet:I/Mathematics': ['TET I Mathematics', 'What is the place value of 5 in 4,532?', ['5', '50', '500', '5000'], 2, 'In 4,532 the digit 5 is in the hundreds place, so its place value is 5 × 100 = 500.'],
+    'tet:I/Environmental Sciences': ['TET I Environmental Sciences', 'Which of the following animals is a herbivore?', ['Lion', 'Cow', 'Tiger', 'Eagle'], 1, 'A cow eats only plants. The lion, tiger and eagle are carnivores.'],
+    'tet:II/Child Development & Pedagogy': ['TET II Child Development & Pedagogy', 'Vygotsky\'s Zone of Proximal Development is the gap between', ['What a child knows and what a child forgets', 'What a child can do alone and what the child can do with guidance', 'A child\'s age and mental age', 'Home learning and school learning'], 1, 'The ZPD is the range of tasks a child cannot yet do alone but can do with help from a more knowledgeable person. Teaching works best inside it.'],
+    'tet:II/English': ['TET II English', 'Select the synonym of "benevolent".', ['Cruel', 'Kind', 'Careless', 'Weak'], 1, '"Benevolent" means well-meaning and generous. "Kind" is the closest synonym.'],
+    'tet:II/Bengali': ['TET II Bengali', '\'বিদ্যালয়\' শব্দটির সন্ধিবিচ্ছেদ কোনটি?', ['বিদ্য + আলয়', 'বিদ্যা + আলয়', 'বিদ্যা + লয়', 'বিদ + আলয়'], 1, 'বিদ্যা + আলয় = বিদ্যালয় (স্বরসন্ধি: আ + আ = আ)।'],
+    'tet:II/Mathematics': ['TET II Mathematics', 'The ratio of boys to girls in a class is 3 : 2 and there are 30 boys. The number of girls is', ['15', '20', '45', '60'], 1, 'One part is 30 ÷ 3 = 10 students, so girls = 2 × 10 = 20.'],
+    'tet:II/Science': ['TET II Science', 'Which pigment captures light energy for photosynthesis?', ['Haemoglobin', 'Chlorophyll', 'Melanin', 'Keratin'], 1, 'Chlorophyll in the chloroplasts absorbs mainly red and blue light and drives photosynthesis.'],
+    'tet:II/Social Studies': ['TET II Social Studies', 'The capital of Tripura is', ['Udaipur', 'Agartala', 'Dharmanagar', 'Kailashahar'], 1, 'Agartala is the capital and the largest city of Tripura.']
+  };
+  function sampleKeyNow() {
+    const b = browse;
+    if (b.cat === 'cbse') return b.courseId ? 'cbse:' + b.courseId : null;
+    if (b.cat === 'cuet') return (b.test && b.sid) ? 'cuet:' + b.test + '/' + b.sid : null;
+    if (b.cat === 'stgt') {
+      if (!b.grp || !b.div) return null;
+      return 'stgt:' + b.grp + '/' + (b.div === 'combo' ? STGT.groups[b.grp].subjects[0][0] : b.sid);
+    }
+    if (b.cat === 'stpgt') return b.sub ? 'stpgt:phy' : null;
+    if (b.cat === 'tet') {
+      if (!b.cls || !b.div) return null;
+      const T = TET[b.cls];
+      if (b.div === 'combo') return 'tet:' + b.cls + '/' + T.subjects[0][0];
+      return b.subj != null ? 'tet:' + b.cls + '/' + T.subjects[b.subj][0] : null;
+    }
+    return null;
+  }
+  function sampleHtml(sm, combo) {
+    return `<div class="smp" id="sampleBox"><div class="smp-h">Sample question</div><div class="smp-s">${esc(sm[0])}${combo ? '. A combo course includes this subject.' : ''}</div>` +
+      `<div class="smp-q">${esc(sm[1])}</div><div class="smp-o">${sm[2].map((o, i) => `<div><strong>${'ABCD'[i]}.</strong> ${esc(o)}</div>`).join('')}</div>` +
+      `<details><summary>Show answer</summary><div class="smp-a"><strong>Answer: ${'ABCD'[sm[3]]}. ${esc(sm[2][sm[3]])}</strong><br>${esc(sm[4])}</div></details></div>`;
+  }
+  const __renderBrowseSample = renderBrowse;
+  renderBrowse = function () {
+    __renderBrowseSample();
+    try {
+      const k = sampleKeyNow(), sm = k && SAMPLES[k], el = document.getElementById('browseBody');
+      if (sm && el) el.insertAdjacentHTML('beforeend', sampleHtml(sm, (browse.cat === 'stgt' || browse.cat === 'tet') && browse.div === 'combo'));
+    } catch (e) {}
+  };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
