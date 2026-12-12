@@ -3572,9 +3572,10 @@ function copyText(t, btn) {
   // To publish a section, add its PDF entry to SUBJ_PDF, COMBO_PDF or CBSE_PDF; the label then disappears by itself.
   // CBSE_PDF key: courseId|levelIndex, value 'all' or an array of chapter numbers. Nothing is uploaded yet.
   const CBSE_PDF = {};
-  // Whole Subject files, key courseId|levelIndex. Syllabus and previous-year papers, key courseId|syllabus or courseId|pyq.
+  // Whole Subject files, key courseId|levelIndex. Syllabus and previous-year papers, key courseId|syllabus, or courseId|pyq|year.
   const CBSE_WHOLE = {};
   const CBSE_DOCS = {};
+  const PYQ_YEARS = [2022, 2023, 2024, 2025, 2026];
   const SOON = '<span class="badge badge-gray">Coming soon</span>';
   const SOON_TAG = '<div style="font-size:11px;font-weight:700;color:var(--warning);margin-top:8px">Coming soon</div>';
   const hasKey = (map, prefix) => Object.keys(map).some(k => k.indexOf(prefix) === 0);
@@ -3790,6 +3791,10 @@ function copyText(t, btn) {
     const id = browse.courseId, lv = browse.level, title = classTitle(COURSES[id]) + ' (' + WLEVELS[lv] + '), Whole subject';
     showViewer(title, `<h2>${esc(title)}</h2><p>On the live site the whole-subject PDF opens here, page by page, through the secure viewer.</p>`);
   }
+  function cbOpenPyq(y) {
+    const id = browse.courseId, title = classTitle(COURSES[id]) + ": Previous Years' Question Paper " + y;
+    showViewer(title, `<h2>${esc(title)}</h2><p>On the live site the PDF opens here, page by page, through the secure viewer.</p>`);
+  }
   function cbOpenDoc(kind) {
     const id = browse.courseId, title = classTitle(COURSES[id]) + ': ' + (kind === 'syllabus' ? 'CBSE Syllabus 2026-27' : "CBSE Previous Years' Question Papers");
     showViewer(title, `<h2>${esc(title)}</h2><p>On the live site the PDF opens here, page by page, through the secure viewer.</p>`);
@@ -3819,8 +3824,12 @@ function copyText(t, btn) {
         tile("cbPickMode('chap')", 'Chapter Wise', 'Buy one chapter at a time. Short, Medium, Full', !hasKey(CBSE_PDF, id + '|')) +
         tile("cbPickMode('whole')", 'Whole Subject', 'All ' + c.n + ' chapters in one file. Short, Medium, Full', !hasKey(CBSE_WHOLE, id + '|')) +
         tile("cbPickMode('syl')", 'CBSE Syllabus 2026-27', 'Free for students', !CBSE_DOCS[id + '|syllabus']) +
-        (cbOnBoard(c) ? tile("cbPickMode('pyq')", "CBSE Previous Years' Question Papers", 'Board papers. Free for students', !CBSE_DOCS[id + '|pyq']) : '') + '</div>';
-    } else if (browse.mode === 'syl' || browse.mode === 'pyq') {
+        (cbOnBoard(c) ? tile("cbPickMode('pyq')", "CBSE Previous Years' Question Papers", 'Board papers. Free for students', !PYQ_YEARS.some(y => CBSE_DOCS[id + '|pyq|' + y])) : '') + '</div>';
+    } else if (browse.mode === 'pyq') {
+      const id = browse.courseId;
+      html += `<h2 style="font-size:24px;font-weight:700;margin-bottom:4px">${esc(classTitle(c))}: ${esc(CB_MODES.pyq)}</h2><p style="color:var(--text-muted);font-size:13px;margin-bottom:20px">Choose a year. Free for every registered student.</p><div class="class-grid">` +
+        PYQ_YEARS.map(y => { const info = CBSE_DOCS[id + '|pyq|' + y]; return tile(`cbOpenPyq(${y})`, String(y), info ? (info.pages ? info.pages + ' pages. Free' : 'Free') : 'Coming soon', !info); }).join('') + '</div>';
+    } else if (browse.mode === 'syl') {
       const kind = browse.mode === 'syl' ? 'syllabus' : 'pyq', info = CBSE_DOCS[browse.courseId + '|' + kind], nm = CB_MODES[browse.mode];
       html += `<h2 style="font-size:24px;font-weight:700;margin-bottom:4px">${esc(classTitle(c))}: ${esc(nm)}</h2><p style="color:var(--text-muted);font-size:13px">Free for every registered student.</p>` +
         `<div class="whole-box"><div style="flex:1;min-width:200px"><div style="font-weight:700">${esc(nm)}</div><div style="font-size:12px;color:var(--text-muted)">${info ? (info.pages ? info.pages + ' pages' : 'Available') : 'Not uploaded yet'}</div></div>` +
@@ -3864,7 +3873,7 @@ function copyText(t, btn) {
   // Demo only: sample uploads so every state can be seen. The live site replaces these from the materials table.
   Object.assign(CBSE_PDF, { '12-phy|0': 'all', '12-phy|1': [1, 2, 3, 4], '12-phy|2': [1, 2], '10-sci|0': [1, 2, 3] });
   Object.assign(CBSE_WHOLE, { '12-phy|0': { pages: 120 } });
-  Object.assign(CBSE_DOCS, { '12-phy|syllabus': { pages: 12 }, '12-phy|pyq': { pages: 96 } });
+  Object.assign(CBSE_DOCS, { '12-phy|syllabus': { pages: 12 }, '12-phy|pyq|2024': { pages: 24 }, '12-phy|pyq|2025': { pages: 24 } });
   const __renderBrowseCbse = renderBrowse;
   renderBrowse = function () { if (browse.cat === 'cbse') { renderCbse(); return; } __renderBrowseCbse(); };
   const __browseBackCbse = browseBack;
