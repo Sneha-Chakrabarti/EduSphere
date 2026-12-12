@@ -99,7 +99,7 @@
         if (L && r.pages) L.pages = r.pages;
       } else if (p[0] === 'cbse') {
         if (p[2] === 'syllabus' || p[2] === 'pyq') {
-          if (typeof CBSE_DOCS !== 'undefined') CBSE_DOCS[p[1] + '|' + p[2]] = info;
+          if (typeof CBSE_DOCS !== 'undefined') CBSE_DOCS[p[1] + '|' + p[2] + (p[3] ? '|' + p[3] : '')] = info;
         } else if (p[3] === 'whole') {
           if (typeof CBSE_WHOLE !== 'undefined') CBSE_WHOLE[p[1] + '|' + p[2]] = info;
         } else {
@@ -538,6 +538,10 @@
     var id = browse.courseId, lv = browse.level;
     openSecure('cbse/' + id + '/' + lv + '/whole', classTitle(COURSES[id]) + ' (' + WLEVELS[lv] + '), Whole subject');
   };
+  window.cbOpenPyq = function (y) {
+    var id = browse.courseId;
+    openSecure('cbse/' + id + '/pyq/' + y, classTitle(COURSES[id]) + ": Previous Years' Question Paper " + y);
+  };
   window.cbOpenDoc = function (kind) {
     var id = browse.courseId;
     openSecure('cbse/' + id + '/' + kind, classTitle(COURSES[id]) + ': ' + (kind === 'syllabus' ? 'CBSE Syllabus 2026-27' : "CBSE Previous Years' Question Papers"));
@@ -676,7 +680,7 @@
       STGT.groups[g].subjects.forEach(function (s) { folders.push('stgt/' + g + '/' + s[0]); });
     });
     Object.keys(CUET.tests).forEach(function (t) { CUET.subjects.forEach(function (s) { folders.push('cuet/' + t + '/' + s[0]); }); });
-    Object.keys(COURSES).forEach(function (id) { folders.push('cbse/' + id); [0, 1, 2, 3].forEach(function (l) { folders.push('cbse/' + id + '/' + l); }); });
+    Object.keys(COURSES).forEach(function (id) { folders.push('cbse/' + id); if (COURSES[id].cls === 'X' || COURSES[id].cls === 'XII') folders.push('cbse/' + id + '/pyq'); [0, 1, 2, 3].forEach(function (l) { folders.push('cbse/' + id + '/' + l); }); });
     var files = {};
     var parts = await Promise.all(folders.map(listFolder));
     parts.forEach(function (o) { Object.keys(o).forEach(function (k) { files[k] = o[k]; }); });
@@ -715,7 +719,9 @@
         items.push({ exam: 'CBSE', course: id, group: 'Whole Subject', cat: 'CBSE ' + classTitle(c), name: 'Whole Subject', level: WLEVELS[l], path: 'cbse/' + id + '/' + l + '/whole', fee: c.whole[l], mcq: null });
       });
       items.push({ exam: 'CBSE', course: id, group: 'CBSE Syllabus 2026-27', cat: 'CBSE ' + classTitle(c), name: 'CBSE Syllabus 2026-27', level: 'Free', path: 'cbse/' + id + '/syllabus', fee: null, free: true, mcq: null });
-      if (c.cls === 'X' || c.cls === 'XII') items.push({ exam: 'CBSE', course: id, group: "CBSE Previous Years' Question Papers", cat: 'CBSE ' + classTitle(c), name: "CBSE Previous Years' Question Papers", level: 'Free', path: 'cbse/' + id + '/pyq', fee: null, free: true, mcq: null });
+      if (c.cls === 'X' || c.cls === 'XII') PYQ_YEARS.forEach(function (y) {
+        items.push({ exam: 'CBSE', course: id, group: "CBSE Previous Years' Question Papers", cat: 'CBSE ' + classTitle(c), name: 'Question paper ' + y, level: 'Free', path: 'cbse/' + id + '/pyq/' + y, fee: null, free: true, mcq: null });
+      });
     });
     stockItems = items;
     var known = {}; items.forEach(function (it) { known[it.path] = 1; });
