@@ -6484,6 +6484,18 @@ function copyText(t, btn) {
   .smp details { margin-top: 14px; }
   .smp summary { cursor: pointer; font-weight: 600; font-size: 13px; color: var(--primary, #1d4ed8); }
   .smp-a { margin-top: 10px; padding: 12px 14px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; font-size: 14px; line-height: 1.55; }
+  .smp-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 6px; }
+  .smp-tab { border: 1px solid var(--border); background: white; border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer; font-family: inherit; }
+  .smp-tab.on { background: var(--primary, #1d4ed8); color: white; border-color: transparent; }
+  .smp-tab small { opacity: .7; margin-left: 4px; }
+  .smp-sec { font-weight: 700; font-size: 14px; margin: 14px 0 4px; }
+  .smp-ch { border-top: 1px solid var(--border); padding: 4px 0; }
+  .smp-ch > summary { cursor: pointer; font-weight: 600; font-size: 14px; padding: 8px 0; color: var(--text, #111); }
+  .smp-ch > summary span { font-weight: 400; color: var(--text-muted); font-size: 12px; }
+  .smp-qq { padding: 10px 0 12px; border-top: 1px dashed var(--border); }
+  .smp-qq:first-of-type { border-top: 0; }
+  .smp-qt, .smp-a { white-space: pre-line; line-height: 1.55; font-size: 14px; }
+  .smp-qt { font-weight: 500; }
   @media (max-width: 560px) { .smp-o { grid-template-columns: 1fr; } }
 </style>
 <script id="sampleJs">
@@ -6554,12 +6566,62 @@ function copyText(t, btn) {
       `<div class="smp-q">${esc(sm[1])}</div><div class="smp-o">${sm[2].map((o, i) => `<div><strong>${'ABCD'[i]}.</strong> ${esc(o)}</div>`).join('')}</div>` +
       `<details><summary>Show answer</summary><div class="smp-a"><strong>Answer: ${'ABCD'[sm[3]]}. ${esc(sm[2][sm[3]])}</strong><br>${esc(sm[4])}</div></details></div>`;
   }
+  // Full sample question sets (all sections, all chapters) for the subjects that have a sample PDF.
+  const SMP = { id: null, sec: 0 };
+  let __smpLoad = null;
+  function loadSamplesData() {
+    if (window.CBSE_SAMPLES) return Promise.resolve();
+    if (!__smpLoad) __smpLoad = new Promise((res, rej) => {
+      const el = document.createElement('script');
+      el.src = 'samples-data.js'; el.onload = res; el.onerror = () => { __smpLoad = null; rej(); };
+      document.head.appendChild(el);
+    });
+    return __smpLoad;
+  }
+  function smpText(t) {
+    return esc(t).replace(/^(Answer:)/, '<strong>$1</strong>').replace(/(\n)(Explanation:)/g, '$1<strong>$2</strong>');
+  }
+  function smpCount(sec) { return sec[1].reduce((n, c) => n + c[1].length, 0); }
+  function smpSecLabel(title) {
+    const m = /^Section ([A-Z]): (.*?)\s*\((.*?)\)\s*$/.exec(title);
+    return m ? { tab: m[2].replace(/ Questions$/, ''), marks: m[3], full: title } : { tab: title, marks: '', full: title };
+  }
+  function sampleFullHtml(id, label) {
+    const secs = window.CBSE_SAMPLES[id];
+    if (SMP.id !== id) { SMP.id = id; SMP.sec = 0; }
+    const si = Math.min(SMP.sec, secs.length - 1), sec = secs[si];
+    const total = secs.reduce((n, s) => n + smpCount(s), 0);
+    const tabs = secs.map((s, i) => `<button class="smp-tab ${i === si ? 'on' : ''}" onclick="smpSec(${i})">${esc(smpSecLabel(s[0]).tab)}<small>${smpCount(s)}</small></button>`).join('');
+    const chs = sec[1].map((c, ci) => `<details class="smp-ch" ${ci === 0 ? 'open' : ''}><summary>${esc(c[0] || 'Questions')} <span>(${c[1].length})</span></summary>` +
+      c[1].map(q => '<div class="smp-qq">' + q.map(p => (p[0] ? `<div class="smp-qt">${esc(p[0])}</div>` : '') + (p[1] ? `<details><summary>Show answer</summary><div class="smp-a">${smpText(p[1])}</div></details>` : '')).join('') + '</div>').join('') + '</details>').join('');
+    return `<div class="smp" id="sampleBox"><div class="smp-h">Free sample questions</div><div class="smp-s">${esc(label)}. ${total} questions with answers.</div><div class="smp-tabs">${tabs}</div><div class="smp-sec">${esc(smpSecLabel(sec[0]).full)}</div>${chs}</div>`;
+  }
+  function smpSec(i) {
+    SMP.sec = i;
+    const k = sampleKeyNow(), box = document.getElementById('sampleBox');
+    if (box && k && k.indexOf('cbse:') === 0 && window.CBSE_SAMPLES && window.CBSE_SAMPLES[k.slice(5)]) {
+      box.outerHTML = sampleFullHtml(k.slice(5), SAMPLES[k] ? SAMPLES[k][0] : '');
+      document.getElementById('sampleBox').scrollIntoView({ block: 'start' });
+    }
+  }
+  function upgradeSample() {
+    const k = sampleKeyNow(), box = document.getElementById('sampleBox');
+    if (!box || !k || k.indexOf('cbse:') !== 0) return;
+    const id = k.slice(5);
+    if (window.CBSE_SAMPLES && window.CBSE_SAMPLES[id]) box.outerHTML = sampleFullHtml(id, SAMPLES[k] ? SAMPLES[k][0] : '');
+  }
   const __renderBrowseSample = renderBrowse;
   renderBrowse = function () {
     __renderBrowseSample();
     try {
       const k = sampleKeyNow(), sm = k && SAMPLES[k], el = document.getElementById('browseBody');
-      if (sm && el) el.insertAdjacentHTML('beforeend', sampleHtml(sm, (browse.cat === 'stgt' || browse.cat === 'tet') && browse.div === 'combo'));
+      if (sm && el) {
+        el.insertAdjacentHTML('beforeend', sampleHtml(sm, (browse.cat === 'stgt' || browse.cat === 'tet') && browse.div === 'combo'));
+        if (k.indexOf('cbse:') === 0) {
+          if (window.CBSE_SAMPLES) upgradeSample();
+          else loadSamplesData().then(upgradeSample).catch(() => {});
+        }
+      }
     } catch (e) {}
   };
 </script>
