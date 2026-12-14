@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sneha-chakrabarti.github.io/EduSphere/sitemap.xml
