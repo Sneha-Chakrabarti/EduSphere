@@ -2935,7 +2935,7 @@ function copyText(t, btn) {
     ['I', 'II'].forEach(p => {
       S['TET ' + p] = { head: ['Subject or combo', 'Fees (Short / Intermediate / Expanded / Full)', 'Actions'], rows: TET[p].subjects.concat(TET[p].combos.map(c => [c.name, c.fees])).map(s => [`<strong>${esc(s[0])}</strong>`, s[1].map(inr).join(' / '), up('Tripura TET ' + p)]) };
     });
-    S['CBSE'] = { head: ['Class', 'Subject', 'Chapter Wise: chapters, per chapter (S / M / F)', 'Whole Subject (S / M / F / Advanced)', 'Other folders', 'Actions'], rows: Object.keys(COURSES).map(id => { const c = COURSES[id]; return ['Class ' + c.cls, `<strong>${c.name}</strong>`, c.n + ' chapters: ' + c.per.map(inr).join(' / '), c.whole.slice(0, 3).map(inr).join(' / ') + ' / Advanced: not set', 'Syllabus 2026-27' + ((c.cls === 'X' || c.cls === 'XII') ? ', Previous years\' papers' : '') + ' (free)', up('Class ' + c.cls + ' ' + c.name)]; }) };
+    S['CBSE'] = { head: ['Class', 'Subject', 'Chapter Wise: chapters, per chapter (S / M / F)', 'Whole Subject (S / M / F / Advanced)', 'Other folders', 'Actions'], rows: Object.keys(COURSES).map(id => { const c = COURSES[id]; return ['Class ' + c.cls, `<strong>${c.name}</strong>`, c.n + ' chapters: ' + c.per.map(inr).join(' / '), c.whole.slice(0, 3).map(inr).join(' / ') + ' / Advanced: not set', 'Free Sample Questions & Answers (free), Syllabus 2026-27' + ((c.cls === 'X' || c.cls === 'XII') ? ', Previous years\' papers' : '') + ' (free)', up('Class ' + c.cls + ' ' + c.name)]; }) };
     const names = Object.keys(S);
     if (!S[adminMatExam]) adminMatExam = names[0];
     const cur = S[adminMatExam];
@@ -3777,7 +3777,7 @@ function copyText(t, btn) {
   const CB_STREAMS = [['sci', 'Science'], ['arts', 'Arts'], ['com', 'Commerce']];
   function cbHas(id, lvl) { return lvl == null ? (hasKey(CBSE_PDF, id + '|') || hasKey(CBSE_WHOLE, id + '|') || hasKey(CBSE_DOCS, id + '|')) : !!CBSE_PDF[id + '|' + lvl]; }
   function cbOnBoard(c) { return c.cls === 'X' || c.cls === 'XII'; }
-  const CB_MODES = { chap: 'Chapter Wise', whole: 'Whole Subject', syl: 'CBSE Syllabus 2026-27', pyq: "CBSE Previous Years' Question Papers" };
+  const CB_MODES = { chap: 'Chapter Wise', whole: 'Whole Subject', smp: 'Free Sample Questions & Answers', syl: 'CBSE Syllabus 2026-27', pyq: "CBSE Previous Years' Question Papers" };
   function cbCoursesFor(cls) { return Object.keys(COURSES).filter(k => COURSES[k].cls === cls); }
   function cbHasClass(cls) { return cbCoursesFor(cls).some(id => cbHas(id)); }
   const CB_CLASSES = ['IX', 'X', 'XI', 'XII'];
@@ -3823,12 +3823,15 @@ function copyText(t, btn) {
       html += `<h2 style="font-size:24px;font-weight:700;margin-bottom:6px">${esc(classTitle(c))}</h2><p style="color:var(--text-muted);margin-bottom:20px">${c.n} chapters. Short, Medium and Full courses.</p><div class="class-grid">` +
         tile("cbPickMode('chap')", 'Chapter Wise', 'Buy one chapter at a time. Short, Medium, Full', !hasKey(CBSE_PDF, id + '|')) +
         tile("cbPickMode('whole')", 'Whole Subject', 'All ' + c.n + ' chapters in one file. Short, Medium, Full', !hasKey(CBSE_WHOLE, id + '|')) +
+        tile("cbPickMode('smp')", 'Free Sample Questions &amp; Answers', 'Free for students', !SAMPLES['cbse:' + id]) +
         tile("cbPickMode('syl')", 'CBSE Syllabus 2026-27', 'Free for students', !CBSE_DOCS[id + '|syllabus']) +
         (cbOnBoard(c) ? tile("cbPickMode('pyq')", "CBSE Previous Years' Question Papers", 'Board papers. Free for students', !PYQ_YEARS.some(y => CBSE_DOCS[id + '|pyq|' + y])) : '') + '</div>';
     } else if (browse.mode === 'pyq') {
       const id = browse.courseId;
       html += `<h2 style="font-size:24px;font-weight:700;margin-bottom:4px">${esc(classTitle(c))}: ${esc(CB_MODES.pyq)}</h2><p style="color:var(--text-muted);font-size:13px;margin-bottom:20px">Choose a year. Free for every registered student.</p><div class="class-grid">` +
         PYQ_YEARS.map(y => { const info = CBSE_DOCS[id + '|pyq|' + y]; return tile(`cbOpenPyq(${y})`, String(y), info ? (info.pages ? info.pages + ' pages. Free' : 'Free') : 'Coming soon', !info); }).join('') + '</div>';
+    } else if (browse.mode === 'smp') {
+      html += `<h2 style="font-size:24px;font-weight:700;margin-bottom:4px">${esc(classTitle(c))}: ${esc(CB_MODES.smp)}</h2><p style="color:var(--text-muted);font-size:13px;margin-bottom:16px">Free for every registered student. Try the questions and open each answer.</p>`;
     } else if (browse.mode === 'syl') {
       const kind = browse.mode === 'syl' ? 'syllabus' : 'pyq', info = CBSE_DOCS[browse.courseId + '|' + kind], nm = CB_MODES[browse.mode];
       html += `<h2 style="font-size:24px;font-weight:700;margin-bottom:4px">${esc(classTitle(c))}: ${esc(nm)}</h2><p style="color:var(--text-muted);font-size:13px">Free for every registered student.</p>` +
@@ -6546,7 +6549,7 @@ function copyText(t, btn) {
   };
   function sampleKeyNow() {
     const b = browse;
-    if (b.cat === 'cbse') return b.courseId ? 'cbse:' + b.courseId : null;
+    if (b.cat === 'cbse') return (b.courseId && b.mode !== 'syl') ? 'cbse:' + b.courseId : null;
     if (b.cat === 'cuet') return (b.test && b.sid) ? 'cuet:' + b.test + '/' + b.sid : null;
     if (b.cat === 'stgt') {
       if (!b.grp || !b.div) return null;
