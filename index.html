@@ -929,7 +929,7 @@ body.preview-mode { padding-bottom: 64px; }
             <button class="wl-btn ghost" onclick="showScreen('login')">I have an account</button>
             <button class="wl-btn ghost" id="installBtn" style="display:none" type="button">Add to home screen</button>
           </div>
-          <p class="wl-sub">Opens in any browser on your phone or laptop. Nothing to install.</p>
+          <p class="wl-sub">Opens in any browser on your phone or laptop. Installing is optional: <a href="download-youredusphere-app.html" style="color:inherit;text-decoration:underline">download the app</a>.</p>
         </div>
         <div class="wl-conf" id="wlConf">
           <h3>Build your pick</h3>
@@ -964,6 +964,7 @@ body.preview-mode { padding-bottom: 64px; }
   <div class="wl-sec">
     <h2>Explore study material.</h2>
     <nav class="wl-explore" aria-label="Study material">
+      <a href="download-youredusphere-app.html">Download the app</a>
       <a href="tripura-tet-study-material.html">Tripura TET</a>
       <a href="stpgt-physics-tripura.html">STPGT Physics</a>
       <a href="stgt-tripura-study-material.html">STGT</a>
@@ -6717,7 +6718,11 @@ function copyText(t, btn) {
   }
   var deferred = null, btn = function () { return document.getElementById('installBtn'); };
   window.addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault(); deferred = e; var b = btn(); if (b) b.style.display = '';
+    e.preventDefault(); deferred = e; var b = btn();
+    if (b) {
+      b.textContent = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ? 'Add to home screen' : 'Install app';
+      b.style.display = '';
+    }
   });
   document.addEventListener('click', function (e) {
     if (e.target && e.target.id === 'installBtn' && deferred) {
