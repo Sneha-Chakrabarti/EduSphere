@@ -9,7 +9,28 @@
     console.info('EduSphere: demo mode (no Supabase configuration found).');
     return;
   }
-  var sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, { auth: { persistSession: false } });
+  // Sessions.
+  // Students stay signed in until SESSION_DAYS days after their last visit (the clock restarts each visit).
+  // The admin session lives in sessionStorage only, so it ends when the tab is closed or after ADMIN_IDLE_HOURS idle.
+  var SESSION_DAYS = 30;
+  var ADMIN_IDLE_HOURS = 8;
+  var ADMIN_MODE = !!window.__EDU_ADMIN_MODE;
+  var AUTH_KEY = ADMIN_MODE ? 'edu_admin_auth' : 'edu_auth';
+  var ACTIVE_KEY = ADMIN_MODE ? 'edu_admin_active' : 'edu_last_active';
+  var ST;
+  try { ST = ADMIN_MODE ? window.sessionStorage : window.localStorage; ST.getItem('x'); }
+  catch (e) { var mem = {}; ST = { getItem: function (k) { return k in mem ? mem[k] : null; }, setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; } }; }
+  var sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: AUTH_KEY, storage: ST }
+  });
+  function touch() { try { ST.setItem(ACTIVE_KEY, String(Date.now())); } catch (e) {} }
+  function clearActive() { try { ST.removeItem(ACTIVE_KEY); } catch (e) {} }
+  function sessionFresh() {
+    var t = 0; try { t = +ST.getItem(ACTIVE_KEY) || 0; } catch (e) {}
+    var limit = ADMIN_MODE ? ADMIN_IDLE_HOURS * 3600000 : SESSION_DAYS * 86400000;
+    return t > 0 && Date.now() - t < limit;
+  }
+  function endRestoring() { try { document.documentElement.className = document.documentElement.className.replace(/\bedu-restoring\b/g, '').trim(); } catch (e) {} }
 
   // ---------- helpers ----------
   function synthEmail(mobile) { return mobile + '@students.example.com'; }
@@ -178,7 +199,7 @@
     if (res.data.session) {
       var p = await sb.from('profiles').select('student_id').eq('id', res.data.user.id).single();
       sid = p.data && p.data.student_id;
-      await sb.auth.signOut();
+      await sb.auth.signOut({ scope: 'local' });
     }
     box.style.display = 'none';
     ['suName', 'suFather', 'suMother', 'suAddress', 'suParentMobile', 'suEmail', 'suMobile', 'suPw', 'suPw2'].forEach(function (x) { document.getElementById(x).value = ''; });
@@ -204,22 +225,17 @@
     return p.data || null;
   }
 
-  doLogin = async function () {
-    var id = document.getElementById('loginId').value.trim();
-    var pw = document.getElementById('loginPw').value;
-    if (!id || !pw) return fail('Please enter your Student ID and password.');
-    showToast('Verifying credentials and device...');
-    var prof = await signInWith(id, pw);
-    if (!prof) return fail('Invalid Student ID or password.');
-    if (prof.role === 'admin') { await sb.auth.signOut(); return fail('Please use the admin login.'); }
+  // Runs after a successful sign-in, or when a saved session is restored.
+  async function finishLogin(prof, restored) {
     var fp = deviceFp();
     var b = await sb.rpc('bind_device', { fp: fp, label: deviceLabel() });
-    if (b.data === 'BLOCKED') { await sb.auth.signOut(); return fail('This account is blocked. Please contact the admin.'); }
+    if (restored && b.error) { showToast('Could not reach the server. Please log in again.', 'warning'); return false; }
+    if (b.data === 'BLOCKED') { await sb.auth.signOut({ scope: 'local' }); clearActive(); fail('This account is blocked. Please contact the admin.'); return false; }
     if (b.data === 'DEVICE_MISMATCH') {
-      await sb.rpc('request_device_change', { fp: fp });
-      await sb.auth.signOut();
-      showToast('This account is registered to another device. A device change request has been sent to the admin. You can log in here once it is approved.', 'warning');
-      return;
+      if (!restored) await sb.rpc('request_device_change', { fp: fp });
+      await sb.auth.signOut({ scope: 'local' }); clearActive();
+      showToast(restored ? 'Please log in again on this device.' : 'This account is registered to another device. A device change request has been sent to the admin. You can log in here once it is approved.', 'warning');
+      return false;
     }
     var again = await sb.from('profiles').select('*').eq('id', prof.id).single();
     var acc = mapProfile(again.data || prof);
@@ -235,14 +251,28 @@
     document.getElementById('menuName').textContent = acc.name.split(' ')[0];
     document.getElementById('hubName').textContent = acc.name.split(' ')[0];
     currentCat = null;
-    showToast('Login successful.', 'success');
+    touch();
+    showToast(restored ? 'Welcome back, ' + acc.name.split(' ')[0] + '.' : 'Login successful.', 'success');
     showScreen('home');
     refreshMenu();
-    logEvent(acc.id, 'LOGIN', fp.slice(0, 8), 'OK');
+    if (!restored) logEvent(acc.id, 'LOGIN', fp.slice(0, 8), 'OK');
+    return true;
+  }
+
+  doLogin = async function () {
+    var id = document.getElementById('loginId').value.trim();
+    var pw = document.getElementById('loginPw').value;
+    if (!id || !pw) return fail('Please enter your Student ID and password.');
+    showToast('Verifying credentials and device...');
+    var prof = await signInWith(id, pw);
+    if (!prof) return fail('Invalid Student ID or password.');
+    if (prof.role === 'admin') { await sb.auth.signOut({ scope: 'local' }); return fail('Invalid Student ID or password.'); }
+    await finishLogin(prof, false);
   };
 
   logout = async function () {
-    try { await sb.auth.signOut(); } catch (e) {}
+    try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {}
+    clearActive();
     currentUser = null;
     clearCart();
     payments.length = 0;
@@ -555,27 +585,33 @@
   };
 
   // ---------- admin ----------
-  doAdminLogin = async function () {
-    var id = document.getElementById('adminId').value.trim();
-    var pw = document.getElementById('adminPw').value;
-    if (!id || !pw) return fail('Enter the admin ID and password.');
-    var prof = await signInWith(id, pw);
-    if (!prof || prof.role !== 'admin') {
-      await sb.auth.signOut();
-      return fail('Invalid admin ID or password.');
-    }
+  async function enterAdmin(prof, restored) {
     adminUser = { id: prof.student_id, name: prof.name, password: '' };
-    document.getElementById('adminId').value = '';
-    document.getElementById('adminPw').value = '';
-    document.getElementById('adminLoginBox').style.display = 'none';
+    var ai = document.getElementById('adminId'), ap = document.getElementById('adminPw');
+    if (ai) ai.value = '';
+    if (ap) ap.value = '';
     var sp = document.querySelector('#screen-admin .topbar-actions span');
     if (sp) sp.textContent = adminUser.id + ' (' + adminUser.name + ')';
     await loadMaterials();
     await loadAdminData();
-    logEvent(adminUser.id, 'ADMIN_LOGIN', 'admin_panel', 'OK');
+    if (!restored) logEvent(adminUser.id, 'ADMIN_LOGIN', 'admin_panel', 'OK');
+    touch();
     showScreen('admin');
     switchAdminTab('overview', document.querySelector('#screen-admin .sidebar-nav a'));
-    showToast('Welcome, ' + adminUser.id + '.', 'success');
+    showToast(restored ? 'Welcome back, ' + adminUser.id + '.' : 'Welcome, ' + adminUser.id + '.', 'success');
+  }
+  doAdminLogin = async function () {
+    var idEl = document.getElementById('adminId'), pwEl = document.getElementById('adminPw');
+    if (!idEl || !pwEl) return;
+    var id = idEl.value.trim();
+    var pw = pwEl.value;
+    if (!id || !pw) return fail('Enter the admin ID and password.');
+    var prof = await signInWith(id, pw);
+    if (!prof || prof.role !== 'admin') {
+      await sb.auth.signOut({ scope: 'local' });
+      return fail('Invalid admin ID or password.');
+    }
+    await enterAdmin(prof, false);
   };
 
   async function setPayment(utr, status, evt, msg, kind) {
@@ -622,7 +658,12 @@
     logEvent(adminId(), 'RESET_PASSWORD · ' + id);
     await loadAdminData();
     refreshAdmin();
-    openAdminModal('Password reset', '<p style="font-size:13px">Temporary password for <strong>' + esc(id) + '</strong>:</p><div style="background:#f1f5f9;padding:12px 16px;border-radius:6px;font-family:monospace;margin:12px 0">' + esc(tmp) + '</div><p style="font-size:12px;color:var(--text-muted)">Share it with the student or parent on WhatsApp.</p>', '');
+    window.__credMsg = 'YourEduSphere login\nStudent ID: ' + id + '\nTemporary password: ' + tmp + '\nPlease log in and change your password using the Change password button.';
+    openAdminModal('Password reset',
+      '<p style="font-size:13px">Temporary password for <strong>' + esc(a.name) + '</strong> (<code>' + esc(id) + '</code>):</p>' +
+      '<div style="background:#f1f5f9;padding:12px 16px;border-radius:6px;font-family:monospace;margin:12px 0;white-space:pre-line">Student ID: ' + esc(id) + '\nTemporary password: ' + esc(tmp) + '</div>' +
+      '<p style="font-size:12px;color:var(--text-muted)">Send this to the student or parent on WhatsApp' + (a.mobile ? ' (student ' + esc(a.mobile) + (a.parentMobile ? ', parent ' + esc(a.parentMobile) : '') + ')' : '') + '. The student can change it after logging in. Passwords are stored as one-way hashes, so an old password can never be read back; a reset is the only way.</p>',
+      '<button class="btn btn-primary" onclick="copyText(window.__credMsg,this)">Copy message</button>');
   };
   deleteAccount = async function (id) {
     var a = acc(id); if (!a) return;
@@ -1355,8 +1396,103 @@
   var _doAdminLogin2 = doAdminLogin;
   doAdminLogin = async function () { await _doAdminLogin2(); if (adminUser) ensureLibraryTab(); };
 
+  // ---------- stay signed in ----------
+  // Keep the clock moving while the person uses the app.
+  var lastTouch = 0;
+  ['click', 'keydown', 'touchstart'].forEach(function (ev) {
+    document.addEventListener(ev, function () {
+      if ((currentUser || adminUser) && Date.now() - lastTouch > 60000) { lastTouch = Date.now(); touch(); }
+    }, true);
+  });
+  // Every minute: a blocked student, or one whose sessions the admin ended, is logged out.
+  setInterval(async function () {
+    if (ADMIN_MODE || !currentUser || !currentUser.uid) return;
+    try {
+      var r = await sb.from('profiles').select('status').eq('id', currentUser.uid).single();
+      if (r.data && r.data.status === 'Blocked') { showToast('This account has been blocked. Please contact the admin.', 'error'); logout(); }
+      else if (r.error && /JWT|token|session|auth/i.test(r.error.message || '')) { showToast('You have been logged out. Please log in again.', 'warning'); logout(); }
+    } catch (e) {}
+  }, 60000);
+  // The admin screen "Exit" button also ends the admin session.
+  var _showScreenOut = showScreen;
+  showScreen = function (id) {
+    if (id === 'login' && adminUser) { try { sb.auth.signOut({ scope: 'local' }).then(function () {}, function () {}); } catch (e) {} clearActive(); }
+    _showScreenOut(id);
+  };
+
+  // Student change-password (used after the admin gives a temporary password).
+  window.openChangePassword = function () {
+    if (!currentUser) return;
+    var f = function (i, l, ac) { return '<div class="form-group"><label>' + l + '</label><input id="' + i + '" type="password" autocomplete="' + ac + '"></div>'; };
+    openAdminModal('Change password',
+      f('cpOld', 'Current password', 'current-password') + f('cpNew', 'New password (at least 8 characters)', 'new-password') + f('cpNew2', 'Repeat new password', 'new-password') +
+      '<div id="cpErr" style="display:none;background:#fee2e2;border:1px solid #fca5a5;color:#b91c1c;border-radius:8px;padding:10px 12px;font-size:12px"></div>',
+      '<button class="btn btn-primary" onclick="doChangePassword()">Save password</button>');
+  };
+  window.doChangePassword = async function () {
+    var g = function (i) { return document.getElementById(i).value; };
+    var box = document.getElementById('cpErr');
+    var bad = function (m) { box.textContent = m; box.style.display = 'block'; };
+    var oldPw = g('cpOld'), p1 = g('cpNew'), p2 = g('cpNew2');
+    if (!oldPw) return bad('Enter your current password.');
+    if (p1.length < 8) return bad('The new password must have at least 8 characters.');
+    if (p1 !== p2) return bad('The two new passwords do not match.');
+    if (p1 === oldPw) return bad('The new password must be different from the current one.');
+    var e = await sb.rpc('login_email', { identifier: currentUser.id });
+    if (e.error || !e.data) return bad('Could not check your account. Try again.');
+    var s1 = await sb.auth.signInWithPassword({ email: e.data, password: oldPw });
+    if (s1.error) return bad('The current password is not correct.');
+    var u = await sb.auth.updateUser({ password: p1 });
+    if (u.error) return bad(u.error.message || 'Could not change the password.');
+    touch();
+    closeAdminModal();
+    showToast('Password changed.', 'success');
+  };
+  ['screen-home'].forEach(function (sid) {
+    var scr = document.getElementById(sid); if (!scr) return;
+    var lo = scr.querySelector('button[onclick="logout()"]'); if (!lo) return;
+    var c = document.createElement('button');
+    c.className = 'btn btn-secondary btn-sm'; c.type = 'button'; c.textContent = '\uD83D\uDD11 Password'; c.title = 'Change password'; c.style.whiteSpace = 'nowrap'; c.onclick = window.openChangePassword;
+    lo.parentNode.insertBefore(c, lo);
+  });
+
+  // ---------- admin page: only the admin form is shown ----------
+  function mountAdminLogin() {
+    var box = document.querySelector('#screen-login .login-box');
+    if (!box) return;
+    box.innerHTML = '<span class="logo">YourEdu<span style="color:var(--accent)">Sphere</span></span>' +
+      '<p class="login-tagline">Admin sign in</p>' +
+      '<div class="form-group"><label>Admin ID</label><input id="adminId" placeholder="Admin ID" autocomplete="username"></div>' +
+      '<div class="form-group"><label>Password</label><input id="adminPw" type="password" placeholder="Admin password" autocomplete="current-password"></div>' +
+      '<button class="btn btn-primary" style="width:100%;justify-content:center;padding:10px" onclick="doAdminLogin()">Log in as admin</button>';
+    var after = document.querySelector('#screen-login > div:not(.login-box)'); if (after) after.remove();
+    document.title = 'Admin | YourEduSphere';
+    var st2 = document.createElement('style');
+    st2.textContent = '#screen-login .omr-panel{display:none!important}#screen-login.active{display:flex!important;align-items:center;justify-content:center}#screen-login .login-box{margin:40px auto!important}';
+    document.head.appendChild(st2);
+    var m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex, nofollow'; document.head.appendChild(m);
+    ['adminId', 'adminPw'].forEach(function (i) { document.getElementById(i).addEventListener('keydown', function (ev) { if (ev.key === 'Enter') doAdminLogin(); }); });
+  }
+
   // ---------- start ----------
-  sb.auth.signOut().then(function () {}, function () {});
+  async function restoreSession() {
+    var s = await sb.auth.getSession();
+    var sess = s && s.data && s.data.session;
+    if (!sess) return;
+    if (!sessionFresh()) { await sb.auth.signOut({ scope: 'local' }); clearActive(); return; }
+    var p = await sb.from('profiles').select('*').eq('id', sess.user.id).single();
+    if (!p.data) { return; }
+    if (ADMIN_MODE) {
+      if (p.data.role !== 'admin') { await sb.auth.signOut({ scope: 'local' }); clearActive(); return; }
+      await enterAdmin(p.data, true);
+      if (typeof ensureLibraryTab === 'function') ensureLibraryTab();
+    } else {
+      if (p.data.role === 'admin') { await sb.auth.signOut({ scope: 'local' }); clearActive(); return; }
+      await finishLogin(p.data, true);
+    }
+  }
+  if (ADMIN_MODE) { mountAdminLogin(); showScreen('login'); }
+  restoreSession().then(endRestoring, endRestoring);
   loadMaterials().then(function () { if (typeof refreshMenu === 'function') refreshMenu(); });
   console.info('EduSphere: live mode (Supabase).');
 })();
