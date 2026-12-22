@@ -7,6 +7,14 @@
   var CFG = window.EDU_CONFIG || {};
   if (!CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY || !window.supabase) {
     console.info('EduSphere: demo mode (no Supabase configuration found).');
+    if (CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && !window.supabase) {
+      // The site is configured, but the login library did not load (blocked network or ad blocker). Say so instead of showing demo data.
+      var bar = document.createElement('div');
+      bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:100000;background:#b91c1c;color:#fff;padding:10px 14px;font:14px sans-serif;text-align:center';
+      bar.textContent = 'Could not load the login service. Check your internet, turn off any ad blocker or VPN, then reload the page.';
+      document.body.appendChild(bar);
+      try { document.documentElement.className = document.documentElement.className.replace(/\bedu-restoring\b/g, ''); } catch (e) {}
+    }
     return;
   }
   // Sessions.
@@ -216,13 +224,35 @@
     showToast(sid ? 'Account created: ' + sid : 'Account created.', 'success');
   };
 
+  // __signInStage says where a failed sign-in stopped: 0 server error, 1 ID not found, 2 password not accepted, 3 profile unreadable.
   async function signInWith(identifier, pw) {
+    window.__signInStage = 0;
     var e = await sb.rpc('login_email', { identifier: identifier });
-    if (e.error || !e.data) return null;
+    if (e.error) { console.warn('EduSphere sign-in: lookup error', e.error.message); return null; }
+    window.__signInStage = 1;
+    if (!e.data) return null;
+    window.__signInStage = 2;
     var s = await sb.auth.signInWithPassword({ email: e.data, password: pw });
-    if (s.error || !s.data || !s.data.user) return null;
+    if (s.error || !s.data || !s.data.user) { console.warn('EduSphere sign-in: password step', s.error && s.error.message); return null; }
+    window.__signInStage = 3;
     var p = await sb.from('profiles').select('*').eq('id', s.data.user.id).single();
+    if (p.error) console.warn('EduSphere sign-in: profile step', p.error.message);
     return p.data || null;
+  }
+
+  // Phones often add a space to pasted passwords or change the case of an ID. If the first try fails, retry those variants.
+  async function signInSmart(identifier, pw) {
+    var tries = [[identifier, pw]], t = pw.trim(), u = identifier.toUpperCase();
+    if (t !== pw) tries.push([identifier, t]);
+    if (u !== identifier) { tries.push([u, pw]); if (t !== pw) tries.push([u, t]); }
+    var firstStage = null;
+    for (var i = 0; i < tries.length; i++) {
+      var r = await signInWith(tries[i][0], tries[i][1]);
+      if (firstStage === null) firstStage = window.__signInStage;
+      if (r) return r;
+    }
+    window.__signInStage = firstStage;
+    return null;
   }
 
   // Runs after a successful sign-in, or when a saved session is restored.
@@ -264,7 +294,7 @@
     var pw = document.getElementById('loginPw').value;
     if (!id || !pw) return fail('Please enter your Student ID and password.');
     showToast('Verifying credentials and device...');
-    var prof = await signInWith(id, pw);
+    var prof = await signInSmart(id, pw);
     if (!prof) return fail('Invalid Student ID or password.');
     if (prof.role === 'admin') { await sb.auth.signOut({ scope: 'local' }); return fail('Invalid Student ID or password.'); }
     await finishLogin(prof, false);
@@ -606,10 +636,11 @@
     var id = idEl.value.trim();
     var pw = pwEl.value;
     if (!id || !pw) return fail('Enter the admin ID and password.');
-    var prof = await signInWith(id, pw);
+    var prof = await signInSmart(id, pw);
     if (!prof || prof.role !== 'admin') {
+      var code = !prof ? window.__signInStage : 4;
       await sb.auth.signOut({ scope: 'local' });
-      return fail('Invalid admin ID or password.');
+      return fail('Invalid admin ID or password. (code ' + code + ')');
     }
     await enterAdmin(prof, false);
   };
@@ -1486,6 +1517,7 @@
       if (p.data.role !== 'admin') { await sb.auth.signOut({ scope: 'local' }); clearActive(); return; }
       await enterAdmin(p.data, true);
       if (typeof ensureLibraryTab === 'function') ensureLibraryTab();
+      if (typeof renderApprovals === 'function') { renderApprovals(); var nv = document.getElementById('navApprovals'); if (nv) switchAdminTab('approvals', nv); }
     } else {
       if (p.data.role === 'admin') { await sb.auth.signOut({ scope: 'local' }); clearActive(); return; }
       await finishLogin(p.data, true);
