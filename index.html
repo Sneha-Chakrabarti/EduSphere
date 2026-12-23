@@ -721,6 +721,12 @@ body.preview-mode { padding-bottom: 64px; }
 #screen-kids4 .topbar { background: rgba(255, 255, 255, .85); backdrop-filter: blur(8px); }
 #kidsBody4 { width: 100%; max-width: 1000px; margin: 0 auto; padding: 20px 18px 60px; }
 </style>
+<style id="kids5Css">
+#screen-kids5 { background: linear-gradient(180deg, #dff3ff 0%, #fff8e6 60%, #eaffe9 100%); font-family: var(--font-ui, 'Figtree', system-ui, sans-serif); color: #1d2547; }
+#screen-kids5 * { box-sizing: border-box; }
+#screen-kids5 .topbar { background: rgba(255, 255, 255, .85); backdrop-filter: blur(8px); }
+#kidsBody5 { width: 100%; max-width: 1000px; margin: 0 auto; padding: 20px 18px 60px; }
+</style>
 <style id="faqCss">
 #screen-welcome .wl-explore { display: flex; flex-wrap: wrap; gap: 10px; max-width: 820px; }
 #screen-welcome .wl-explore a { background: #fff; border: 1px solid #dfe3f4; border-radius: 999px; padding: 10px 18px; font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; }
@@ -1315,8 +1321,8 @@ function copyText(t, btn) {
   <div class="topbar">
     <div class="logo">YourEdu<span style="color:var(--accent)">Sphere</span> <span style="font-size:14px;font-weight:600;color:#55608a">Play and Learn</span></div>
     <div class="topbar-actions">
-      <button class="btn btn-secondary btn-sm" onclick="showScreen('home')">Subjects</button>
-      <button class="btn btn-secondary btn-sm" onclick="logout()">Log Out</button>
+      <button class="btn btn-secondary btn-sm" data-jr="subj" onclick="jrSubjects()">Subjects</button>
+      <button class="btn btn-secondary btn-sm" data-jr="out" onclick="jrLogout()">Log Out</button>
     </div>
   </div>
   <div id="kidsBody"></div>
@@ -1326,8 +1332,8 @@ function copyText(t, btn) {
   <div class="topbar">
     <div class="logo">YourEdu<span style="color:var(--accent)">Sphere</span> <span style="font-size:14px;font-weight:600;color:#55608a">Junior Classes</span></div>
     <div class="topbar-actions">
-      <button class="btn btn-secondary btn-sm" onclick="showScreen('home')">Subjects</button>
-      <button class="btn btn-secondary btn-sm" onclick="logout()">Log Out</button>
+      <button class="btn btn-secondary btn-sm" data-jr="subj" onclick="jrSubjects()">Subjects</button>
+      <button class="btn btn-secondary btn-sm" data-jr="out" onclick="jrLogout()">Log Out</button>
     </div>
   </div>
   <div class="jr-wrap">
@@ -1360,20 +1366,20 @@ function copyText(t, btn) {
       </div>
 
       <h2 class="jr-h" id="jrNow">What is available now</h2>
-      <p class="jr-lead">We are building the junior section one class at a time. Class 1 to Class 4 Maths are open. Class 4 is still growing chapter by chapter.</p>
+      <p class="jr-lead">We are building the junior section one class at a time. Class 1 to Class 5 Maths are open. Class 4 is still growing chapter by chapter.</p>
       <table class="jr-now">
         <tr><th>Class</th><th>Subject</th><th>What is inside</th><th>Status</th></tr>
         <tr><td>Class 1</td><td>Maths</td><td>13 chapters, 40 games, 14 quizzes</td><td class="jr-ok">Available</td></tr>
         <tr><td>Class 2</td><td>Maths</td><td>12 chapters, 37 games, 13 quizzes</td><td class="jr-ok">Available</td></tr>
         <tr><td>Class 3</td><td>Maths</td><td>14 chapters, 56 games, 15 quizzes</td><td class="jr-ok">Available</td></tr>
         <tr><td>Class 4</td><td>Maths</td><td>7 chapters so far, 42 games, 8 quizzes</td><td class="jr-ok">Available, growing</td></tr>
-        <tr><td>Class 5</td><td>To be announced</td><td>Being prepared</td><td class="jr-soon">Coming soon</td></tr>
+        <tr><td>Class 5</td><td>Maths</td><td>15 chapters, 70 games, 16 quizzes</td><td class="jr-ok">Available</td></tr>
       </table>
 
       <h2 class="jr-h">Safe and calm</h2>
       <div class="jr-safe">
         <div><b>No ads, no chat</b>Children cannot message anyone or open outside links from the games.</div>
-        <div><b>Original content</b>The stories and games are written for YourEduSphere. They follow the topics of the CBSE Class 1 to Class 4 Maths books and do not copy them.</div>
+        <div><b>Original content</b>The stories and games are written for YourEduSphere. They follow the topics of the CBSE Class 1 to Class 5 Maths books and do not copy them.</div>
         <div><b>Progress stays on the device</b>Stars and quiz scores are saved in the browser of the device your child uses. A different device starts fresh for now.</div>
       </div>
 
@@ -1391,7 +1397,6 @@ function copyText(t, btn) {
         <details><summary>Which device does my child need?</summary><p>Any phone, tablet or computer with a web browser and an internet connection. A tablet or large phone is easiest for small hands.</p></details>
         <details><summary>Does it replace school or the textbook?</summary><p>No. It is a practice companion for what your child learns at school. The textbook and the teacher stay the main source.</p></details>
         <details><summary>Can my child play without me?</summary><p>Yes. The games need no reading skill beyond short sentences, and Mithu can read aloud. We still suggest you sit in for the first session.</p></details>
-        <details><summary>Why is Class 5 not open yet?</summary><p>Each class needs its own games and quizzes, written and tested before it goes live. Class 1 to Class 4 Maths come first.</p></details>
         <details><summary>Who do I contact with a question?</summary><p>Write to edusphere.admin@gmail.com or call 9907661474.</p></details>
       </div>
 
@@ -1407,7 +1412,7 @@ function copyText(t, btn) {
         <button class="jr-tile" style="--c:#cfe8ff" onclick="openKids2()"><span class="n">2</span><b>Class 2 Maths</b><small>Play and Learn with Mithu. 12 chapters, 37 games, 13 quizzes.</small><span class="tag">Open</span></button>
         <button class="jr-tile" style="--c:#d6f5dd" onclick="openKids3()"><span class="n">3</span><b>Class 3 Maths</b><small>Play and Learn with Mithu. 14 chapters, 56 games, 15 quizzes.</small><span class="tag">Open</span></button>
         <button class="jr-tile" style="--c:#ffd9e2" onclick="openKids4()"><span class="n">4</span><b>Class 4 Maths</b><small>Play and Learn. 7 chapters so far, 42 games, 8 quizzes. More chapters are coming.</small><span class="tag">Open</span></button>
-        <div class="jr-tile lock" style="--c:#e6dcff"><span class="n">5</span><b>Class 5</b><small>Games and quizzes are being prepared.</small><span class="tag">Coming soon</span></div>
+        <button class="jr-tile" style="--c:#e6dcff" onclick="openKids5()"><span class="n">5</span><b>Class 5 Maths</b><small>Play and Learn with Mithu. 15 chapters, 70 games, 16 quizzes.</small><span class="tag">Open</span></button>
       </div>
     </div>
   </div>
@@ -1417,8 +1422,8 @@ function copyText(t, btn) {
   <div class="topbar">
     <div class="logo">YourEdu<span style="color:var(--accent)">Sphere</span> <span style="font-size:14px;font-weight:600;color:#55608a">Class 2 Maths</span></div>
     <div class="topbar-actions">
-      <button class="btn btn-secondary btn-sm" onclick="showScreen('home')">Subjects</button>
-      <button class="btn btn-secondary btn-sm" onclick="logout()">Log Out</button>
+      <button class="btn btn-secondary btn-sm" data-jr="subj" onclick="jrSubjects()">Subjects</button>
+      <button class="btn btn-secondary btn-sm" data-jr="out" onclick="jrLogout()">Log Out</button>
     </div>
   </div>
   <div id="kidsBody2"></div>
@@ -1428,8 +1433,8 @@ function copyText(t, btn) {
   <div class="topbar">
     <div class="logo">YourEdu<span style="color:var(--accent)">Sphere</span> <span style="font-size:14px;font-weight:600;color:#55608a">Class 3 Maths</span></div>
     <div class="topbar-actions">
-      <button class="btn btn-secondary btn-sm" onclick="showScreen('home')">Subjects</button>
-      <button class="btn btn-secondary btn-sm" onclick="logout()">Log Out</button>
+      <button class="btn btn-secondary btn-sm" data-jr="subj" onclick="jrSubjects()">Subjects</button>
+      <button class="btn btn-secondary btn-sm" data-jr="out" onclick="jrLogout()">Log Out</button>
     </div>
   </div>
   <div id="kidsBody3"></div>
@@ -1439,11 +1444,22 @@ function copyText(t, btn) {
   <div class="topbar">
     <div class="logo">YourEdu<span style="color:var(--accent)">Sphere</span> <span style="font-size:14px;font-weight:600;color:#55608a">Class 4 Maths</span></div>
     <div class="topbar-actions">
-      <button class="btn btn-secondary btn-sm" onclick="showScreen('home')">Subjects</button>
-      <button class="btn btn-secondary btn-sm" onclick="logout()">Log Out</button>
+      <button class="btn btn-secondary btn-sm" data-jr="subj" onclick="jrSubjects()">Subjects</button>
+      <button class="btn btn-secondary btn-sm" data-jr="out" onclick="jrLogout()">Log Out</button>
     </div>
   </div>
   <div id="kidsBody4"></div>
+</div>
+
+<div id="screen-kids5" class="screen">
+  <div class="topbar">
+    <div class="logo">YourEdu<span style="color:var(--accent)">Sphere</span> <span style="font-size:14px;font-weight:600;color:#55608a">Class 5 Maths</span></div>
+    <div class="topbar-actions">
+      <button class="btn btn-secondary btn-sm" data-jr="subj" onclick="jrSubjects()">Subjects</button>
+      <button class="btn btn-secondary btn-sm" data-jr="out" onclick="jrLogout()">Log Out</button>
+    </div>
+  </div>
+  <div id="kidsBody5"></div>
 </div>
 
 <div id="screen-signup" class="screen" style="background:linear-gradient(135deg,#f0f9ff,#eff6ff)">
@@ -1800,6 +1816,7 @@ function copyText(t, btn) {
       <div class="avatar" style="background:#7c3aed">A</div>
       <span style="font-size:12px;color:var(--text-muted)">admin@eduvault.in</span>
       <button class="btn btn-primary btn-sm" onclick="startStudentPreview()">👁️ View as student</button>
+      <button class="btn btn-primary btn-sm" onclick="openAdminJunior()">🎮 Junior games</button>
       <button class="btn btn-secondary btn-sm" onclick="showScreen('login')">Exit</button>
     </div>
   </div>
@@ -1807,6 +1824,7 @@ function copyText(t, btn) {
     <div class="sidebar">
       <div class="sidebar-nav">
         <a onclick="startStudentPreview()">👁️&nbsp; View as student</a>
+        <a onclick="openAdminJunior()">🎮&nbsp; Junior games (Class 1 to 5)</a>
         <a class="active" onclick="switchAdminTab('overview',this)">📊&nbsp; Overview</a>
         <a onclick="switchAdminTab('students',this)">👥&nbsp; Students</a>
         <a onclick="switchAdminTab('materials',this)">📚&nbsp; Materials</a>
@@ -6474,6 +6492,862 @@ function copyText(t, btn) {
   window.openKids4 = function () { init(); window.showScreen("kids4"); vHome(); };
 })();
 
+</script>
+<script id="kids5Js">
+(function () {
+  "use strict";
+  var $ = function (s) { return (B || document).querySelector(s); };
+  var R = function (n) { return Math.floor(Math.random() * n); };
+  function shuf(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = R(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pick(a) { return a[R(a.length)]; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function plain(h) { return String(h).replace(/<br\s*\/?>/g, " ").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").trim(); }
+  var S = { voice: false, snd: true }, G = null, Q = null, B = null, back = "home";
+  var PRAISE = ["Super!", "Well done!", "You are a star!", "Great job!", "Yes! That is right!", "Wonderful!"];
+  var TRY = ["Oops! Try again.", "Nearly there! Look again.", "Not this one. Try another."];
+  var CS = ["#ef4444", "#2b8be6", "#3bb273", "#ff9f1c", "#8b5cf6", "#ec4899"];
+
+  /* ---------- progress ---------- */
+  function uid() { try { var u = (typeof currentUser !== "undefined") && currentUser; return "kd5_" + ((u && (u.id || u.studentId || u.name)) || "guest"); } catch (e) { return "kd5_guest"; } }
+  function load() { try { var p = JSON.parse(localStorage.getItem(uid())); if (p && p.g) return p; } catch (e) {} return { g: {}, q: {} }; }
+  function save(p) { try { localStorage.setItem(uid(), JSON.stringify(p)); } catch (e) {} }
+  function totalStars(P) { var t = 0; for (var k in P.g) t += P.g[k]; return t; }
+  function firstName() { try { var u = (typeof currentUser !== "undefined") && currentUser; return u && u.name ? String(u.name).split(" ")[0] : "friend"; } catch (e) { return "friend"; } }
+
+  /* ---------- sound, voice, effects ---------- */
+  var AC;
+  function tone(f, d, t) { if (!S.snd) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); var o = AC.createOscillator(), g = AC.createGain(); o.type = t || "sine"; o.frequency.value = f; g.gain.value = 0.14; o.connect(g); g.connect(AC.destination); o.start(); g.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + d); o.stop(AC.currentTime + d); } catch (e) {} }
+  function good() { tone(660, 0.15); setTimeout(function () { tone(880, 0.25); }, 120); }
+  function bad() { tone(200, 0.3, "triangle"); }
+  function speak(t, force) { if (!S.voice && !force) return; if (!window.speechSynthesis) return; try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(plain(t)); u.lang = "en-IN"; u.rate = 0.85; u.pitch = 1.25; speechSynthesis.speak(u); } catch (e) {} }
+  function mood(c) { var m = $("#mithu"); if (!m) return; m.classList.remove("cheer", "oops"); m.getBoundingClientRect(); m.classList.add(c); setTimeout(function () { m.classList.remove(c); }, 800); }
+  function confetti(n) { var d = document.createElement("div"); d.className = "kd-conf"; for (var i = 0; i < n; i++) { var e = document.createElement("i"); e.style.left = R(100) + "%"; e.style.background = pick(CS); e.style.animationDelay = (Math.random() * 0.6) + "s"; d.appendChild(e); } document.body.appendChild(d); setTimeout(function () { d.remove(); }, 3200); }
+
+  /* ---------- mascot ---------- */
+  var MITHU = '<svg class="kd-mithu" id="mithu" viewBox="0 0 96 112" role="img" aria-label="Mithu the parrot">' +
+    '<path d="M30 92 Q20 108 34 110 Q40 100 44 94Z M66 92 Q76 108 62 110 Q56 100 52 94Z" fill="#ff9f1c"/>' +
+    '<ellipse cx="48" cy="70" rx="30" ry="34" fill="#3bb273"/><ellipse cx="48" cy="78" rx="18" ry="22" fill="#ffe08a"/>' +
+    '<path d="M20 62 Q8 80 24 96 Q30 80 28 64Z M76 62 Q88 80 72 96 Q66 80 68 64Z" fill="#2a9560"/>' +
+    '<path d="M38 14 Q36 2 44 4 Q46 10 46 14Z M48 12 Q50 -2 58 2 Q56 10 54 14Z M58 14 Q66 6 68 14 Q62 18 58 16Z" fill="#ef4444"/>' +
+    '<circle cx="48" cy="36" r="25" fill="#3bb273"/><circle cx="26" cy="44" r="6" fill="#ff8fa3" opacity=".7"/><circle cx="70" cy="44" r="6" fill="#ff8fa3" opacity=".7"/>' +
+    '<circle cx="38" cy="33" r="9" fill="#fff"/><circle cx="58" cy="33" r="9" fill="#fff"/>' +
+    '<g class="eye"><circle cx="39" cy="34" r="4.5" fill="#1d2547"/><circle cx="59" cy="34" r="4.5" fill="#1d2547"/><circle cx="40.5" cy="32.5" r="1.4" fill="#fff"/><circle cx="60.5" cy="32.5" r="1.4" fill="#fff"/></g>' +
+    '<path d="M40 43 Q48 38 56 43 Q55 57 48 60 Q41 57 40 43Z" fill="#ff7a45"/><path d="M44 49 Q48 51 52 49" stroke="#c2410c" stroke-width="1.6" fill="none"/></svg>';
+
+  /* ---------- helpers for visuals ---------- */
+  function dots(n, col) { var s = ""; for (var i = 0; i < n; i++) s += '<i style="display:block;width:38px;height:38px;border-radius:50%;background:' + col + '"></i>'; return '<div style="display:grid;grid-template-columns:repeat(5,38px);gap:8px;justify-content:center;margin:0 auto">' + s + "</div>"; }
+  function frame(n) { var s = ""; for (var i = 0; i < 10; i++) s += '<i class="kd-cell' + (i < n ? " p" : "") + '" style="display:block"></i>'; return '<div class="kd-frame">' + s + "</div>"; }
+  function reps(e, n) { var s = ""; for (var i = 0; i < n; i++) s += e; return s; }
+  function numOpts(n, lo, hi) { var s = [n], t = 0; while (s.length < 3 && t++ < 60) { var c = n + [-2, -1, 1, 2][R(4)]; if (c >= lo && c <= hi && s.indexOf(c) < 0) s.push(c); } while (s.length < 3) { var c2 = lo + R(hi - lo + 1); if (s.indexOf(c2) < 0) s.push(c2); } return shuf(s).map(function (x) { return { h: "" + x, ok: x === n }; }); }
+  function words(correct, wrongs) { return shuf([{ h: correct, ok: true }].concat(wrongs.map(function (x) { return { h: x, ok: false }; }))); }
+  var LP = [[72, 66], [128, 66], [100, 92], [62, 104], [138, 104], [78, 132], [122, 132], [100, 64], [100, 120], [100, 150]];
+  function bug(n) { var pts = shuf(LP).slice(0, n); return '<svg class="kd-svg kd-static" viewBox="0 0 200 180" style="max-width:240px;background:#e6f7e0"><path d="M88 14 Q80 0 70 5 M112 14 Q120 0 130 5" stroke="#1d2547" stroke-width="3" fill="none"/><ellipse cx="100" cy="102" rx="64" ry="68" fill="#ef4444"/><path d="M100 36 L100 170" stroke="#1d2547" stroke-width="3"/><circle cx="100" cy="30" r="20" fill="#1d2547"/>' + pts.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="9" fill="#1d2547"/>'; }).join("") + "</svg>"; }
+  function mini(n) { var x = ""; for (var i = 0; i < n; i++) x += '<i style="display:block;width:13px;height:13px;border-radius:50%;background:#ef4444"></i>'; return '<div style="display:grid;grid-template-columns:repeat(3,13px);gap:4px">' + x + "</div>"; }
+  var F = ["🍎", "🍌", "🍇", "🍓", "🥕", "🐶", "🚗", "⭐"];
+
+  /* ---------- game generators ---------- */
+  function T(x, y, s, e) { return '<text x="' + x + '" y="' + y + '" font-size="' + s + '" text-anchor="middle">' + e + "</text>"; }
+  var BG = '<rect width="360" height="220" fill="#d8f0ff"/><rect y="196" width="360" height="24" fill="#a8d99a"/>';
+  var TBL = '<rect x="95" y="132" width="170" height="14" rx="4" fill="#b9793f"/><rect x="105" y="146" width="12" height="52" fill="#b9793f"/><rect x="243" y="146" width="12" height="52" fill="#b9793f"/>';
+  var ONES = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"], TEENS = ["ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"], TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+  function nw(n) { if (n < 10) return ONES[n]; if (n < 20) return TEENS[n - 10]; var t = Math.floor(n / 10), o = n % 10; return TENS[t] + (o ? " " + ONES[o] : ""); }
+  function cust(n, cands, lo, hi, pre) {
+    var u = [], t = 1; shuf(cands).forEach(function (c) { if (c !== n && c >= lo && c <= hi && u.indexOf(c) < 0) u.push(c); });
+    while (u.length < 2 && t < 80) { var c1 = n + t, c2 = n - t; if (c1 <= hi && u.indexOf(c1) < 0) u.push(c1); if (u.length < 2 && c2 >= lo && u.indexOf(c2) < 0) u.push(c2); t++; }
+    return shuf([n, u[0], u[1]]).map(function (x) { return { h: (pre || "") + x, ok: x === n }; });
+  }
+  var EM = ["🍎", "🍌", "🐟", "🐦", "🌸", "🍇", "⭐", "🥭", "🐞"];
+  function gp(e, n, fs) { return '<span style="font-size:' + (fs || 34) + 'px;line-height:1.25">' + reps(e, n) + "</span>"; }
+  function bx(h, col) { return '<span style="display:inline-block;background:#fff;border-radius:18px;padding:8px 12px;box-shadow:inset 0 0 0 3px ' + (col || "#bfd6ff") + ';max-width:100%">' + h + "</span>"; }
+  function twoG(e1, a, e2, b, op) { return '<div class="kd-two2">' + bx(gp(e1, a)) + '<b style="font-size:32px">' + (op || "+") + "</b>" + bx(gp(e2, b), "#ffd9a8") + "</div>"; }
+  function beads(a, b) { var s = ""; for (var i = 0; i < a + b; i++) s += '<i style="display:block;width:22px;height:22px;border-radius:50%;background:' + (i < a ? "#2b8be6" : "#ff9f1c") + '"></i>'; return '<div style="display:grid;grid-template-columns:repeat(10,22px);gap:5px;justify-content:center">' + s + "</div>"; }
+  function numline(a, b) {
+    var x = function (i) { return 14 + i * 20.6; }, s = '<line x1="10" y1="70" x2="430" y2="70" stroke="#1d2547" stroke-width="3"/>', i;
+    for (i = 0; i <= 20; i++) s += '<line x1="' + x(i) + '" y1="64" x2="' + x(i) + '" y2="76" stroke="#1d2547" stroke-width="2"/><text x="' + x(i) + '" y="92" font-size="14" text-anchor="middle" fill="' + (i === a + b ? "#ef4444" : "#1d2547") + '" font-weight="' + (i === a + b ? 800 : 400) + '">' + (i === a + b ? "?" : i) + "</text>";
+    for (i = a; i < a + b; i++) s += '<path d="M' + x(i) + " 66 Q" + (x(i) + x(i + 1)) / 2 + " 46 " + x(i + 1) + ' 66" fill="none" stroke="#3bb273" stroke-width="3"/>';
+    return '<svg class="kd-svg kd-static" viewBox="0 0 440 104" style="background:#fff;max-width:600px"><text x="' + x(a) + '" y="40" font-size="28" text-anchor="middle">🐸</text>' + s + "</svg>";
+  }
+  function sticks(t, o) {
+    var s = "", u = "", i;
+    for (i = 0; i < t; i++) s += '<i style="display:block;width:18px;height:84px;border-radius:5px;background:repeating-linear-gradient(to bottom,#3b82f6 0 6.4px,#fff 6.4px 8.4px);box-shadow:inset 0 0 0 2px #3b82f6"></i>';
+    for (i = 0; i < o; i++) u += '<i style="display:block;width:18px;height:18px;border-radius:4px;background:#ff9f1c"></i>';
+    return '<div style="display:flex;gap:22px;align-items:flex-end;justify-content:center;flex-wrap:wrap"><div style="display:flex;gap:6px;align-items:flex-end">' + s + '</div><div style="display:grid;grid-template-columns:repeat(3,18px);gap:6px">' + u + "</div></div>";
+  }
+  var NOTEC = { 10: "#d9b38c", 20: "#f2a65a", 50: "#7fc8e8", 100: "#b79df0" };
+  function chip(v, coin) { return coin ? '<span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;background:#f5c542;border:4px solid #c9972b;font:800 19px sans-serif;color:#7a5a10">₹' + v + "</span>" : '<span style="display:inline-flex;align-items:center;justify-content:center;width:88px;height:54px;border-radius:8px;background:' + NOTEC[v] + ';border:3px solid #6b5a45;font:800 19px sans-serif;color:#3b2f1f">₹' + v + "</span>"; }
+  function sv(w, h, inner, mw) { return '<svg class="kd-svg kd-static" viewBox="0 0 ' + w + " " + h + '" style="max-width:' + (mw || 360) + 'px;background:#fff">' + inner + "</svg>"; }
+  function sfx(opts, s) { return opts.map(function (o) { return { h: o.h + s, ok: o.ok }; }); }
+  function sh(a, k) { return a[k == null ? R(a.length) : k % a.length]; }
+  function ord(n) { var r = n % 100, m = n % 10; return n + (r >= 11 && r <= 13 ? "th" : m === 1 ? "st" : m === 2 ? "nd" : m === 3 ? "rd" : "th"); }
+  function ex(f) { return f == null ? R(3) : f; }
+
+  function tally(n) {
+    var s = "", x = 6, k, r;
+    for (k = 0; k < Math.floor(n / 5); k++) { for (r = 0; r < 4; r++) s += '<line x1="' + (x + r * 9) + '" y1="8" x2="' + (x + r * 9) + '" y2="52" stroke="#1d2547" stroke-width="4" stroke-linecap="round"/>'; s += '<line x1="' + (x - 4) + '" y1="44" x2="' + (x + 34) + '" y2="16" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>'; x += 54; }
+    for (r = 0; r < n % 5; r++) s += '<line x1="' + (x + r * 9) + '" y1="8" x2="' + (x + r * 9) + '" y2="52" stroke="#1d2547" stroke-width="4" stroke-linecap="round"/>';
+    return sv(Math.max(80, x + 50), 60, s, 420);
+  }
+  var SH2 = { circle: [0, 0], triangle: [3, 3], square: [4, 4], rectangle: [4, 4] };
+  function shp(n, col) { var b = '<g fill="' + col + '">' + (n === "circle" ? '<circle cx="60" cy="60" r="44"/>' : n === "square" ? '<rect x="18" y="18" width="84" height="84"/>' : n === "triangle" ? '<polygon points="60,14 108,104 12,104"/>' : '<rect x="8" y="34" width="104" height="52"/>') + "</g>"; return '<svg class="kd-svg kd-static" viewBox="0 0 120 120" style="max-width:150px;background:#fff">' + b + "</svg>"; }
+  var DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function clock(h, m) {
+    var s = '<circle cx="80" cy="80" r="72" fill="#fff" stroke="#1d2547" stroke-width="5"/>', k, a, x, y, hx, hy;
+    for (k = 1; k <= 12; k++) { a = k * Math.PI / 6; x = 80 + 58 * Math.sin(a); y = 80 - 58 * Math.cos(a); s += '<text x="' + x.toFixed(1) + '" y="' + (y + 5).toFixed(1) + '" font-size="14" font-weight="700" text-anchor="middle" fill="#1d2547">' + k + "</text>"; }
+    var ha = ((h % 12) * 30 + m * 0.5) * Math.PI / 180, ma = m * 6 * Math.PI / 180;
+    s += '<line x1="80" y1="80" x2="' + (80 + 36 * Math.sin(ha)).toFixed(1) + '" y2="' + (80 - 36 * Math.cos(ha)).toFixed(1) + '" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/><line x1="80" y1="80" x2="' + (80 + 54 * Math.sin(ma)).toFixed(1) + '" y2="' + (80 - 54 * Math.cos(ma)).toFixed(1) + '" stroke="#1d2547" stroke-width="4" stroke-linecap="round"/><circle cx="80" cy="80" r="5" fill="#1d2547"/>';
+    return '<svg viewBox="0 0 160 160" style="width:170px;height:170px;background:#fff;border-radius:50%">' + s + "</svg>";
+  }
+  function tstr(h, m) { return h + ":" + (m < 10 ? "0" : "") + m; }
+  /* ================= Class 5 content ================= */
+  function vr(f, n) { return f == null ? R(n) : f % n; }
+  function ind(n) { var s = String(n), r; if (s.length <= 3) return s; r = s.slice(-3); s = s.slice(0, -3); while (s.length > 2) { r = s.slice(-2) + "," + r; s = s.slice(0, -2); } return s + "," + r; }
+  function cust(n, cands, lo, hi, pre) {
+    var u = [], t = 1; shuf(cands).forEach(function (c) { if (c !== n && c >= lo && c <= hi && u.indexOf(c) < 0) u.push(c); });
+    while (u.length < 2 && t < 80) { var c1 = n + t, c2 = n - t; if (c1 <= hi && u.indexOf(c1) < 0) u.push(c1); if (u.length < 2 && c2 >= lo && u.indexOf(c2) < 0) u.push(c2); t++; }
+    return shuf([n, u[0], u[1]]).map(function (x) { return { h: (pre || "") + (x >= 1000 ? ind(x) : x), ok: x === n }; });
+  }
+  function pl(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function two(a, b) { return [a, b]; }
+  function uniq(a) { var o = []; a.forEach(function (x) { if (o.indexOf(x) < 0) o.push(x); }); return o; }
+  function wr(a, k, bad) { var o = []; shuf(a).forEach(function (x) { if (x !== bad && o.indexOf(x) < 0 && o.length < k) o.push(x); }); return o; }
+  function qa(q, a, wrongs, say, hint, vis) { var o = { q: q, opts: words(a, wrongs), oc: "t", say: say, hint: hint }; if (vis) o.vis = vis; return o; }
+  function fr(a, b, big) { return '<span style="display:inline-block;text-align:center;vertical-align:middle;font-weight:800;line-height:1.15;margin:0 3px;font-size:' + (big ? "1.3" : "1") + 'em"><span style="display:block;border-bottom:3px solid currentColor;padding:0 5px">' + a + '</span><span style="display:block;padding:0 5px">' + b + "</span></span>"; }
+  function ft(a, b) { return a + "/" + b; }
+  var N2 = function (n) { return n < 10 ? ONES[n] : n < 20 ? TEENS[n - 10] : TENS[Math.floor(n / 10)] + (n % 10 ? "-" + ONES[n % 10] : ""); };
+  function n3(n) { var h = Math.floor(n / 100), r = n % 100, s = ""; if (h) s = ONES[h] + " hundred"; if (r) s += (s ? " " : "") + N2(r); return s; }
+  function wd(n) { if (n === 0) return "zero"; var th = Math.floor(n / 1000), r = n % 1000, s = ""; if (th) s = N2(th) + " thousand"; if (r) s += (s ? " " : "") + n3(r); return s; }
+  var PLN = ["ones", "tens", "hundreds", "thousands", "ten thousands"];
+  function dg5() { var d; do { d = shuf([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 5); } while (d[0] === 0); return d; }
+  function dn(d) { return +d.join(""); }
+  function alts(n, k) { var s = String(n), u = [], t = 0; while (u.length < k && t++ < 200) { var p = R(s.length), c = s.split(""); c[p] = String((+c[p] + 1 + R(8)) % 10); if (c[0] === "0") continue; var v = +c.join(""); if (v !== n && u.indexOf(v) < 0) u.push(v); } return u; }
+  function bigNum(n) { return '<div class="kd-big" style="font-size:44px">' + ind(n) + "</div>"; }
+
+  /* i1 We the Travellers I: big numbers */
+  function gen1(i, g, f) {
+    f = vr(f, 4); var d = dg5(), n = dn(d), nz = [0, 1, 2, 3, 4].filter(function (x) { return d[4 - x] !== 0; }), p = pick(nz), dd = d[4 - p];
+    if (f === 0) return { q: "Which digit is in the " + PLN[p] + " place of " + ind(n) + "?", vis: bigNum(n), opts: cust(dd, d.filter(function (x) { return x !== dd; }), 0, 9), say: "The digit in the " + PLN[p] + " place is " + dd + ".", hint: "Count the places from the right: ones, tens, hundreds, thousands, ten thousands." };
+    if (f === 1) { var a = dd * Math.pow(10, p), w = wr([p + 1, p - 1, p + 2, p - 2].filter(function (x) { return x >= 0 && x <= 4 && x !== p; }), 2).map(function (x) { return ind(dd * Math.pow(10, x)); }); return { q: "What is the value of the digit " + dd + " in " + ind(n) + "?", vis: bigNum(n), opts: words(ind(a), w), oc: "n", say: "The digit " + dd + " is in the " + PLN[p] + " place. Its value is " + ind(a) + ".", hint: "Value = digit × place value. Find the place of " + dd + " first." }; }
+    if (f === 2) return { q: "How many ten thousands are there in " + ind(n) + "?", vis: bigNum(n), opts: cust(d[0], d.slice(1).concat([d[0] + 1, d[0] - 1]), 1, 9), say: "There are " + d[0] + " ten thousands.", hint: "The leftmost digit is in the ten thousands place." };
+    var nm = ["Ones", "Tens", "Hundreds", "Thousands", "Ten thousands"]; return qa("In " + ind(n) + ", the digit " + dd + " is in the ___ place.", nm[p], wr(nm, 2, nm[p]), "The digit " + dd + " is in the " + PLN[p] + " place.", "Start from the ones place on the right.", bigNum(n));
+  }
+  function gen2(i, g, f) {
+    f = vr(f, 2); var n = dn(dg5()), al = alts(n, 2);
+    if (f === 0) return { q: "How do we write " + ind(n) + " in words?", vis: bigNum(n), opts: words(wd(n), al.map(wd)), oc: "t", say: ind(n) + " is " + wd(n) + ".", hint: "Read the thousands part first. Then the hundreds, tens and ones." };
+    return { q: "Which number is \u201C" + wd(n) + "\u201D?", opts: words(ind(n), al.map(ind)), oc: "n", say: wd(n) + " is " + ind(n) + ".", hint: "Write the thousands part first, then the rest." };
+  }
+  function gen3(i, g, f) {
+    f = vr(f, 5); var n = 12 + R(70), a;
+    if (f === 0) return { q: "9,000 + 1,000 = ?", opts: words("10,000", ["9,100", "1,00,000"]), oc: "n", say: "10 thousands make ten thousand: 10,000.", hint: "10 thousands make one ten thousand." };
+    if (f === 1) { a = n * 1000; return { q: "What is " + ind(a) + " + 1,000?", opts: words(ind(a + 1000), [ind(a + 100), ind(a + 10000)]), oc: "n", say: ind(a) + " + 1,000 = " + ind(a + 1000) + ".", hint: "Only the thousands digit changes by 1." }; }
+    if (f === 2) { a = (n + 10) * 1000; return { q: "What is " + ind(a) + " − 10,000?", opts: words(ind(a - 10000), [ind(a - 1000), ind(a - 100000 > 0 ? a - 100000 : a + 10000)]), oc: "n", say: ind(a) + " − 10,000 = " + ind(a - 10000) + ".", hint: "Take 1 away from the ten thousands digit." }; }
+    if (f === 3) { a = (1 + R(70)) * 1000; return { q: "Count by thousands: " + ind(a) + ", " + ind(a + 1000) + ", " + ind(a + 2000) + ", ___", opts: words(ind(a + 3000), [ind(a + 4000), ind(a + 2100)]), oc: "n", say: "The next number is " + ind(a + 3000) + ".", hint: "Add 1,000 each time." }; }
+    a = pick([9990, 9900, 9000]); return { q: "What number comes just after " + ind(a + (a === 9990 ? 9 : a === 9900 ? 99 : 999)) + "?", opts: words("10,000", ["9,990", "1,00,000"]), oc: "n", say: "After 9,999 comes 10,000.", hint: "9,999 is the biggest 4-digit number. Add 1." };
+  }
+  function gen4(i, g, f) {
+    f = vr(f, 3); var d = dg5(), n = dn(d), t = [d[0] * 10000, d[1] * 1000, d[2] * 100, d[3] * 10, d[4]];
+    function ex(a) { return a.map(function (x, k) { return ind(x); }).filter(function (x, k) { return t[k] !== 0; }).join(" + "); }
+    if (f === 0) return { q: d[0] + " ten thousands + " + d[1] + " thousands + " + d[2] + " hundreds + " + d[3] + " tens + " + d[4] + " ones = ?", opts: words(ind(n), alts(n, 2).map(ind)), oc: "n", say: "The number is " + ind(n) + ".", hint: "Write each digit in its own place." };
+    if (f === 1) { var k = 1 + R(4), dd = d[4 - k]; return { q: ind(n) + " = " + d[0] + " ten thousands + " + d[1] + " thousands + ___ + " + d[3] + " tens + " + d[4] + " ones", opts: cust(d[2], [d[2] + 1, d[2] - 1, d[0], d[1]], 0, 9), say: "The missing digit is " + d[2] + " hundreds.", hint: "Look at the digit in the hundreds place of " + ind(n) + "." }; }
+    var w = alts(n, 2).map(function (x) { var s = String(x), tt = []; for (var j = 0; j < 5; j++) tt.push(+s[j] * Math.pow(10, 4 - j)); return tt.filter(function (v) { return v; }).map(ind).join(" + "); });
+    return { q: "Which is the expanded form of " + ind(n) + "?", vis: bigNum(n), opts: words(ex(t), w), oc: "t", say: ind(n) + " = " + ex(t) + ".", hint: "Split the number by place value." };
+  }
+  function gen5(i, g, f) {
+    f = vr(f, 4);
+    if (f === 3) { var b = 10000 + R(80000), c = b + (R(2) ? 1 : -1) * (100 * (1 + R(9))), s = b > c ? ">" : "<"; return { q: ind(b) + "  ___  " + ind(c), opts: words(s, [s === ">" ? "<" : ">", "="]), oc: "n", say: ind(b) + (s === ">" ? " is greater than " : " is less than ") + ind(c) + ".", hint: "Compare the ten thousands, then thousands, then hundreds." }; }
+    if (f === 2) { var d = shuf([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 5), tw = d.slice().sort(function (x, y) { return y - x; }), big = +tw.join(""), cand = [], z; for (z = 0; z < 4; z++) { var sw = tw.slice(), t0 = sw[z]; sw[z] = sw[z + 1]; sw[z + 1] = t0; cand.push(+sw.join("")); } var wrongs = wr(uniq(cand).filter(function (x) { return x !== big && x >= 10000; }), 2); return { q: "Make the greatest 5-digit number using the digits " + d.join(", ") + " once each.", opts: words(ind(big), wrongs.map(ind)), oc: "n", say: "Put the biggest digits first: " + ind(big) + ".", hint: "The biggest digit goes in the ten thousands place." }; }
+    var ns = []; while (ns.length < 3) { var v = 10000 + R(89999); if (ns.indexOf(v) < 0) ns.push(v); }
+    var sorted = ns.slice().sort(function (x, y) { return x - y; });
+    if (f === 0) return { q: "Which is the greatest number?", opts: shuf(ns).map(function (x) { return { h: ind(x), ok: x === sorted[2] }; }), oc: "n", say: ind(sorted[2]) + " is the greatest.", hint: "Compare the ten thousands digit first." };
+    return { q: "Which is the smallest number?", opts: shuf(ns).map(function (x) { return { h: ind(x), ok: x === sorted[0] }; }), oc: "n", say: ind(sorted[0]) + " is the smallest.", hint: "Compare the ten thousands digit first." };
+  }
+
+  /* i2 Fractions */
+  function bar(n, k, col) { var w = Math.min(300, n * 48), cw = w / n, s = ""; for (var j = 0; j < n; j++) s += '<rect x="' + (10 + j * cw) + '" y="10" width="' + cw + '" height="46" fill="' + (j < k ? (col || "#ff9f1c") : "#fff") + '" stroke="#1d2547" stroke-width="3"/>'; return sv(w + 20, 66, s, 360); }
+  function gridF(r, c, k) { var s = "", j, m; for (j = 0; j < r; j++) for (m = 0; m < c; m++) s += '<rect x="' + (10 + m * 36) + '" y="' + (10 + j * 36) + '" width="36" height="36" fill="' + (j * c + m < k ? "#3bb273" : "#fff") + '" stroke="#1d2547" stroke-width="2.5"/>'; return sv(c * 36 + 20, r * 36 + 20, s, 320); }
+  function fw(k, n, v) { var cs = [[n - k, n], [k, n + 1], [k + 1, n], [k - 1, n], [n, k], [k, n + 2]].filter(function (x) { return x[0] >= 1 && x[1] >= 2 && x[0] * n !== k * x[1] && x[0] < x[1] + 5; }), o = [], seen = {}; shuf(cs).forEach(function (x) { var key = x[0] + "/" + x[1]; if (!seen[key] && o.length < 2) { seen[key] = 1; o.push(fr(x[0], x[1])); } }); return o; }
+  function gen6(i, g, f) {
+    f = vr(f, 3); var n = pick([2, 3, 4, 5, 6, 8]), k = 1 + R(n - 1);
+    if (f === 0) return { q: "What fraction of the bar is coloured?", vis: bar(n, k), opts: words(fr(k, n), fw(k, n)), oc: "n", say: k + " out of " + n + " equal parts: " + ft(k, n) + ".", hint: "The bottom number counts all the equal parts. The top number counts the coloured parts." };
+    if (f === 1) return { q: "A roti is cut into " + n + " equal pieces. Rahul eats " + k + " of them. What fraction did he eat?", opts: words(fr(k, n), fw(k, n)), oc: "n", say: "He ate " + ft(k, n) + " of the roti.", hint: "Eaten pieces on top. All equal pieces at the bottom." };
+    return { q: "A roti is cut into " + n + " equal pieces. Rahul eats " + k + " of them. What fraction is left?", opts: words(fr(n - k, n), fw(n - k, n)), oc: "n", say: pl(n - k, "piece") + (n - k === 1 ? " is" : " are") + " left: " + ft(n - k, n) + ".", hint: "Pieces left = all pieces − pieces eaten." };
+  }
+  var EQP = [[1, 2], [1, 3], [1, 4], [2, 3], [2, 5], [3, 4], [1, 5], [3, 5]];
+  function gen7(i, g, f) {
+    f = vr(f, 3); var p = pick(EQP), m = 2 + R(4), a = p[0], b = p[1];
+    if (f === 0) return { q: fr(a, b, 1) + " = " + fr("?", b * m, 1) + " . What is the missing number?", opts: cust(a * m, [a * m + 1, a * m - 1, a + m, b * m - 1, a * m + 2], 1, 60), say: ft(a, b) + " = " + ft(a * m, b * m) + ". Multiply top and bottom by " + m + ".", hint: "Whatever you multiply the bottom by, multiply the top by the same number." };
+    if (f === 1) return { q: fr(a, b, 1) + " = " + fr(a * m, "?", 1) + " . What is the missing number?", opts: cust(b * m, [b * m + 1, b * m - 1, b + m, a * m + b, b * m + 2], 2, 80), say: ft(a, b) + " = " + ft(a * m, b * m) + ".", hint: "The top changed from " + a + " to " + a * m + ". Do the same to the bottom." };
+    var w = [], q2 = [[a * m + 1, b * m], [a * m, b * m + 1], [a + m, b + m], [a * m, b + m]].filter(function (x) { return x[0] * b !== a * x[1]; });
+    w = wr(q2.map(function (x) { return fr(x[0], x[1]); }), 2);
+    return { q: "Which fraction is equivalent to " + fr(a, b, 1) + "?", opts: words(fr(a * m, b * m), w), oc: "n", say: ft(a * m, b * m) + " names the same part as " + ft(a, b) + ".", hint: "Multiply the top and the bottom by the same number." };
+  }
+  function gen8(i, g, f) {
+    f = vr(f, 3); var n = pick([5, 6, 7, 8, 9, 10, 12]), a = 1 + R(n - 1), b = 1 + R(n - 1); while (b === a) b = 1 + R(n - 1);
+    if (f === 0) { var bg = Math.max(a, b), sm = Math.min(a, b); return qa("Which is greater: " + fr(a, n) + " or " + fr(b, n) + " ?", fr(bg, n), [fr(sm, n), "They are equal"], ft(bg, n) + " is greater. Same bottom number, bigger top number.", "When the bottom numbers are the same, compare the top numbers."); }
+    if (f === 1) { var x = 2 + R(5), y = x + 1 + R(4), k = 1 + R(2); return qa("Which is greater: " + fr(k, x) + " or " + fr(k, y) + " ?", fr(k, x), [fr(k, y), "They are equal"], ft(k, x) + " is greater. Fewer pieces means bigger pieces.", "Same top number. The smaller bottom number gives bigger pieces."); }
+    var s = a > b ? ">" : "<"; return { q: fr(a, n, 1) + "  ___  " + fr(b, n, 1), opts: words(s, [s === ">" ? "<" : ">", "="]), oc: "n", say: ft(a, n) + (a > b ? " is greater than " : " is less than ") + ft(b, n) + ".", hint: "The bottom numbers are the same. Compare the top numbers." };
+  }
+  var UT = [[2, 4, 4], [2, 3, 6], [3, 3, 3], [2, 6, 3], [4, 4, 2], [3, 6, 2], [4, 2, 4]], UP = [[6, 3, 2], [4, 2, 2], [8, 4, 2], [12, 3, 4], [12, 4, 3], [12, 6, 2], [6, 2, 3], [8, 2, 4], [12, 2, 6], [10, 5, 2], [10, 2, 5]];
+  function gen9(i, g, f) {
+    f = vr(f, 3); var t = pick(UT), u = pick(UP), n = pick([2, 3, 4, 5, 6, 8, 10, 12]);
+    if (f === 0) return { q: "How many pieces of " + fr(1, n) + " make one whole?", vis: bar(n, n, "#8b5cf6"), opts: cust(n, [n + 1, n - 1, n + 2, 2 * n, 1], 1, 30), say: n + " pieces of " + ft(1, n) + " make a whole.", hint: "Count the equal parts in one whole." };
+    if (f === 1) return { q: fr(1, t[0], 1) + " + " + fr(1, t[1], 1) + " + ___ makes one whole. Which piece is missing?", opts: words(fr(1, t[2]), uniq([fr(1, t[2] + 1), fr(1, Math.max(2, t[2] - 1)), fr(1, t[2] + 2)]).filter(function (x) { return x !== fr(1, t[2]); }).slice(0, 2)), oc: "n", say: ft(1, t[0]) + " + " + ft(1, t[1]) + " + " + ft(1, t[2]) + " = 1 whole.", hint: "Find what is left after taking away the first two pieces." };
+    return { q: "How many pieces of " + fr(1, u[0]) + " are equal to " + fr(1, u[1]) + " ?", opts: cust(u[2], [u[2] + 1, u[2] - 1, u[2] + 2, u[0], u[1]], 1, 30), say: u[2] + " pieces of " + ft(1, u[0]) + " are equal to " + ft(1, u[1]) + ".", hint: "Break one " + ft(1, u[1]) + " piece into smaller equal pieces." };
+  }
+  function gen10(i, g, f) {
+    f = vr(f, 2); var T = pick([6, 8, 12]), r = T === 6 ? 2 : T === 8 ? 2 : 3, c = T / r, ks = f === 1 ? [2, 4, 6, 3].filter(function (x) { return x < T; }) : [1, 2, 3, 4, 5].filter(function (x) { return x < T; }), k = pick(ks);
+    if (f === 0) return { q: "What fraction of the grid is green?", vis: gridF(r, c, k), opts: words(fr(k, T), fw(k, T)), oc: "n", say: k + " of " + T + " squares: " + ft(k, T) + ".", hint: "Count the green squares and all the squares." };
+    var gc = (function (a, b) { while (b) { var t = b; b = a % b; a = t; } return a; })(k, T), sa = k / gc, sb = T / gc;
+    if (gc === 1) { k = T / 2; gc = k; sa = 1; sb = 2; }
+    var wr2 = [[sa + 1, sb], [sa, sb + 1], [sa + 1, sb + 1]].filter(function (x) { return x[0] * T !== k * x[1]; }).map(function (x) { return fr(x[0], x[1]); });
+    return { q: "Which fraction is the same as " + fr(k, T, 1) + " of this grid?", vis: gridF(r, c, k), opts: words(fr(sa, sb), wr(wr2, 2)), oc: "n", say: ft(k, T) + " = " + ft(sa, sb) + ".", hint: "Group the squares to find a smaller, equal fraction." };
+  }
+
+  /* i3 Angles as Turns */
+  function gen11(i, g, f) {
+    var L = [["How many quarter turns make a half turn?", "2", ["1", "3"], "2 quarter turns make a half turn."], ["How many quarter turns make a full turn?", "4", ["2", "3"], "4 quarter turns make a full turn."], ["Reema takes two half turns in the same direction. It is like a ___ turn.", "full", ["half", "quarter"], "Two half turns make a full turn."], ["How many half turns make a full turn?", "2", ["1", "4"], "2 half turns make a full turn."], ["Three quarter turns are the same as a ___ turn.", "three-quarter", ["half", "full"], "Three quarter turns make a three-quarter turn."], ["A giant wheel comes back to where it started. It made a ___ turn.", "full", ["half", "quarter"], "Back to the start means one full turn."]];
+    var x = sh(L, f); return qa(x[0], x[1], x[2], x[3], "Think of turning round on one spot, like in the Statue game.");
+  }
+  function angSvg(deg) { var r = 78, cx = 50, cy = 110, a = deg * Math.PI / 180, x2 = cx + r * Math.cos(a), y2 = cy - r * Math.sin(a), arc = '<path d="M ' + (cx + 28) + " " + cy + " A 28 28 0 0 0 " + (cx + 28 * Math.cos(a)).toFixed(1) + " " + (cy - 28 * Math.sin(a)).toFixed(1) + '" fill="none" stroke="#ef4444" stroke-width="4"/>'; if (deg === 180) arc = '<path d="M ' + (cx + 28) + " " + cy + " A 28 28 0 0 0 " + (cx - 28) + " " + cy + '" fill="none" stroke="#ef4444" stroke-width="4"/>'; return sv(190, 130, '<line x1="' + (cx - (deg === 180 ? 40 : 0)) + '" y1="' + cy + '" x2="' + (cx + r) + '" y2="' + cy + '" stroke="#1d2547" stroke-width="5" stroke-linecap="round"/><line x1="' + cx + '" y1="' + cy + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#1d2547" stroke-width="5" stroke-linecap="round"/>' + arc + '<circle cx="' + cx + '" cy="' + cy + '" r="4" fill="#1d2547"/>', 230); }
+  function gen12(i, g, f) {
+    var t = f == null ? R(4) : f % 4, deg = t === 0 ? 20 + R(60) : t === 1 ? 90 : t === 2 ? 105 + R(70) : 180, nm = ["Acute angle", "Right angle", "Obtuse angle", "Straight angle"];
+    var why = ["It is less than a quarter turn.", "It is exactly a quarter turn.", "It is more than a quarter turn but less than a half turn.", "It is a half turn."];
+    return { q: "What kind of angle is this?", vis: angSvg(deg), opts: words(nm[t], wr(nm, 2, nm[t])), oc: "t", say: nm[t] + ". " + why[t], hint: "Compare it with a quarter turn (a right angle)." };
+  }
+  function gen13(i, g, f) {
+    f = vr(f, 2); var a = pick([12, 3, 6, 9]), st = pick([3, 6, 9]), b = (a + st) % 12 || 12, nm = { 3: "quarter turn", 6: "half turn", 9: "three-quarter turn" };
+    if (f === 0) return qa("The minute hand starts at " + a + " and moves clockwise to " + b + ". What turn did it make?", nm[st], wr(["quarter turn", "half turn", "three-quarter turn", "full turn"], 2, nm[st]), "From " + a + " to " + b + " is a " + nm[st] + ".", "Each gap of 3 numbers on the clock is a quarter turn.");
+    return qa("The minute hand starts at 12 and goes round to 12 again. What turn is this?", "full turn", ["half turn", "quarter turn"], "Back to the start is a full turn.", "It comes back to where it began.");
+  }
+  var DR = ["North", "East", "South", "West"];
+  function gen14(i, g, f) {
+    f = vr(f, 3); var s = R(4), k = 1 + R(3), right = R(2) === 0, e = (s + (right ? k : -k) + 8) % 4, tn = ["a quarter turn", "a half turn", "a three-quarter turn"][k - 1];
+    return qa("You face " + DR[s] + ". You turn " + tn + " to the " + (right ? "right (clockwise)" : "left (anticlockwise)") + ". Which way do you face now?", DR[e], wr(DR, 2, DR[e]), "You now face " + DR[e] + ".", "North, East, South, West go round clockwise.");
+  }
+  function gen15(i, g, f) {
+    var L = [["An angle smaller than a right angle is called ___", "acute", ["obtuse", "straight"]], ["An angle bigger than a right angle but smaller than a straight angle is ___", "obtuse", ["acute", "right"]], ["Two quarter turns together make a ___ angle.", "straight", ["right", "acute"]], ["One quarter turn makes a ___ angle.", "right", ["acute", "obtuse"]], ["The corner of a page of your book is a ___ angle.", "right", ["acute", "obtuse"]], ["Scissors opened a little make a ___ angle.", "acute", ["right", "straight"]]];
+    var x = sh(L, f); return qa(x[0], x[1], x[2], "The answer is " + x[1] + ".", "Right angle = quarter turn. Straight angle = half turn.");
+  }
+
+  /* i4 We the Travellers II */
+  function gen16(i, g, f) {
+    f = vr(f, 3); var a, b, v = pick(["lorry", "bus", "tractor", "truck"]);
+    if (f === 0) { a = 20 + R(60); b = 20 + R(60); return { q: "A " + v + " has " + a + " l of fuel. Another " + b + " l is filled. How much fuel is in the tank now?", opts: sfx(cust(a + b, [a + b + 10, a + b - 10, a + b + 1, a + b - 1, b - a > 0 ? b - a : a], 20, 200), " l"), say: a + " + " + b + " = " + (a + b) + " l.", hint: "Add the ones first. Regroup 10 ones as 1 ten." }; }
+    if (f === 1) { a = 120 + R(300); b = 100 + R(300); return { q: "A " + v + " has " + a + " l of fuel. Another " + b + " l is filled. How much fuel is in the tank now?", opts: sfx(cust(a + b, [a + b + 10, a + b - 10, a + b + 100, a + b - 100], 100, 900), " l"), say: a + " + " + b + " = " + (a + b) + " l.", hint: "Add ones, then tens, then hundreds." }; }
+    a = 40 + R(50); b = 40 + R(50); return { q: "What is the sum of " + a + " and " + b + "?", opts: cust(a + b, [a + b + 10, a + b - 10, a + b + 1, a + b - 1], 50, 200), say: a + " + " + b + " = " + (a + b) + ".", hint: "Regroup when the ones make more than 9." };
+  }
+  function gen17(i, g, f) {
+    f = vr(f, 3); var a, b;
+    if (f === 0) { a = 10 + R(40); b = a + 15 + R(40); return { q: "A minibus has " + a + " l of fuel. After refuelling, the meter shows " + b + " l. How much fuel was filled?", opts: sfx(cust(b - a, [b - a + 10, b - a - 10, b + a, b - a + 1, b - a - 1], 1, 200), " l"), say: b + " − " + a + " = " + (b - a) + " l. Check: " + a + " + " + (b - a) + " = " + b + ".", hint: "Find b − a. Check by adding back." }; }
+    if (f === 1) { b = 60 + R(40); a = 20 + R(35); return { q: "A tank has " + b + " l of fuel. The bus uses " + a + " l. How much fuel is left?", opts: sfx(cust(b - a, [b - a + 10, b - a - 10, b + a, b - a + 1, b - a - 1], 1, 200), " l"), say: b + " − " + a + " = " + (b - a) + " l.", hint: "Subtract the ones. Regroup a ten if you need to." }; }
+    b = 60 + R(40); a = 15 + R(40); return { q: "What is the difference between " + b + " and " + a + "?", opts: cust(b - a, [b - a + 10, b - a - 10, b - a + 1, b - a - 1], 1, 100), say: b + " − " + a + " = " + (b - a) + ".", hint: "Check your answer: " + a + " + difference should be " + b + "." };
+  }
+  function gen18(i, g, f) {
+    f = vr(f, 4); var a = 20 + R(150), b = 20 + R(80), c = a + b;
+    if (f === 0) return { q: "If " + a + " + " + b + " = " + c + ", then " + c + " − " + b + " = ?", opts: cust(a, [a + 10, a - 10, b, a + 1, a - 1], 1, 400), say: c + " − " + b + " = " + a + ".", hint: "Subtraction undoes addition." };
+    if (f === 1) return { q: "If " + a + " + " + b + " = " + c + ", then " + c + " − " + a + " = ?", opts: cust(b, [b + 10, b - 10, a, b + 1, b - 1], 1, 400), say: c + " − " + a + " = " + b + ".", hint: "Take away one part to get the other part." };
+    if (f === 2) return { q: "If " + c + " − " + b + " = " + a + ", then " + a + " + " + b + " = ?", opts: cust(c, [c + 10, c - 10, a - b > 0 ? a - b : c + 2, c + 1, c - 1], 20, 500), say: a + " + " + b + " = " + c + ".", hint: "Add the answer and the number taken away." };
+    return { q: "If " + c + " − " + b + " = " + a + ", then " + b + " + ___ = " + c + ". What is the missing number?", opts: cust(a, [a + 10, a - 10, c, a + 1, a - 1], 1, 400), say: b + " + " + a + " = " + c + ".", hint: "The parts of " + c + " are " + b + " and " + a + "." };
+  }
+  function gen19(i, g, f) {
+    f = vr(f, 3); var a = 20 + R(70), k = 1 + R(4);
+    if (f === 0) return { q: "To add " + a + " + " + (100 - k) + " the easy way: add 100, then take away ___.", opts: cust(k, [k + 1, k - 1 > 0 ? k - 1 : k + 2, 10, k + 2], 1, 20), say: a + " + 100 − " + k + " = " + (a + 100 - k) + ".", hint: "100 − " + k + " is " + k + " less than 100." };
+    if (f === 1) return { q: a + " + " + (100 - k) + " = ?", opts: cust(a + 100 - k, [a + 100 + k, a + 100, a + 99 - k - 1, a + 100 - k + 10], 50, 300), say: a + " + 100 = " + (a + 100) + ". Then take " + k + ": " + (a + 100 - k) + ".", hint: "Add 100 first and then take away " + k + "." };
+    var t = 10 * (2 + R(6)), o = 8 + R(2); return { q: "Which is the easy way to work out " + (t + 5) + " + " + (o + 70) + "?", opts: words("Add 5 to " + (o + 70) + ", then add " + t, ["Subtract " + (o + 70) + " from " + (t + 5), "Add only the ones digits"]), oc: "t", say: "Break one number into easy parts and add them.", hint: "Split a number into tens and ones." };
+  }
+  function gen20(i, g, f) {
+    var A, B, sa, sb, good_, bad, t = 0, S = function (a) { return a[0] + a[1] + a[2]; };
+    do {
+      var p = shuf([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]).slice(0, 6); A = p.slice(0, 3); B = p.slice(3); sa = S(A); sb = S(B); good_ = []; bad = [];
+      A.forEach(function (x) { B.forEach(function (y) { if (sa - x + y === sb - y + x) good_.push(x + " and " + y); else bad.push(x + " and " + y); }); });
+    } while ((good_.length !== 1 || sa === sb || Math.abs(sa - sb) > 14) && t++ < 4000);
+    if (good_.length !== 1) { A = [3, 5, 9]; B = [4, 8, 14]; sa = 17; sb = 26; good_ = ["9 and 14"]; bad = ["3 and 4", "3 and 8", "3 and 14", "5 and 4", "5 and 8", "5 and 14", "9 and 4", "9 and 8"]; if (sa - 9 + 14 !== sb - 14 + 9) { A = [2, 4, 9]; B = [5, 7, 12]; sa = 15; sb = 24; good_ = []; A.forEach(function (x) { B.forEach(function (y) { if (sa - x + y === sb - y + x) good_.push(x + " and " + y); }); }); bad = ["2 and 5", "2 and 7", "4 and 5"]; } }
+    return { q: "Group A: " + A.join(", ") + " (sum " + sa + "). Group B: " + B.join(", ") + " (sum " + sb + "). Swap one number of A with one number of B so that both sums become equal. Which swap works?", opts: words(good_[0], wr(bad, 2)), oc: "t", say: "Swap " + good_[0] + ". Both sums become " + (sa + sb) / 2 + ".", hint: "The sums differ by " + Math.abs(sa - sb) + ". Swap two numbers that differ by " + Math.abs(sa - sb) / 2 + "." };
+  }
+
+  /* i5 Far and Near */
+  var UN = [["height of a door", "metre (m)"], ["length of a handkerchief", "centimetre (cm)"], ["depth of a well", "metre (m)"], ["length of a mobile phone", "centimetre (cm)"], ["distance between two buttons on a shirt", "centimetre (cm)"], ["distance between two cities", "kilometre (km)"], ["length of a cricket pitch", "metre (m)"], ["length of a pencil", "centimetre (cm)"], ["length of a river", "kilometre (km)"], ["length of a classroom", "metre (m)"], ["height of a tall tree", "metre (m)"], ["distance from your home to another town", "kilometre (km)"]];
+  var UNS = ["metre (m)", "centimetre (cm)", "kilometre (km)"];
+  function gen21(i, g, f) { var x = sh(UN, f); return qa("Which unit is best to measure the " + x[0] + "?", x[1], wr(UNS, 2, x[1]), "The best unit is " + x[1] + ".", "Small things in cm. Rooms and trees in m. Long roads in km."); }
+  function gen22(i, g, f) {
+    f = vr(f, 4); var m = 2 + R(8), c = 10 * (1 + R(9));
+    if (f === 0) return { q: m + " m = ___ cm", opts: cust(m * 100, [m * 10, m * 1000, m * 100 + 10, m * 100 - 10], 10, 10000), say: m + " × 100 = " + m * 100 + " cm.", hint: "1 m = 100 cm." };
+    if (f === 1) return { q: m * 100 + " cm = ___ m", opts: cust(m, [m * 10, m + 1, m - 1 > 0 ? m - 1 : m + 2, m * 100], 1, 100), say: m * 100 + " ÷ 100 = " + m + " m.", hint: "100 cm = 1 m." };
+    if (f === 2) return { q: m + " m " + c + " cm = ___ cm", opts: cust(m * 100 + c, [m * 100 + c * 10, m * 10 + c, m * 100 - c, m * 100 + c + 10], 10, 10000), say: m + " m = " + m * 100 + " cm. Add " + c + " cm: " + (m * 100 + c) + " cm.", hint: "Change the metres to cm first. Then add the cm." };
+    return { q: m * 100 + c + " cm = ___ m ___ cm", opts: words(m + " m " + c + " cm", [m + " m " + c * 10 + " cm", m * 10 + " m " + c + " cm"]), oc: "t", say: (m * 100 + c) + " cm = " + m + " m " + c + " cm.", hint: "How many full hundreds of cm? Those are the metres." };
+  }
+  function gen23(i, g, f) {
+    f = vr(f, 2); var m = 1 + R(6), c = 5 * R(20), a = m * 100 + c, b = a + pick([-50, -5, 0, 5, 50, 100, -100]) + (R(2) ? 0 : 0), s;
+    if (b < 100) b = a + 100; s = a > b ? ">" : a < b ? "<" : "=";
+    if (f === 0) return { q: m + " m " + c + " cm  ___  " + b + " cm", opts: words(s, wr([">", "<", "="], 2, s)), oc: "n", say: m + " m " + c + " cm = " + a + " cm. So " + a + (s === ">" ? " > " : s === "<" ? " < " : " = ") + b + ".", hint: "Change both to cm and compare." };
+    var m2 = Math.floor(b / 100), c2 = b % 100, a2 = a, s2 = a2 > b ? ">" : a2 < b ? "<" : "="; return { q: a2 + " cm  ___  " + m2 + " m " + c2 + " cm", opts: words(s2, wr([">", "<", "="], 2, s2)), oc: "n", say: m2 + " m " + c2 + " cm = " + b + " cm. So " + a2 + (s2 === ">" ? " > " : s2 === "<" ? " < " : " = ") + b + ".", hint: "Write both lengths in cm." };
+  }
+  function gen24(i, g, f) {
+    f = vr(f, 4); var k = 1 + R(8), r = pick([250, 500, 750, 100, 200]);
+    if (f === 0) return { q: "1 km = ___ m", opts: words("1,000 m", ["100 m", "10,000 m"]), oc: "n", say: "1 kilometre is 1,000 metres.", hint: "Kilo means thousand." };
+    if (f === 1) return { q: k + " km " + r + " m = ___ m", opts: cust(k * 1000 + r, [k * 100 + r, k * 1000 + r * 10, k * 1000 - r, k * 1000 + r + 100], 100, 100000), oc: "n", say: k + " km = " + ind(k * 1000) + " m. Add " + r + " m: " + ind(k * 1000 + r) + " m.", hint: "Change km to m first." };
+    if (f === 2) return { q: ind(k * 1000) + " m = ___ km", opts: cust(k, [k * 10, k + 1, k * 100, k + 2], 1, 1000), say: ind(k * 1000) + " ÷ 1,000 = " + k + " km.", hint: "1,000 m = 1 km." };
+    var rr = pick([100, 200, 250, 500]); return { q: "A rope is " + rr + " m long. How many such ropes make 1 km?", opts: cust(1000 / rr, [1000 / rr + 1, 1000 / rr - 1, 1000 / rr * 2, 10], 1, 100), say: "1,000 ÷ " + rr + " = " + 1000 / rr + " ropes.", hint: "1 km = 1,000 m. How many " + rr + "s fit in 1,000?" };
+  }
+  function gen25(i, g, f) {
+    f = vr(f, 3); var s = pick([120, 125, 130, 150, 140]), k = 2 + R(4), a, h;
+    if (f === 0) { a = s * k; return { q: "Meena takes " + s + " steps to walk 100 m. How many steps will she take to walk " + k * 100 + " m?", opts: cust(a, [a + s, a - s, a + 100, a - 100, s + k * 100], 10, 2000), say: s + " × " + k + " = " + a + " steps.", hint: k * 100 + " m is " + k + " lots of 100 m." }; }
+    if (f === 1) { a = s * k; return { q: "Meena takes " + s + " steps for every 100 m. She walked " + a + " steps. How far did she walk?", opts: sfx(cust(k * 100, [k * 100 + 100, k * 100 - 100, a, k * 10], 100, 2000), " m"), say: a + " ÷ " + s + " = " + k + " lots of 100 m = " + k * 100 + " m.", hint: "How many lots of " + s + " steps are in " + a + "?" }; }
+    var A = 150 + R(100), B = 40 + R(90); return { q: "Tower A is " + A + " m tall. Tower B is " + B + " m tall. How much taller is Tower A?", opts: sfx(cust(A - B, [A - B + 10, A - B - 10, A + B, A - B + 1], 1, 400), " m"), say: A + " − " + B + " = " + (A - B) + " m.", hint: "Subtract the smaller height from the bigger height." };
+  }
+
+  /* i6 The Dairy Farm */
+  function gen26(i, g, f) {
+    f = vr(f, 4); var a = 2 + R(8), b = 2 + R(8), x;
+    if (f === 0) { x = 11 + R(88); return { q: x + " × 10 = ?", opts: cust(x * 10, [x * 100, x + 10, x * 10 + 10, x * 10 - 10], 20, 100000), say: x + " × 10 = " + x * 10 + ". The digits shift one place left.", hint: "Multiplying by 10 puts a zero at the end." }; }
+    if (f === 1) { x = 11 + R(88); return { q: x + " × 100 = ?", opts: cust(x * 100, [x * 10, x * 1000, x * 100 + 100, x + 100], 20, 1000000), say: x + " × 100 = " + ind(x * 100) + ".", hint: "Multiplying by 100 puts two zeros at the end." }; }
+    if (f === 2) return { q: a + " × " + b * 10 + " = ?", opts: cust(a * b * 10, [a * b, a * b * 100, a * b * 10 + 10, a * b * 10 - 10], 5, 10000), say: a + " × " + b + " = " + a * b + ". Then " + a + " × " + b * 10 + " = " + a * b * 10 + ".", hint: "Multiply " + a + " × " + b + " first. Then put a zero." };
+    return { q: a + " × " + b * 100 + " = ?", opts: cust(a * b * 100, [a * b * 10, a * b * 1000, a * b * 100 + 100, a * b * 100 - 100], 20, 100000), say: a + " × " + b + " = " + a * b + ". Then " + a + " × " + b * 100 + " = " + ind(a * b * 100) + ".", hint: "Multiply " + a + " × " + b + " first. Then put two zeros." };
+  }
+  function gen27(i, g, f) {
+    f = vr(f, 3); var a = pick([4, 6, 8, 12, 16, 14, 18]), b = 2 + R(7), p = a * b;
+    if (f === 0) { var bb = 2 * (1 + R(5)), aa = pick([6, 8, 12, 14, 15, 16, 18]); return { q: aa + " × " + bb + " = " + aa * 2 + " × ___", opts: cust(bb / 2, [bb, bb / 2 + 1, bb / 2 - 1 > 0 ? bb / 2 - 1 : bb / 2 + 2, bb * 2], 1, 40), say: "Double " + aa + " and halve " + bb + ": " + aa * 2 + " × " + bb / 2 + ".", hint: "Double one number and halve the other. The product stays the same." }; }
+    var q = pick([6, 7, 8, 9, 12, 15]), r = pick([3, 4, 5, 6, 9]);
+    if (f === 1) return { q: q + " × " + r + " = " + q * r + ". What is " + q * 2 + " × " + r + "?", opts: cust(q * r * 2, [q * r + q, q * r * 3, q * r * 2 + 2, q * r + r], 4, 1000), say: "One number doubled means the product doubles: " + q * r * 2 + ".", hint: "Doubling one number doubles the answer." };
+    var e = 2 * pick([3, 4, 5, 6, 7]); return { q: e * 2 + " × " + r + " = " + e * 2 * r + ". What is " + e + " × " + r + "?", opts: cust(e * r, [e * 2 * r, e * r + e, e * r + r, e * r - 1], 2, 1000), say: "Half of " + e * 2 + " is " + e + ", so the answer is half of " + e * 2 * r + ": " + e * r + ".", hint: "Halving one number halves the answer." };
+  }
+  function packs(r, c) { var s = ""; for (var j = 0; j < r; j++) s += "<div>" + reps("🧈", c) + "</div>"; return '<div style="font-size:22px;line-height:1.2;text-align:center">' + s + "</div>"; }
+  function gen28(i, g, f) {
+    f = vr(f, 3); var r = 2 + R(5), c = 2 + R(6);
+    if (f === 0) return { q: "How many butter packets are there? " + r + " rows of " + c + " packets.", vis: packs(r, c), opts: cust(r * c, [r + c, r * c + c, r * c - c, r * c + 1, r * c - 1], 2, 60), say: r + " × " + c + " = " + r * c + ".", hint: "Equal rows mean multiplication." };
+    if (f === 1) { var a = pick([3, 5, 7, 8, 9]), b = pick([2, 4, 6, 10, 12]); return qa("Which is the same as " + a + " × " + b + "?", b + " × " + a, [a + " + " + b, b + " − " + a], a + " × " + b + " = " + b + " × " + a + ". The order does not change the product.", "Turn the array on its side. The number of packets stays the same."); }
+    return { q: "3 × 2 = 6. What is 2 × 3?", opts: words("6", ["5", "9"]), oc: "n", say: "2 × 3 = 6 too. The order does not matter.", hint: "Think of 2 rows of 3 and 3 rows of 2." };
+  }
+  function gen29(i, g, f) {
+    f = vr(f, 2); var a = pick([31, 38, 42, 47, 53, 58, 62, 67, 73, 78]), b = 2 + R(7), e = Math.round(a / 10) * 10 * b;
+    if (f === 0) return { q: "About how much is " + a + " × " + b + "? Pick the best estimate.", opts: cust(e, [e + 20 * b, e - 20 * b, e + 10 * b + 5, e * 2], 20, 1000), say: "Round " + a + " to " + Math.round(a / 10) * 10 + ". Then " + Math.round(a / 10) * 10 + " × " + b + " = " + e + ".", hint: "Round the two-digit number to the nearest ten first." };
+    var real = a * b, rd = Math.round(a / 10) * 10; return { q: "Which pair shows a good way to estimate " + a + " × " + b + "?", opts: words(rd + " × " + b, [a + " + " + b, rd + " + " + b]), oc: "t", say: "Round " + a + " to " + rd + " and multiply by " + b + ".", hint: "Estimating makes the number easy to multiply." };
+  }
+  function gen30(i, g, f) {
+    var t, m, cl, ok = false, tries = 0, lo, hi;
+    while (!ok && tries++ < 400) {
+      t = 20 + R(78); m = pick([3, 4, 5, 6, 7, 9]); if (t % m) continue; lo = t - (3 + R(8)); hi = t + (3 + R(8)); var c = 0; for (var x = lo + 1; x < hi; x++) if (x % m === 0 && x % 2 === t % 2) c++; if (c === 1) ok = true;
+    }
+    if (!ok) { t = 36; m = 9; lo = 30; hi = 40; }
+    var w = [t + m, t - m, t + 2 * m, t - 2 * m].filter(function (x) { return x >= 10 && x < 100; });
+    return { q: "Which number am I? I am a multiple of " + m + ". I am " + (t % 2 ? "odd" : "even") + ". I am greater than " + lo + ". I am less than " + hi + ".", opts: words("" + t, wr(w, 2).map(String)), oc: "n", say: "I am " + t + ".", hint: "Test each number against every clue." };
+  }
+
+  /* i7 Shapes and Patterns */
+  var WV = [["over", "under"], ["over", "over", "under"], ["under", "under", "over"], ["over", "under", "under"], ["over", "over", "under", "under"]];
+  function gen31(i, g, f) {
+    var pat = sh(WV, f), p = 5 + R(8), s = pat[(p - 1) % pat.length], rn = pat.join(", ");
+    return qa("A strip is woven in this repeating pattern: " + rn + ", " + rn + ", ... Is the " + ord(p) + " strip over or under?", s, ["over", "under"].filter(function (x) { return x !== s; }).concat(["not sure"]), "The pattern repeats every " + pat.length + ". Place " + p + " is " + s + ".", "Write the pattern out again and again until you reach place " + p + ".");
+  }
+  var PEM = ["🔴", "🔵", "🟡", "🟢", "🟣", "🟠"];
+  function gen32(i, g, f) {
+    f = vr(f, 3); var a, b, d, s, k;
+    if (f === 0) { var c = shuf(PEM).slice(0, 3), pat = pick([[0, 1], [0, 1, 1], [0, 0, 1], [0, 1, 2]]); var seq = [], len = pat.length * 2 + 1 + R(2); for (k = 0; k < len; k++) seq.push(c[pat[k % pat.length]]); var nx = c[pat[len % pat.length]]; return { q: "What comes next in the pattern?", vis: '<div class="kd-big" style="font-size:32px">' + seq.join(" ") + " ❓</div>", opts: words(nx, wr(c, 2, nx)), oc: "t", say: "The pattern repeats. Next is " + nx + ".", hint: "Find the part that repeats." }; }
+    if (f === 1) { a = 2 + R(30); d = pick([3, 4, 5, 6, 7, 8, 9]); s = [a, a + d, a + 2 * d, a + 3 * d]; return { q: "What comes next? " + s.join(", ") + ", ___", opts: cust(a + 4 * d, [a + 5 * d, a + 3 * d + 1, a + 4 * d - 1, a + 4 * d + 10], 2, 200), say: "Add " + d + " each time. Next is " + (a + 4 * d) + ".", hint: "Find how much the numbers go up each time." }; }
+    a = pick([1, 2, 3, 5]); return { q: "What comes next? " + [a, a * 2, a * 4, a * 8].join(", ") + ", ___", opts: cust(a * 16, [a * 12, a * 10, a * 16 + 2, a * 8 + 8], 2, 200), say: "Each number doubles. Next is " + a * 16 + ".", hint: "Each number is twice the one before." };
+  }
+  var RS = [["triangle", 3], ["square", 4], ["pentagon", 5], ["hexagon", 6], ["octagon", 8]];
+  function gen33(i, g, f) {
+    f = vr(f, 2); var x = pick(RS);
+    if (f === 0) return { q: "How many sides does a regular " + x[0] + " have?", opts: cust(x[1], [3, 4, 5, 6, 7, 8, 9, 10], 3, 10), say: "A " + x[0] + " has " + x[1] + " sides.", hint: "A regular shape has all sides equal." };
+    return qa("A regular shape has " + x[1] + " equal sides. What is it called?", x[0], wr(RS.map(function (y) { return y[0]; }), 2, x[0]), "It is a " + x[0] + ".", "Count the sides: tri = 3, quad = 4, penta = 5, hexa = 6, octa = 8.");
+  }
+  function gen34(i, g, f) {
+    f = vr(f, 5); var L = [["How many equilateral triangles fit around a point with no gaps?", "6", ["4", "5"]], ["How many squares fit around a point with no gaps?", "4", ["3", "5"]], ["How many regular hexagons fit around a point with no gaps?", "3", ["4", "6"]], ["Which shape does NOT tessellate when it is regular?", "pentagon", ["square", "hexagon"]], ["Do regular pentagons fill a region without leaving gaps?", "No", ["Yes", "Only on Sundays"]]];
+    var x = sh(L, f); return qa(x[0], x[1], x[2], "The answer is " + x[1] + ".", "Try it with paper cutouts of the shapes.");
+  }
+  function gen35(i, g, f) {
+    f = vr(f, 3); var w = pick([2, 3, 4, 5]), n = 4 + R(7), L = w * n;
+    if (f === 0) return { q: "Strips " + w + " cm wide are placed side by side. " + n + " strips are used. How wide is the mat?", opts: sfx(cust(L, [L + w, L - w, L + n, n + w], 4, 200), " cm"), say: n + " × " + w + " = " + L + " cm.", hint: "Equal strips side by side mean multiplication." };
+    if (f === 1) return { q: "A paper is " + L + " cm long. Strips " + w + " cm wide are cut from it. How many strips can be cut?", opts: cust(n, [n + 1, n - 1, L - w, n + 2], 1, 80), say: L + " ÷ " + w + " = " + n + " strips.", hint: "How many " + w + "s make " + L + "?" };
+    return { q: "In a mat, Row 1 goes over, under, over, under. What does Row 2 do at the first strip?", opts: words("under", ["over", "stay the same as Row 1"]), oc: "t", say: "Row 2 starts with the opposite: under, over, under, over.", hint: "Neighbouring rows are opposite to each other in a plain weave." };
+  }
+
+  /* i8 Weight and Capacity */
+  function kgf(g) { var k = Math.floor(g / 1000), r = g % 1000; return (k ? k + " kg" : "") + (k && r ? " " : "") + (r ? r + " g" : "") || "0 g"; }
+  function lf(m) { var k = Math.floor(m / 1000), r = m % 1000; return (k ? k + " L" : "") + (k && r ? " " : "") + (r ? r + " mL" : "") || "0 mL"; }
+  var WI = [["rice bag", "5 kg", ["5 g", "500 kg"]], ["iron almirah", "40 kg", ["40 g", "4,000 kg"]], ["bed", "60 kg", ["60 g", "6 kg"]], ["water bottle (full)", "650 g", ["650 kg", "65 kg"]], ["pencil", "10 g", ["10 kg", "100 kg"]], ["apple", "150 g", ["150 kg", "15 kg"]], ["school bag", "3 kg", ["3 g", "300 kg"]], ["packet of salt", "1 kg", ["1 g", "100 kg"]], ["refrigerator", "50 kg", ["50 g", "5 g"]]];
+  function gen36(i, g, f) { var x = sh(WI, f); return qa("Which weight is right for the " + x[0] + "?", x[1], x[2], "The " + x[0] + " weighs about " + x[1] + ".", "Heavy things use kg. Light things use g."); }
+  function gen37(i, g, f) {
+    f = vr(f, 4); var k = 1 + R(9), r = pick([50, 100, 250, 500, 750]);
+    if (f === 0) return { q: k + " kg " + r + " g = ___ g", opts: cust(k * 1000 + r, [k * 100 + r, k * 1000 + r * 10, k * 1000 + r + 100, k * 1000 - r], 100, 20000), oc: "n", say: k + " kg = " + ind(k * 1000) + " g. Add " + r + " g: " + ind(k * 1000 + r) + " g.", hint: "1 kg = 1,000 g." };
+    if (f === 1) return { q: ind(k * 1000 + r) + " g = ___ kg ___ g", opts: words(k + " kg " + r + " g", [k + " kg " + r * 10 + " g", k * 10 + " kg " + r + " g"]), oc: "t", say: ind(k * 1000 + r) + " g = " + k + " kg " + r + " g.", hint: "How many full thousands of grams?" };
+    if (f === 2) return { q: "Sugar weighs 5 kg 50 g. Rehan says it is 5,500 g. Sonu says 5,050 g. Who is right?", opts: words("Sonu", ["Rehan", "Both"]), oc: "t", say: "5 kg = 5,000 g. Add 50 g: 5,050 g. Sonu is right.", hint: "Change 5 kg to g. Then add 50 g." };
+    return { q: k + " kg = ___ g", opts: cust(k * 1000, [k * 100, k * 10, k * 1000 + 100, k * 100000], 10, 20000), oc: "n", say: k + " × 1,000 = " + ind(k * 1000) + " g.", hint: "Multiply by 1,000." };
+  }
+  function gen38(i, g, f) {
+    f = vr(f, 2); var k = 1 + R(5), r = pick([50, 250, 500, 750]), a = k * 1000 + r, b = a + pick([-500, -50, 50, 500, 0, 250]), s = a > b ? ">" : a < b ? "<" : "=";
+    if (b < 100) b = a + 250; s = a > b ? ">" : a < b ? "<" : "=";
+    return { q: kgf(a) + "  ___  " + ind(b) + " g", opts: words(s, wr([">", "<", "="], 2, s)), oc: "n", say: kgf(a) + " = " + ind(a) + " g. So " + ind(a) + (s === ">" ? " > " : s === "<" ? " < " : " = ") + ind(b) + ".", hint: "Change both weights to grams." };
+  }
+  function gen39(i, g, f) {
+    f = vr(f, 2); var a = 1000 * (1 + R(3)) + pick([200, 250, 300, 500]), b = 500 * (1 + R(4)) + pick([0, 300, 250]);
+    if (f === 0) return { q: "Rice weighs " + kgf(a) + ". Sugar weighs " + kgf(b) + ". What is the total weight?", opts: words(kgf(a + b), shuf(uniq([kgf(a + b + 500), kgf(a + b - 100), kgf(a + b + 1000)]).filter(function (x) { return x !== kgf(a + b); })).slice(0, 2)), oc: "t", say: ind(a) + " g + " + ind(b) + " g = " + ind(a + b) + " g = " + kgf(a + b) + ".", hint: "Add in grams. Then change back to kg and g." };
+    var tot = a + b; return { q: "A bag weighs " + kgf(tot) + ". " + kgf(b) + " is taken out. What weight is left?", opts: words(kgf(a), shuf(uniq([kgf(a + 500), kgf(a - 100), kgf(a + 1000)]).filter(function (x) { return x !== kgf(a); })).slice(0, 2)), oc: "t", say: ind(tot) + " g − " + ind(b) + " g = " + ind(a) + " g = " + kgf(a) + ".", hint: "Subtract in grams, then change back." };
+  }
+  function gen40(i, g, f) {
+    f = vr(f, 4); var k = 1 + R(8), r = pick([250, 500, 750, 100, 200]);
+    if (f === 0) return { q: k + " L " + r + " mL = ___ mL", opts: cust(k * 1000 + r, [k * 100 + r, k * 1000 + r * 10, k * 1000 - r, k * 1000 + r + 100], 100, 20000), oc: "n", say: k + " L = " + ind(k * 1000) + " mL. Add " + r + " mL.", hint: "1 L = 1,000 mL." };
+    if (f === 1) return { q: ind(k * 1000) + " mL = ___ L", opts: cust(k, [k * 10, k + 1, k * 100, k + 2], 1, 1000), say: ind(k * 1000) + " ÷ 1,000 = " + k + " L.", hint: "1,000 mL = 1 L." };
+    if (f === 2) { var b = pick([250, 500]); return { q: "A bottle holds " + b + " mL. How many bottles fill " + k + " L?", opts: cust(k * 1000 / b, [k * 1000 / b + 1, k * 1000 / b - 1, k, k * 1000 / b * 2], 1, 80), say: ind(k * 1000) + " ÷ " + b + " = " + k * 1000 / b + " bottles.", hint: k + " L = " + ind(k * 1000) + " mL." }; }
+    return { q: "A jug has " + lf(k * 1000 + r) + " of milk. " + r + " mL is poured out. How much is left?", opts: words(k + " L", [lf(k * 1000 + r * 2), lf(k * 1000 - r * 2 > 0 ? k * 1000 - r * 2 : k * 1000 + 100)]), oc: "t", say: "The jug has " + k + " L left.", hint: "Take away the same amount that was extra." };
+  }
+  function scaleSv(v) { var s = '<line x1="20" y1="60" x2="280" y2="60" stroke="#1d2547" stroke-width="4"/>', j; for (j = 0; j <= 5; j++) s += '<line x1="' + (20 + j * 52) + '" y1="48" x2="' + (20 + j * 52) + '" y2="72" stroke="#1d2547" stroke-width="4"/><text x="' + (20 + j * 52) + '" y="96" font-size="15" font-weight="700" text-anchor="middle" fill="#1d2547">' + j + " kg</text>"; for (j = 0; j < 5; j++) s += '<line x1="' + (46 + j * 52) + '" y1="52" x2="' + (46 + j * 52) + '" y2="68" stroke="#1d2547" stroke-width="2.5"/>'; var x = 20 + v * 52; s += '<polygon points="' + (x - 10) + ",14 " + (x + 10) + ",14 " + x + ',44" fill="#ef4444"/>'; return sv(300, 108, s, 420); }
+  function gen41(i, g, f) { var v = pick([0.5, 1.5, 2.5, 3.5, 4.5, 1, 2, 3, 4]), g_ = v * 1000, o = shuf(uniq([kgf(g_), kgf(g_ + 500), kgf(g_ - 500 < 0 ? g_ + 1000 : g_ - 500), kgf(g_ + 1000)])); var ans = kgf(g_), wrong = o.filter(function (x) { return x !== ans; }).slice(0, 2); return { q: "What weight does the red pointer show? The short marks are half-kilograms.", vis: scaleSv(v), opts: words(ans, wrong), oc: "t", say: "The pointer shows " + ans + ".", hint: "The short mark between two kilograms is 500 g." }; }
+
+  /* i9 Coconut Farm */
+  function gen42(i, g, f) {
+    f = vr(f, 4); var a = 3 + R(7), b = 3 + R(7), c; while (b === a) b = 3 + R(7); c = a * b;
+    if (f === 0) return { q: a + " × " + b + " = " + c + ". So " + c + " ÷ " + a + " = ?", opts: cust(b, [b + 1, b - 1, a, c - a, b + 2], 1, 100), say: c + " ÷ " + a + " = " + b + ".", hint: "Every multiplication gives two division facts." };
+    if (f === 1) return { q: a + " × " + b + " = " + c + ". So " + c + " ÷ " + b + " = ?", opts: cust(a, [a + 1, a - 1, b, c - b, a + 2], 1, 100), say: c + " ÷ " + b + " = " + a + ".", hint: "Divide by the other number." };
+    if (f === 2) return qa("Which division fact follows from " + a + " × " + b + " = " + c + "?", c + " ÷ " + a + " = " + b, [a + " ÷ " + c + " = " + b, c + " ÷ " + (a + 1) + " = " + b], c + " ÷ " + a + " = " + b + " is a division fact.", "The product becomes the dividend (the number being divided).");
+    return qa("In " + c + " ÷ " + a + " = " + b + ", which number is the divisor?", "" + a, ["" + c, "" + b], "The divisor is " + a + ", the number we divide by.", "Dividend ÷ Divisor = Quotient.");
+  }
+  function gen43(i, g, f) {
+    f = vr(f, 4); var n = 3 + R(60), d = 2 + R(8), q;
+    if (f === 0) return { q: n * 10 + " ÷ 10 = ?", opts: cust(n, [n * 10, n + 10, n - 1, n * 100], 1, 10000), say: n * 10 + " ÷ 10 = " + n + ".", hint: "Dividing by 10 takes one zero off." };
+    if (f === 1) return { q: ind(n * 100) + " ÷ 100 = ?", opts: cust(n, [n * 10, n + 100, n - 1, n * 100], 1, 10000), say: ind(n * 100) + " ÷ 100 = " + n + ".", hint: "Dividing by 100 takes two zeros off." };
+    if (f === 2) { var m = pick([44, 37, 63, 25, 48, 54]); return { q: m * 10 + " ÷ " + m + " = ?", opts: words("10", ["1", "100"]), oc: "n", say: m * 10 + " ÷ " + m + " = 10, because " + m + " × 10 = " + m * 10 + ".", hint: "How many " + m + "s make " + m * 10 + "?" }; }
+    q = 2 + R(8); return { q: ind(d * q * 100) + " ÷ " + d + " = ?", opts: cust(q * 100, [q * 10, q * 1000, q * 100 + 100, q * 100 - 100], 10, 100000), oc: "n", say: d * q + " hundreds ÷ " + d + " = " + q + " hundreds = " + ind(q * 100) + ".", hint: "Divide the hundreds: " + d * q + " ÷ " + d + "." };
+  }
+  function gen44(i, g, f) {
+    f = vr(f, 3); var a = 3 + R(7), b = 4 + R(8), c = a * b;
+    if (f === 0) return { q: c + " coconuts are packed " + b + " in a basket. How many baskets are needed?", opts: cust(a, [a + 1, a - 1, c - b, a + 2], 1, 100), say: c + " ÷ " + b + " = " + a + " baskets.", hint: "How many " + b + "s make " + c + "?" };
+    if (f === 1) return { q: "A farm has " + a + " trees. Each tree has " + b * 10 + " coconuts. How many coconuts are there in all?", opts: cust(a * b * 10, [a * b, a * b * 100, a * b * 10 + 10, a * b * 10 - 10], 20, 1000), say: a + " × " + b * 10 + " = " + a * b * 10 + ".", hint: "Equal groups mean multiplication." };
+    return { q: c * 10 + " coconuts are shared equally among " + a + " stalls. How many does each stall get?", opts: cust(b * 10, [b, b * 100, b * 10 + 10, b * 10 - 10], 2, 1000), say: c * 10 + " ÷ " + a + " = " + b * 10 + ".", hint: "Equal sharing means division." };
+  }
+  function gen45(i, g, f) {
+    f = vr(f, 3); var a = pick([5, 7, 12, 37, 44, 63, 25]), y = pick([10, 100, 20, 30, 50]);
+    if (f === 0) return { q: a + " × ___ = " + ind(a * y), opts: cust(y, [y * 10, y / 10 >= 1 ? y / 10 : y + 5, y + 10, y - 5 > 0 ? y - 5 : y + 20], 1, 1000), say: ind(a * y) + " ÷ " + a + " = " + y + ".", hint: "Divide the product by " + a + "." };
+    if (f === 1) return { q: "___ × " + y + " = " + ind(a * y), opts: cust(a, [a + 1, a - 1, a * 10, a + 5], 1, 1000), say: ind(a * y) + " ÷ " + y + " = " + a + ".", hint: "Divide the product by " + y + "." };
+    var c = a * y; return { q: ind(c) + " ÷ ___ = " + y, opts: cust(a, [a + 1, a - 1, a * 10, a + 5], 1, 1000), say: ind(c) + " ÷ " + a + " = " + y + ".", hint: "Which number gives " + y + " when we divide?" };
+  }
+
+  /* i10 Symmetrical Designs */
+  var LV = ["A", "M", "T", "U", "V", "W", "Y"], LH = ["B", "C", "D", "E"], LB = ["H", "I", "O", "X"], LN = ["F", "G", "J", "L", "P", "R", "Q"];
+  function bigL(t) { return '<div class="kd-big" style="font-size:60px;letter-spacing:8px">' + t + "</div>"; }
+  function gen46(i, g, f) {
+    f = vr(f, 4); var c, w, nm, h;
+    if (f === 0) { c = pick(LV.concat(LB)); w = wr(LN.concat(LH), 2); nm = "a vertical line of symmetry"; h = "Fold the letter down the middle from top to bottom. Do both halves match?"; }
+    else if (f === 1) { c = pick(LH.concat(LB)); w = wr(LV.concat(LN), 2); nm = "a horizontal line of symmetry"; h = "Fold the letter along a line from left to right. Do both halves match?"; }
+    else if (f === 2) { c = pick(LB); w = wr(LV.concat(LH).concat(LN), 2); nm = "both a vertical and a horizontal line of symmetry"; h = "It must fold in half both ways."; }
+    else { c = pick(LN); w = wr(LV.concat(LH).concat(LB), 2); nm = "no line of symmetry"; h = "No fold makes the two halves match."; }
+    var all = [c].concat(w); return { q: "Which letter has " + nm + "?", vis: bigL(shuf(all).join("   ")), opts: words(c, w), oc: "n", say: c + " has " + nm + ".", hint: h };
+  }
+  var SY = [["square", 4], ["rectangle (not a square)", 2], ["equilateral triangle", 3], ["regular pentagon", 5], ["regular hexagon", 6], ["letter H", 2], ["letter A", 1], ["letter O", 2]];
+  function gen47(i, g, f) { var x = sh(SY, f); return { q: "How many lines of symmetry does a " + x[0] + " have?", opts: cust(x[1], [1, 2, 3, 4, 5, 6, 8], 1, 8), say: "A " + x[0] + " has " + x[1] + " line" + (x[1] === 1 ? "" : "s") + " of symmetry.", hint: "Think of all the ways to fold it so that both halves match." }; }
+  function gen48(i, g, f) {
+    var L = [["A paper is folded in half once. A shape is cut along the fold. How many lines of symmetry does the design have?", "1", ["2", "4"]], ["A paper is folded into one-fourth: once down, once across. A shape is cut. How many lines of symmetry can the design have?", "2", ["1", "3"]], ["To cut out the letter A you fold the paper in ___.", "half", ["four parts", "three parts"]], ["To cut out the letter H you fold the paper into ___.", "quarters (one-fourth)", ["half only", "eighths"]], ["You cut a design from a paper folded in half. When you open it, the fold line becomes the ___.", "line of symmetry", ["edge of the paper", "centre of a circle"]]];
+    var x = sh(L, f); return qa(x[0], x[1], x[2], "The answer is " + x[1] + ".", "Both halves of the design must match across the fold.");
+  }
+  function gen49(i, g, f) {
+    f = vr(f, 3); var k = 2 + R(7);
+    if (f === 0) return { q: "A butterfly has " + k + " spots on its left wing. Its design is symmetrical about a vertical line. How many spots on both wings?", opts: cust(2 * k, [k, k + 2, 3 * k, 2 * k + 1, 2 * k - 1], 2, 40), say: "Both wings match: " + k + " + " + k + " = " + 2 * k + ".", hint: "The right wing is a mirror of the left wing." };
+    if (f === 1) return { q: "A symmetrical design is folded in half. Half the design has " + k + " stars. How many stars are in the whole design?", opts: cust(2 * k, [k, k + 2, 4 * k, 2 * k + 1, 2 * k - 1], 2, 60), say: "The other half has " + k + " too. Total " + 2 * k + ".", hint: "The two halves are the same." };
+    return { q: "A design has two lines of symmetry. One quarter of it has " + k + " dots. How many dots does the whole design have?", opts: cust(4 * k, [2 * k, 3 * k, 4 * k + 1, 4 * k - 1, 8 * k], 4, 100), say: "4 quarters × " + k + " = " + 4 * k + ".", hint: "Four equal quarters match one another." };
+  }
+
+  /* i11 Grandmother's Quilt */
+  var RP = [["triangle", 3], ["square", 4], ["regular pentagon", 5], ["regular hexagon", 6], ["regular octagon", 8]];
+  function gen50(i, g, f) { var x = sh(RP, f), s = 2 + R(9); return { q: "A " + (x[0] === "triangle" ? "triangle with all sides" : x[0] + " has all sides") + " equal to " + s + " cm. What is its perimeter?", opts: sfx(cust(x[1] * s, [x[1] * s + s, x[1] * s - s, s * s, x[1] + s, x[1] * s + 2], 3, 200), " cm"), say: "Perimeter = " + x[1] + " × " + s + " = " + x[1] * s + " cm.", hint: "The perimeter is the length of the border. Add all the sides." }; }
+  function gen51(i, g, f) {
+    f = vr(f, 3); var l = 5 + R(15), w = 2 + R(l - 3), p = 2 * (l + w);
+    if (f === 0) return { q: "A rectangular quilt is " + l + " cm long and " + w + " cm wide. What length of lace goes around the border?", opts: sfx(cust(p, [p - w, p + 2, l * w, l + w, p + 10, p - 10], 6, 200), " cm"), say: "2 × (" + l + " + " + w + ") = " + p + " cm.", hint: "Add all four sides: length, breadth, length, breadth." };
+    if (f === 1) return { q: "A rectangle has a perimeter of " + p + " cm. Its length is " + l + " cm. What is its breadth?", opts: sfx(cust(w, [w + 1, w - 1 > 0 ? w - 1 : w + 3, l, p - l, w + 2], 1, 100), " cm"), say: "Half of the perimeter is " + p / 2 + ". " + p / 2 + " − " + l + " = " + w + " cm.", hint: "Length + breadth is half of the perimeter." };
+    var s = pick([26, 18, 22, 30]), a = 2 + R(s / 2 - 4), b = s / 2 - a; return { q: "Which rectangle has a perimeter of " + s + " cm?", opts: words(a + " cm by " + b + " cm", [a + " cm by " + (b + 2) + " cm", a + " cm by " + (b - 1 > 0 ? b - 1 : b + 3) + " cm"]), oc: "t", say: "2 × (" + a + " + " + b + ") = " + s + " cm.", hint: "Length + breadth must be " + s / 2 + "." };
+  }
+  function gridA(cells, r, c) { var s = "", j, m; for (j = 0; j < r; j++) for (m = 0; m < c; m++) s += '<rect x="' + (10 + m * 30) + '" y="' + (10 + j * 30) + '" width="30" height="30" fill="' + (cells[j * c + m] ? "#ff9f1c" : "#fff") + '" stroke="#1d2547" stroke-width="2"/>'; return sv(c * 30 + 20, r * 30 + 20, s, 300); }
+  function gen52(i, g, f) {
+    var r = 4 + R(2), c = 5 + R(2), cells = [], j, m, a = 2 + R(2), b = 2 + R(3), a2 = 1 + R(2), b2 = 2 + R(2), n = 0; for (j = 0; j < r * c; j++) cells.push(0);
+    for (j = 0; j < a; j++) for (m = 0; m < b; m++) cells[j * c + m] = 1; for (j = r - a2; j < r; j++) for (m = c - b2; m < c; m++) cells[j * c + m] = 1; cells.forEach(function (x) { n += x; });
+    return { q: "Each square is 1 square unit. What is the area of the coloured shape?", vis: gridA(cells, r, c), opts: sfx(cust(n, [n + 1, n - 1, n + 2, n - 2, a * b], 2, 40), " square units"), say: "Count the coloured squares: " + n + " square units.", hint: "Area is the number of squares that cover the shape." };
+  }
+  function gen53(i, g, f) {
+    f = vr(f, 3); var r = 3 + R(6), c = 3 + R(7);
+    if (f === 0) return qa("Which shape can cover a table with no gaps and no overlaps?", pick(["squares", "rectangles", "triangles"]), ["circles", "circles and leaves"].slice(0, 1).concat(["stars"]), "Squares, rectangles and triangles tile a region. Circles leave gaps.", "Think of floor tiles in a room.");
+    if (f === 1) return { q: "A floor is covered with square tiles in " + r + " rows. Each row has " + c + " tiles. How many tiles cover the floor?", opts: sfx(cust(r * c, [r + c, r * c + c, r * c - c, r * c + 1, 2 * (r + c)], 4, 120), " tiles"), say: r + " × " + c + " = " + r * c + " tiles.", hint: "Rows of equal size mean multiplication." };
+    return qa("Area tells us how much ___ a shape covers.", "space inside", ["length around", "weight"], "Area is the space inside a shape.", "Perimeter is around. Area is inside.");
+  }
+  function gen54(i, g, f) {
+    f = vr(f, 3); var L = [["Lace is sewn around the border of a quilt. To know how much lace we need, we find the ___.", "perimeter", ["area", "weight"]], ["Squares cover the top of a table. The number of squares tells its ___.", "area", ["perimeter", "height"]], ["Which is measured in square units?", "area", ["perimeter", "length of a rope"]], ["The length of the border of a shape is its ___.", "perimeter", ["area", "corner"]]];
+    var x = sh(L, f); return qa(x[0], x[1], x[2], "The answer is " + x[1] + ".", "Perimeter is the border. Area is the space inside.");
+  }
+
+  /* i12 Racing Seconds */
+  function tm(h, m, ap) { return pad2(h) + ":" + pad2(m) + " " + ap; }
+  function dur(t) { var h = Math.floor(t / 60), m = t % 60; return (h ? h + (h === 1 ? " hour" : " hours") : "") + (h && m ? " " : "") + (m ? m + (m === 1 ? " minute" : " minutes") : ""); }
+  function gen55(i, g, f) {
+    f = vr(f, 3); var h = 1 + R(8), m = 5 * R(12), ap = pick(["a.m.", "p.m."]), add = f === 0 ? 5 * (2 + R(9)) : f === 1 ? 60 * (2 + R(5)) : 60 * (1 + R(3)) + 5 * (1 + R(11)), tot = (h % 12) * 60 + m + add, eh = Math.floor(tot / 60) % 12 || 12, em = tot % 60, ap2 = tot >= 720 ? (ap === "a.m." ? "p.m." : "a.m.") : ap;
+    var w = [add + 10, add - 10 > 0 ? add - 10 : add + 20, add + 60].filter(function (x) { return x !== add; });
+    return { q: "How much time passes from " + tm(h, m, ap) + " to " + tm(eh, em, ap2) + "?", opts: words(dur(add), wr(w, 2).map(dur)), oc: "t", say: "The time passed is " + dur(add) + ".", hint: "Count the hours first, then the minutes." };
+  }
+  function gen56(i, g, f) {
+    f = vr(f, 3); var h = 1 + R(11), m = 5 * R(12), pm = f === 1; var h24 = pm ? h + 12 : h;
+    if (f === 2) { var x = 13 + R(10); var h12 = x - 12; return { q: pad2(x) + ":" + pad2(m) + " hours in 12-hour time is?", opts: words(tm(h12, m, "p.m."), [tm(h12, m, "a.m."), tm(x - 11 > 12 ? 1 : x - 11, m, "p.m.")]), oc: "t", say: pad2(x) + ":" + pad2(m) + " hours = " + tm(h12, m, "p.m."), hint: "After 12 noon, subtract 12 from the hour." }; }
+    return { q: tm(h, m, pm ? "p.m." : "a.m.") + " in 24-hour time is?", opts: words(pad2(h24) + ":" + pad2(m) + " hours", [pad2(pm ? h : h + 12) + ":" + pad2(m) + " hours", pad2(h24) + ":" + pad2((m + 30) % 60) + " hours"]), oc: "t", say: tm(h, m, pm ? "p.m." : "a.m.") + " = " + pad2(h24) + ":" + pad2(m) + " hours.", hint: pm ? "For p.m. add 12 to the hour." : "For a.m. the hour stays the same." };
+  }
+  function gen57(i, g, f) {
+    f = vr(f, 4); var k = 2 + R(4), nm = shuf(["Akira", "Sunita", "Mary", "Raghav", "Rani"]).slice(0, 3), s0 = 50 + R(5), t = [s0, s0 + 1, s0 + 3];
+    if (f === 0) return { q: "1 minute = ___ seconds", opts: words("60", ["100", "30"]), oc: "n", say: "1 minute is 60 seconds.", hint: "Think of the second hand going round the clock once." };
+    if (f === 1) return { q: k + " minutes = ___ seconds", opts: cust(k * 60, [k * 100, k * 60 + 60, k * 60 - 60, k * 10], 60, 600), say: k + " × 60 = " + k * 60 + " seconds.", hint: "Multiply by 60." };
+    if (f === 2) { var tt = shuf(t); return { q: "In a 200 m walk, " + nm[0] + " took 1 min " + tt[0] + " s, " + nm[1] + " took 1 min " + tt[1] + " s and " + nm[2] + " took 1 min " + tt[2] + " s. Who won?", opts: shuf([0, 1, 2]).map(function (x) { return { h: nm[x], ok: tt[x] === s0 }; }), oc: "t", say: "The winner took the least time: 1 min " + s0 + " s.", hint: "The smallest time wins the race." }; }
+    var s2 = 10 * (1 + R(5)); return { q: (60 + s2) + " seconds = ___", opts: words("1 minute " + s2 + " seconds", ["1 minute " + (s2 + 10) + " seconds", s2 + " minutes"]), oc: "t", say: (60 + s2) + " seconds = 1 minute " + s2 + " seconds.", hint: "60 seconds make 1 minute." };
+  }
+  function gen58(i, g, f) {
+    f = vr(f, 2); var nm = shuf(["Raghav", "Rani", "Ritu", "Rohan"]).slice(0, 3), d = shuf([[1, 20], [2, 10], [1, 35], [1, 50], [2, 5], [0, 45]]).slice(0, 3), mn = d.map(function (x) { return x[0] * 60 + x[1]; }), tx = d.map(function (x) { return (x[0] ? x[0] + (x[0] === 1 ? " hour" : " hours") : "") + (x[0] && x[1] ? " " : "") + (x[1] ? x[1] + " minutes" : ""); }), best = f === 0 ? Math.max.apply(null, mn) : Math.min.apply(null, mn);
+    return { q: "Time taken to paint a picture: " + nm.map(function (n, k) { return n + " " + tx[k]; }).join(", ") + ". Who took the " + (f === 0 ? "longest" : "least") + " time?", opts: shuf([0, 1, 2]).map(function (x) { return { h: nm[x], ok: mn[x] === best }; }), oc: "t", say: "Change each time to minutes to compare.", hint: "1 hour = 60 minutes. Change all times to minutes." };
+  }
+
+  /* i13 Animal Jumps */
+  function gcd(a, b) { while (b) { var t = b; b = a % b; a = t; } return a; }
+  var FC = [[12, 6], [15, 4], [10, 4], [20, 6], [18, 6], [16, 5], [24, 8], [36, 9], [14, 4], [28, 6]];
+  function gen59(i, g, f) {
+    f = vr(f, 3); var n = pick([12, 15, 18, 20, 24, 28, 30, 36, 40, 42, 45, 48]);
+    if (f === 0) { var fs = [], nf = []; for (var d = 2; d < n; d++) (n % d ? nf : fs).push(d); var a = pick(fs); return { q: "Which number is a factor of " + n + "?", opts: words("" + a, wr(nf, 2).map(String)), oc: "n", say: a + " divides " + n + " completely, so it is a factor.", hint: "A factor divides the number with no remainder." }; }
+    if (f === 1) { var x = pick(FC); return { q: "How many factors does " + x[0] + " have?", opts: cust(x[1], [x[1] + 1, x[1] - 1, x[1] + 2, 2], 2, 12), say: x[0] + " has " + x[1] + " factors.", hint: "Make all the arrays for " + x[0] + ": 1 × " + x[0] + ", and so on." }; }
+    var fs2 = []; for (var e = 2; e < n; e++) if (n % e === 0) fs2.push(e); var p = pick(fs2), q2 = n / p, bad1 = [p + 1, q2], bad2 = [p, q2 + 1]; return { q: "Which pair of numbers multiplies to " + n + "?", opts: words(p + " × " + q2, [(p + 1) + " × " + q2, p + " × " + (q2 + 1)].filter(function (s) { var z = s.split(" × "); return z[0] * z[1] !== n; })), oc: "t", say: p + " × " + q2 + " = " + n + ", so " + p + " and " + q2 + " are factors.", hint: "Factors multiply to give the number." };
+  }
+  function gen60(i, g, f) {
+    f = vr(f, 3); var k = 3 + R(7), n = k * (2 + R(8));
+    if (f === 0) { var w = wr([n + 1, n - 1, n + 2, n + k + 1, n + k - 1].filter(function (z) { return z % k; }), 2); return { q: "Which number is a multiple of " + k + "?", opts: words("" + n, w.map(String)), oc: "n", say: n + " = " + k + " × " + n / k + ", so it is a multiple of " + k + ".", hint: "A multiple is in the " + k + " times table." }; }
+    if (f === 1) return { q: "What are the first three multiples of " + k + "?", opts: words(k + ", " + 2 * k + ", " + 3 * k, [k + ", " + (k + 2) + ", " + (k + 4), (k + 1) + ", " + (2 * k + 2) + ", " + (3 * k + 3)]), oc: "t", say: k + ", " + 2 * k + ", " + 3 * k + ".", hint: "Skip count by " + k + "." };
+    return qa("Is " + n + " a multiple of " + k + "?", "Yes", ["No", "Sometimes"], n + " ÷ " + k + " = " + n / k + " with nothing left over.", "Is " + n + " in the table of " + k + "?");
+  }
+  var LC = [[3, 4, 12], [2, 3, 6], [4, 6, 12], [3, 5, 15], [2, 5, 10], [4, 5, 20], [6, 8, 24], [3, 6, 6], [2, 7, 14], [5, 6, 30]];
+  function gen61(i, g, f) { var x = sh(LC, f), a = x[0], b = x[1], l = x[2], w = wr([l + a, l - a > 0 ? l - a : l + b, l + b, a * b === l ? l * 2 : a * b, l + 1].filter(function (z) { return z % a !== 0 || z % b !== 0; }), 2); return { q: "A rabbit jumps " + a + " at a time. A frog jumps " + b + " at a time. Both start at 0. What is the first number (after 0) that both touch?", opts: words("" + l, w.map(String)), oc: "n", say: "The first common multiple of " + a + " and " + b + " is " + l + ".", hint: "List the multiples of " + a + " and of " + b + ". Find the first one in both lists." }; }
+  var PR = [13, 17, 19, 23, 29, 31, 37, 41, 43, 47], CM = [15, 21, 25, 27, 33, 35, 39, 45, 49, 51, 55, 57];
+  function gen62(i, g, f) {
+    f = vr(f, 3); var p = pick(PR), c = pick(CM);
+    if (f === 0) return { q: "Which number is a prime number?", opts: words("" + p, wr(CM, 2).map(String)), oc: "n", say: p + " has only two factors: 1 and " + p + ".", hint: "A prime number can be divided only by 1 and by itself." };
+    if (f === 1) return { q: "Which number is NOT a prime number?", opts: words("" + c, wr(PR, 2).map(String)), oc: "n", say: c + " has more than two factors, so it is not prime.", hint: "Look for a number that another number (besides 1 and itself) divides." };
+    return qa("Is " + p + " a prime number?", "Yes", ["No", "Sometimes"], p + " has only the factors 1 and " + p + ". It is prime.", "Try dividing by 2, 3, 5 and 7.");
+  }
+  function gen63(i, g, f) {
+    var m, ns, t = 0, w, ok = false; while (!ok && t++ < 200) { m = 2 + R(7); var base = shuf([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]).slice(0, 3); ns = base.map(function (x) { return x * m; }); var gg = ns.reduce(gcd); w = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter(function (x) { return gg % x !== 0; }); if (gg === m && w.length >= 2) ok = true; }
+    if (!ok) { m = 4; ns = [28, 36, 48]; w = [3, 5, 7, 8]; }
+    return { q: "A number goes into a magic box, gets multiplied by a hidden number and comes out as " + ns.join(", ") + ". Which could be the hidden multiplier?", opts: words("" + m, wr(w, 2).map(String)), oc: "n", say: m + " divides all of " + ns.join(", ") + ": it is a common factor.", hint: "The multiplier must be a factor of every number that came out." };
+  }
+
+  /* i14 Maps and Locations */
+  function dirOf(d, rel) { return DR[(d + (rel === "left" ? 3 : rel === "right" ? 1 : rel === "back" ? 2 : 0)) % 4]; }
+  function gen64(i, g, f) {
+    f = vr(f, 3); var d = R(4), rel = pick(["left", "right", "back"]);
+    if (f === 0) return qa("The Sun rises in the ___.", "East", ["West", "North"], "The Sun rises in the East.", "Manu faces the rising Sun. That is East.");
+    var a = dirOf(d, rel); return qa("You face " + DR[d] + ". In which direction is your " + (rel === "back" ? "back" : rel + " hand") + "?", a, wr(DR, 2, a), "Facing " + DR[d] + ", your " + (rel === "back" ? "back" : rel + " hand") + " points " + a + ".", "North, East, South, West go round clockwise. Right is the next one clockwise.");
+  }
+  var TC = [["red", "#ef4444"], ["blue", "#2b8be6"], ["green", "#3bb273"], ["yellow", "#f2c200"]];
+  function compass() { return '<g font-weight="800" font-size="14" fill="#1d2547" text-anchor="middle"><text x="265" y="22">N</text><text x="265" y="66">S</text><text x="287" y="45">E</text><text x="243" y="45">W</text><line x1="265" y1="48" x2="265" y2="28" stroke="#1d2547" stroke-width="3"/></g>'; }
+  function tentMap(cols) { var s = '<ellipse cx="150" cy="105" rx="46" ry="30" fill="#7ec8f2" stroke="#2b8be6" stroke-width="3"/><text x="150" y="110" font-size="14" font-weight="800" text-anchor="middle" fill="#fff">Lake</text>', pos = [[150, 30], [250, 108], [150, 190], [50, 108]]; pos.forEach(function (p, k) { s += '<polygon points="' + (p[0] - 22) + "," + (p[1] + 14) + " " + (p[0] + 22) + "," + (p[1] + 14) + " " + p[0] + "," + (p[1] - 16) + '" fill="' + cols[k][1] + '" stroke="#1d2547" stroke-width="2.5"/>'; }); return sv(300, 210, s + compass(), 380); }
+  function gen65(i, g, f) {
+    var cols = shuf(TC), d = R(4), dn_ = ["north", "east", "south", "west"][d];
+    return { q: "Which tent is to the " + dn_ + " of the lake?", vis: tentMap(cols), opts: words(cols[d][0] + " tent", wr(cols.map(function (c) { return c[0] + " tent"; }), 2, cols[d][0] + " tent")), oc: "t", say: "The " + cols[d][0] + " tent is to the " + dn_ + " of the lake.", hint: "Find N on the compass. North is up, South is down, East is right, West is left." };
+  }
+  var RI = [["bed", "🛏️"], ["window", "🪟"], ["cupboard", "🚪"], ["table", "🪑"]];
+  function roomMap(it) { var s = '<rect x="10" y="10" width="270" height="190" rx="10" fill="#fff8e6" stroke="#1d2547" stroke-width="3"/><text x="145" y="112" font-size="38" text-anchor="middle">👧</text>', pos = [[145, 52], [235, 112], [145, 182], [55, 112]]; pos.forEach(function (p, k) { s += '<text x="' + p[0] + '" y="' + p[1] + '" font-size="34" text-anchor="middle">' + it[k][1] + "</text>"; }); return sv(300, 210, s + compass().replace(/265/g, "280").replace(/287/g, "302").replace(/243/g, "258"), 380); }
+  function gen66(i, g, f) {
+    var it = shuf(RI), d = R(4), an = DR[d]; return qa("In which direction is the " + it[d][0] + " from the girl?", an, wr(DR, 2, an), "The " + it[d][0] + " is to the " + an.toLowerCase() + " of the girl.", "North is at the top of the map.", roomMap(it));
+  }
+  function gen67(i, g, f) {
+    f = vr(f, 3); var a = 2 + R(5), b = 1 + R(a - 1), c = 2 + R(5);
+    if (f === 0) return qa("You walk " + a + " steps North and then " + b + " steps South. Where are you from the start?", (a - b) + " steps North", [(a + b) + " steps North", (a - b) + " steps South"], "You are " + (a - b) + " steps North of the start.", "South takes you back towards the start.");
+    if (f === 1) return qa("You walk " + a + " steps East and then " + a + " steps West. Where are you?", "Back at the start", [a + " steps East", a + " steps West"], "Equal steps in opposite directions bring you back.", "East and West cancel each other.");
+    return qa("You walk " + a + " steps North, then " + c + " steps East, then " + a + " steps South. Where are you from the start?", c + " steps East", [c + " steps North", (a + c) + " steps East"], "North and South cancel. You are " + c + " steps East of the start.", "Do the North and South moves cancel?");
+  }
+
+  /* i15 Data Through Pictures */
+  var DC = [["Toys", "🧸"], ["Board games", "🎲"], ["Sports items", "⚽"], ["Books", "📚"], ["Kites", "🪁"]];
+  function dtable(rows) { var s = '<div style="display:inline-grid;grid-template-columns:1.6fr 1fr;gap:4px;font:700 15px sans-serif;background:#fff;border-radius:14px;padding:10px;text-align:left"><b style="color:#55608a">Item</b><b style="color:#55608a">Number</b>'; rows.forEach(function (r) { s += "<span>" + r[0] + "</span><span>" + r[1] + "</span>"; }); return s + "</div>"; }
+  function dataSet() { var c = shuf(DC).slice(0, 4), v = []; while (v.length < 4) { var x = 3 + R(14); if (v.indexOf(x) < 0) v.push(x); } return c.map(function (x, k) { return [x[0], v[k]]; }); }
+  function gen68(i, g, f) {
+    f = vr(f, 4); var d = dataSet(), mx = Math.max.apply(null, d.map(function (r) { return r[1]; })), mn = Math.min.apply(null, d.map(function (r) { return r[1]; })), tot = d.reduce(function (s, r) { return s + r[1]; }, 0), vis = dtable(d);
+    if (f === 0) return { q: "What is the total number of items?", vis: vis, opts: cust(tot, [tot + 1, tot - 1, tot + 5, tot - 5, mx], 4, 100), say: "Add all the numbers: " + tot + ".", hint: "Add every number in the table." };
+    if (f === 1) { var top = d.filter(function (r) { return r[1] === mx; })[0], rest = shuf(d.filter(function (r) { return r !== top; })).slice(0, 2); return { q: "Which item is there the most of?", vis: vis, opts: shuf([top].concat(rest)).map(function (r) { return { h: r[0], ok: r === top }; }), oc: "t", say: "The biggest number is " + mx + ": " + top[0] + ".", hint: "Find the biggest number in the table." }; }
+    if (f === 2) return { q: "How many more are there of the item with the most than the item with the least?", vis: vis, opts: cust(mx - mn, [mx - mn + 1, mx - mn - 1, mx + mn, mx - mn + 2], 1, 60), say: mx + " − " + mn + " = " + (mx - mn) + ".", hint: "Subtract the smallest number from the biggest number." };
+    var a = d[0], b = d[1], s = pick(["more", "fewer"]), tr = (a[1] > b[1]) === (s === "more"); return qa("There are " + s + " " + a[0].toLowerCase() + " than " + b[0].toLowerCase() + ". True or false?", tr ? "True" : "False", [tr ? "False" : "True", "Sometimes"], a[0] + " has " + a[1] + " and " + b[0] + " has " + b[1] + ".", "Compare the two numbers in the table.", vis);
+  }
+  function pict(rows, sc) { var s = '<div style="display:inline-block;background:#fff;border-radius:14px;padding:10px 14px;text-align:left">'; rows.forEach(function (r) { s += '<div style="display:flex;gap:10px;align-items:center;margin:3px 0"><b style="width:112px;font:700 14px sans-serif">' + r[0] + '</b><span style="font-size:22px">' + reps(r[2], r[1] / sc) + "</span></div>"; }); return s + '<div style="font:600 13px sans-serif;color:#55608a;margin-top:4px">' + "Each icon stands for " + sc + " items</div></div>"; }
+  function gen69(i, g, f) {
+    f = vr(f, 3); var sc = pick([5, 10]), c = shuf(DC).slice(0, 3), rows = c.map(function (x) { return [x[0], sc * (2 + R(6)), x[1]]; }), tot = rows.reduce(function (s, r) { return s + r[1]; }, 0), vis = pict(rows, sc), r0 = rows[0];
+    if (f === 0) return { q: "How many " + r0[0].toLowerCase() + " are there?", vis: vis, opts: cust(r0[1], [r0[1] + sc, r0[1] - sc, r0[1] / sc, r0[1] + 1], 1, 200), say: r0[1] / sc + " icons × " + sc + " = " + r0[1] + ".", hint: "Count the icons. Each icon is " + sc + " items." };
+    if (f === 1) return { q: "How many items are there in all?", vis: vis, opts: cust(tot, [tot + sc, tot - sc, tot / sc, tot + 1], 1, 400), say: "Total icons × " + sc + " = " + tot + ".", hint: "Count all the icons and multiply by " + sc + "." };
+    var r1 = rows[1], df = Math.abs(r0[1] - r1[1]); if (!df) { return gen69(i, g, 0); } return { q: "How many more are there of " + (r0[1] > r1[1] ? r0[0] : r1[0]).toLowerCase() + " than " + (r0[1] > r1[1] ? r1[0] : r0[0]).toLowerCase() + "?", vis: vis, opts: cust(df, [df + sc, df - sc > 0 ? df - sc : df + 2 * sc, df / sc, df + 1], 1, 200), say: "The difference is " + df + ".", hint: "Find the difference in icons. Then multiply by " + sc + "." };
+  }
+  function gen70(i, g, f) {
+    f = vr(f, 3); var sc = pick([2, 5, 10]), k = 2 + R(7), n = sc * k;
+    if (f === 0) return { q: "There are " + n + " books. In a pictograph, one icon stands for " + sc + " books. How many icons do you draw?", opts: cust(k, [k + 1, k - 1, n, k + 2], 1, 100), say: n + " ÷ " + sc + " = " + k + " icons.", hint: "How many " + sc + "s make " + n + "?" };
+    if (f === 1) return { q: "A pictograph shows " + k + " icons for kites. One icon stands for " + sc + " kites. How many kites are there?", opts: cust(n, [n + sc, n - sc, k + sc, k], 2, 200), say: k + " × " + sc + " = " + n + ".", hint: "Multiply the icons by the scale." };
+    var big = pick([100, 150, 200, 250]); return qa("There are " + big + " play items. Which scale is easiest for a pictograph: one icon stands for ___?", "50 items", ["1 item", "7 items"], "With 50 items per icon you need only " + big / 50 + " icons.", "A bigger friendly number makes fewer icons.");
+  }
+
+  var ISL = [
+    { id: "i1", ic: "🚂", t: "Travellers' Numbers", sub: "Big numbers up to 99,999", c: "#d97706", games: ["g1", "g2", "g3", "g4", "g5"], tip: "Play 'Place Value Chart' and 'Number Names' again." },
+    { id: "i2", ic: "🍰", t: "Fraction Bakery", sub: "Parts, equal fractions and comparing", c: "#ec4899", games: ["g6", "g7", "g8", "g9", "g10"], tip: "Play 'Equal Fractions' and 'Which is Bigger?' again." },
+    { id: "i3", ic: "🌀", t: "Turning Fun", sub: "Angles as turns", c: "#8b5cf6", games: ["g11", "g12", "g13", "g14", "g15"], tip: "Play 'Name That Angle' and 'Clock Hand Turns' again." },
+    { id: "i4", ic: "⛽", t: "Fuel Station", sub: "Add and subtract with regrouping", c: "#0e9f9a", games: ["g16", "g17", "g18", "g19", "g20"], tip: "Play 'Fuel Fill-up' and 'Fact Families' again." },
+    { id: "i5", ic: "📏", t: "Far and Near", sub: "Metres, centimetres and kilometres", c: "#2b8be6", games: ["g21", "g22", "g23", "g24", "g25"], tip: "Play 'Same Length' and 'Kilometre Journeys' again." },
+    { id: "i6", ic: "🐄", t: "The Dairy Farm", sub: "Multiply by tens and hundreds", c: "#5b8a1e", games: ["g26", "g27", "g28", "g29", "g30"], tip: "Play 'Tens and Hundreds' and 'Double and Halve' again." },
+    { id: "i7", ic: "🧶", t: "Weaving Mats", sub: "Patterns, shapes and tiling", c: "#c8553d", games: ["g31", "g32", "g33", "g34", "g35"], tip: "Play 'Over and Under' and 'Fit Around a Point' again." },
+    { id: "i8", ic: "⚖️", t: "Weigh and Pour", sub: "Kilograms, grams, litres and mL", c: "#db2777", games: ["g36", "g37", "g38", "g39", "g40", "g41"], tip: "Play 'Kilograms and Grams' and 'Litres and mL' again." },
+    { id: "i9", ic: "🥥", t: "Coconut Farm", sub: "Division and its facts", c: "#b45309", games: ["g42", "g43", "g44", "g45"], tip: "Play 'Division Facts' and 'Missing Number' again." },
+    { id: "i10", ic: "🦋", t: "Mirror Designs", sub: "Lines of symmetry", c: "#7c3aed", games: ["g46", "g47", "g48", "g49"], tip: "Play 'Letter Lines' and 'Count the Lines' again." },
+    { id: "i11", ic: "🧵", t: "Grandmother's Quilt", sub: "Perimeter and area", c: "#e11d48", games: ["g50", "g51", "g52", "g53", "g54"], tip: "Play 'Lace Around' and 'Count the Squares' again." },
+    { id: "i12", ic: "⏱️", t: "Racing Seconds", sub: "Time, seconds and 24-hour clock", c: "#0891b2", games: ["g55", "g56", "g57", "g58"], tip: "Play 'Time Passed' and '24-Hour Time' again." },
+    { id: "i13", ic: "🐸", t: "Animal Jumps", sub: "Factors, multiples and primes", c: "#16a34a", games: ["g59", "g60", "g61", "g62", "g63"], tip: "Play 'Frog and Rabbit' and 'Prime or Not?' again." },
+    { id: "i14", ic: "🧭", t: "Map Camp", sub: "Directions and maps", c: "#ea580c", games: ["g64", "g65", "g66", "g67"], tip: "Play 'Facing the Sun' and 'Walk and Return' again." },
+    { id: "i15", ic: "📊", t: "Data Shop", sub: "Tables and pictographs", c: "#4f46e5", games: ["g68", "g69", "g70"], tip: "Play 'Read the Table' and 'Pictograph Scale' again." }
+  ];
+  var GAMES = {
+    g1: { t: "Place Value Chart", ic: "🔢", sub: "Ones to ten thousands", gen: gen1, isl: "i1", intro: "Welcome, traveller! Let us look at the places of big numbers." },
+    g2: { t: "Number Names", ic: "🗣️", sub: "Words and digits", gen: gen2, isl: "i1", intro: "Numbers have names. Can you read and write them?" },
+    g3: { t: "Ten Thousand", ic: "🔟", sub: "Add and take away thousands", gen: gen3, isl: "i1", intro: "Ten thousands make ten thousand! Count with me." },
+    g4: { t: "Expand It", ic: "🧩", sub: "Expanded form", gen: gen4, isl: "i1", intro: "Break big numbers into their places." },
+    g5: { t: "Biggest and Smallest", ic: "⚖️", sub: "Compare and order", gen: gen5, isl: "i1", intro: "Which number is more? Compare from the left." },
+    g6: { t: "Name the Fraction", ic: "🍕", sub: "Parts of a whole", gen: gen6, isl: "i2", intro: "Welcome to the bakery! Let us name the parts." },
+    g7: { t: "Equal Fractions", ic: "🟰", sub: "Same part, different names", gen: gen7, isl: "i2", intro: "Some fractions look different but are equal." },
+    g8: { t: "Which is Bigger?", ic: "🍫", sub: "Compare fractions", gen: gen8, isl: "i2", intro: "Sevi and Shami share a chikki. Who gets more?" },
+    g9: { t: "Make a Whole", ic: "🧱", sub: "Pieces of a whole", gen: gen9, isl: "i2", intro: "Put fraction pieces together to make one whole." },
+    g10: { t: "Fraction Grids", ic: "🟩", sub: "Shade and match", gen: gen10, isl: "i2", intro: "Count the coloured squares and name the fraction." },
+    g11: { t: "Quarter and Half", ic: "🕺", sub: "Turn names", gen: gen11, isl: "i3", intro: "Let us play Statue! How much did you turn?" },
+    g12: { t: "Name That Angle", ic: "📐", sub: "Acute, right, obtuse, straight", gen: gen12, isl: "i3", intro: "A turn makes an angle. What kind is it?" },
+    g13: { t: "Clock Hand Turns", ic: "🕒", sub: "Turns on a clock", gen: gen13, isl: "i3", intro: "The minute hand turns round and round." },
+    g14: { t: "Turn and Face", ic: "🧭", sub: "Directions after a turn", gen: gen14, isl: "i3", intro: "Turn left or right. Which way do you face now?" },
+    g15: { t: "Angle Words", ic: "📖", sub: "Sort the angles", gen: gen15, isl: "i3", intro: "Match the angle with its name." },
+    g16: { t: "Fuel Fill-up", ic: "⛽", sub: "Add fuel", gen: gen16, isl: "i4", intro: "Vehicles need fuel. Let us add up the litres." },
+    g17: { t: "Fuel Left", ic: "🔋", sub: "Subtract fuel", gen: gen17, isl: "i4", intro: "How much was filled? How much is left?" },
+    g18: { t: "Fact Families", ic: "👨‍👩‍👧", sub: "Add and subtract are friends", gen: gen18, isl: "i4", intro: "One addition gives you subtraction facts too." },
+    g19: { t: "Easy Adding", ic: "💡", sub: "Clever ways to add", gen: gen19, isl: "i4", intro: "Add near 100 the easy way." },
+    g20: { t: "Equal Sums", ic: "🟰", sub: "Swap to make sums equal", gen: gen20, isl: "i4", intro: "Swap a pair of numbers to make both groups equal." },
+    g21: { t: "Choose the Unit", ic: "📐", sub: "m, cm or km?", gen: gen21, isl: "i5", intro: "Which unit fits what you measure?" },
+    g22: { t: "Same Length", ic: "🔁", sub: "m and cm", gen: gen22, isl: "i5", intro: "One length can be written in two ways." },
+    g23: { t: "Compare Lengths", ic: "⚖️", sub: "<, = or >", gen: gen23, isl: "i5", intro: "Change to the same unit, then compare." },
+    g24: { t: "Kilometre Journeys", ic: "🛣️", sub: "km and m", gen: gen24, isl: "i5", intro: "Kilo means thousand. 1 km is 1,000 m." },
+    g25: { t: "Steps and Distance", ic: "👣", sub: "Steps, tall towers", gen: gen25, isl: "i5", intro: "Count steps to measure a long way." },
+    g26: { t: "Tens and Hundreds", ic: "💯", sub: "Multiply by 10 and 100", gen: gen26, isl: "i6", intro: "Welcome to the dairy farm! Pack the pouches." },
+    g27: { t: "Double and Halve", ic: "✌️", sub: "A clever trick", gen: gen27, isl: "i6", intro: "Double one number, halve the other." },
+    g28: { t: "Packets in Rows", ic: "🧈", sub: "Arrays", gen: gen28, isl: "i6", intro: "Butter packets sit in rows. Count smartly." },
+    g29: { t: "Estimate It", ic: "🎯", sub: "About how much?", gen: gen29, isl: "i6", intro: "Round first. Then multiply." },
+    g30: { t: "Who Am I?", ic: "🕵️", sub: "Number clues", gen: gen30, isl: "i6", intro: "Use all the clues to find my number." },
+    g31: { t: "Over and Under", ic: "🧶", sub: "Weaving patterns", gen: gen31, isl: "i7", intro: "Weave a mat: over, under, over, under." },
+    g32: { t: "What Comes Next?", ic: "🔮", sub: "Find the pattern", gen: gen32, isl: "i7", intro: "Patterns repeat or grow. Find the rule." },
+    g33: { t: "Regular Shapes", ic: "⬡", sub: "Equal sides", gen: gen33, isl: "i7", intro: "Regular shapes have all sides equal." },
+    g34: { t: "Fit Around a Point", ic: "🧩", sub: "Tessellation", gen: gen34, isl: "i7", intro: "Which shapes fit together with no gaps?" },
+    g35: { t: "Mat Strips", ic: "📏", sub: "Strip widths", gen: gen35, isl: "i7", intro: "Cut paper strips for a mat." },
+    g36: { t: "Is It Right?", ic: "🛏️", sub: "Pick the right weight", gen: gen36, isl: "i8", intro: "Which weight fits the thing?" },
+    g37: { t: "Kilograms and Grams", ic: "⚖️", sub: "kg and g", gen: gen37, isl: "i8", intro: "1 kg is 1,000 g. Change the units." },
+    g38: { t: "Heavier or Lighter", ic: "🪨", sub: "Compare weights", gen: gen38, isl: "i8", intro: "Change to grams and compare." },
+    g39: { t: "Add the Weights", ic: "🛒", sub: "Totals and what is left", gen: gen39, isl: "i8", intro: "Shop for rice and sugar. Find the total." },
+    g40: { t: "Litres and mL", ic: "🥛", sub: "L and mL", gen: gen40, isl: "i8", intro: "1 litre is 1,000 millilitres." },
+    g41: { t: "Read the Scale", ic: "🔍", sub: "Pointer on a scale", gen: gen41, isl: "i8", intro: "Read where the pointer stops." },
+    g42: { t: "Division Facts", ic: "➗", sub: "From multiplication", gen: gen42, isl: "i9", intro: "Welcome to the coconut farm! Every times fact has a division fact." },
+    g43: { t: "Divide by 10 and 100", ic: "🔟", sub: "Patterns in division", gen: gen43, isl: "i9", intro: "Zeros help you divide fast." },
+    g44: { t: "Coconut Stories", ic: "🥥", sub: "Share and pack", gen: gen44, isl: "i9", intro: "Pack, share and count the coconuts." },
+    g45: { t: "Missing Number", ic: "❓", sub: "Find the hidden number", gen: gen45, isl: "i9", intro: "Something is hiding. Find it with multiply or divide." },
+    g46: { t: "Letter Lines", ic: "🔤", sub: "Letters and symmetry", gen: gen46, isl: "i10", intro: "Fold a letter. Do both halves match?" },
+    g47: { t: "Count the Lines", ic: "🦋", sub: "Lines of symmetry", gen: gen47, isl: "i10", intro: "How many ways can you fold a shape to match?" },
+    g48: { t: "Fold and Cut", ic: "✂️", sub: "Paper cutouts", gen: gen48, isl: "i10", intro: "Fold paper, cut half, open a whole design!" },
+    g49: { t: "Mirror Halves", ic: "🪞", sub: "Count both sides", gen: gen49, isl: "i10", intro: "The other half is a mirror image." },
+    g50: { t: "Lace Around", ic: "🧵", sub: "Perimeter of shapes", gen: gen50, isl: "i11", intro: "Grandmother wants lace for the border." },
+    g51: { t: "Rectangle Border", ic: "🟫", sub: "Perimeter of rectangles", gen: gen51, isl: "i11", intro: "Add up the four sides of a rectangle." },
+    g52: { t: "Count the Squares", ic: "🟧", sub: "Area on a grid", gen: gen52, isl: "i11", intro: "Cover the shape with squares. How many?" },
+    g53: { t: "Tiles and Gaps", ic: "🧱", sub: "What covers a table?", gen: gen53, isl: "i11", intro: "Which tiles leave no gaps?" },
+    g54: { t: "Area or Perimeter?", ic: "🤔", sub: "Choose the right one", gen: gen54, isl: "i11", intro: "Border or inside? Pick the right word." },
+    g55: { t: "Time Passed", ic: "⏳", sub: "Hours and minutes", gen: gen55, isl: "i12", intro: "How much time passes from start to finish?" },
+    g56: { t: "24-Hour Time", ic: "🚉", sub: "a.m., p.m. and hours", gen: gen56, isl: "i12", intro: "Station clocks use 24 hours." },
+    g57: { t: "Seconds and Minutes", ic: "⏱️", sub: "1 min = 60 s", gen: gen57, isl: "i12", intro: "Races are won by seconds!" },
+    g58: { t: "Who Took Longest?", ic: "🎨", sub: "Compare time taken", gen: gen58, isl: "i12", intro: "Change times to minutes to compare." },
+    g59: { t: "Factor Finder", ic: "🔍", sub: "Factors", gen: gen59, isl: "i13", intro: "Arrays show the factors of a number." },
+    g60: { t: "Multiples", ic: "✖️", sub: "Skip counting", gen: gen60, isl: "i13", intro: "Multiples are in the times table." },
+    g61: { t: "Frog and Rabbit", ic: "🐸", sub: "Common multiples", gen: gen61, isl: "i13", intro: "The rabbit and frog jump. Where do they meet?" },
+    g62: { t: "Prime or Not?", ic: "⭐", sub: "Prime numbers", gen: gen62, isl: "i13", intro: "A prime has only two factors." },
+    g63: { t: "Magic Box", ic: "🎁", sub: "Hidden multiplier", gen: gen63, isl: "i13", intro: "Numbers go in, get multiplied, and come out." },
+    g64: { t: "Facing the Sun", ic: "🌅", sub: "Four directions", gen: gen64, isl: "i14", intro: "The Sun rises in the East. Find the other ways." },
+    g65: { t: "Tent Map", ic: "⛺", sub: "Which tent?", gen: gen65, isl: "i14", intro: "Read the map near the lake." },
+    g66: { t: "Room Map", ic: "🏠", sub: "Directions in a room", gen: gen66, isl: "i14", intro: "Where are things in the room?" },
+    g67: { t: "Walk and Return", ic: "🚶", sub: "Steps in directions", gen: gen67, isl: "i14", intro: "Walk North, East, South and West." },
+    g68: { t: "Read the Table", ic: "📋", sub: "Count and compare", gen: gen68, isl: "i15", intro: "Joseph Uncle counts his shop items." },
+    g69: { t: "Pictograph Scale", ic: "🖼️", sub: "One icon, many items", gen: gen69, isl: "i15", intro: "One picture can stand for 5 or 10 things." },
+    g70: { t: "Choose a Scale", ic: "🧮", sub: "Make a pictograph", gen: gen70, isl: "i15", intro: "Pick a scale that fits." }
+  };
+  Object.keys(GAMES).forEach(function (k) { GAMES[k].type = "pick"; });
+  ISL.forEach(function (s, i) { s.ch = i + 1; s.grp = Math.floor(i / 5); });
+  var MAXST = Object.keys(GAMES).length * 3;
+
+  function fromGen(f, a, b, c) { var g = f(0, { seq: [0, 1, 2, 3, 4, 5, 6, 7], nums: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] }, a, b, c); return { t: g.q, v: g.vis || "", o: g.opts.map(function (x) { return { h: x.h, ok: x.ok }; }), w: String(g.say || "").replace(/^Yes! /, "") }; }
+  function fg(f) { var a = [].slice.call(arguments, 1); return function () { return fromGen.apply(null, [f].concat(a)); }; }
+  var QP = {};
+  ISL.forEach(function (s) { QP[s.id] = []; s.games.forEach(function (g) { QP[s.id].push(fg(GAMES[g].gen)); QP[s.id].push(fg(GAMES[g].gen)); }); });
+  function buildQuiz(id) {
+    if (id === "test") { var ids = ISL.map(function (x) { return x.id; }), qs = ids.map(function (i) { return pick(QP[i])(); }); shuf(ids).slice(0, 2).forEach(function (i) { qs.push(pick(QP[i])()); }); return qs; }
+    return shuf(QP[id]).slice(0, 5).map(function (f) { return f(); });
+  }
+
+/* ---------- views ---------- */
+  function render(h) { B.innerHTML = h; try { window.scrollTo(0, 0); } catch (e) {} }
+  function pills() { var P = load(); return '<span class="kd-pill">⭐ ' + totalStars(P) + ' / ' + MAXST + '</span><button class="kd-pill" data-a="voice" style="border:0;cursor:pointer">' + (S.voice ? "🔊 Voice on" : "🔇 Voice off") + '</button><button class="kd-pill" data-a="snd" style="border:0;cursor:pointer">' + (S.snd ? "🎵 Sound on" : "🎵 Sound off") + "</button>"; }
+  function topRow(bk, label) { return '<div class="kd-top"><button class="btn btn-secondary btn-sm" data-a="' + bk + '">&#9664; ' + label + "</button>" + pills() + "</div>"; }
+  function mb(t) { return '<div class="kd-hero kd-say">' + MITHU + '<div class="kd-bubble"><span id="kdTxt">' + t + '</span><button class="kd-speak" data-a="speak" aria-label="Read aloud">🔊</button></div></div>'; }
+  function talk(t) { var e = $("#kdTxt"); if (e) e.innerHTML = t; speak(t); }
+  function stars(n, of) { var s = ""; for (var i = 0; i < of; i++) s += i < n ? "⭐" : "☆"; return s; }
+
+  function vHome() {
+    G = null; Q = null; var P = load();
+    function card(s) { var st = 0; s.games.forEach(function (g) { st += P.g[g] || 0; }); var q = P.q[s.id]; return '<button class="kd-card" style="--c:' + s.c + '" data-a="isl:' + s.id + '"><span class="chp">Chapter ' + s.ch + '</span><span class="ic">' + s.ic + "</span><b>" + s.t + "</b><small>" + s.sub + '</small><span class="st">⭐ ' + st + " / " + s.games.length * 3 + (q ? " · Quiz " + q.best + "/" + q.of : "") + "</span></button>"; }
+    var GR = [0, 1, 2].map(function (k) { return ISL.filter(function (x) { return x.grp === k; }).map(card).join(""); }), tq = P.q.test;
+    render(topRow("exit", "Classes") + mb("Hello " + esc(firstName()) + "! I am Mithu the parrot. Let us play and learn maths together!") +
+      '<h2 class="kd-h">Numbers, fractions and turns</h2><p class="kd-sub">Chapters 1 to 5: big numbers, fractions, angles, fuel sums and lengths.</p><div class="kd-grid">' + GR[0] + "</div>" +
+      '<h2 class="kd-h">Multiply, weigh and divide</h2><p class="kd-sub">Chapters 6 to 10: the dairy farm, mats, weights, coconuts and symmetry.</p><div class="kd-grid">' + GR[1] + "</div>" +
+      '<h2 class="kd-h">Area, time, factors and data</h2><p class="kd-sub">Chapters 11 to 15: quilts, seconds, jumps, maps and pictographs.</p><div class="kd-grid">' + GR[2] + "</div>" +
+      '<div class="kd-list"><button class="kd-row quiz" data-a="quiz:test"><span class="ic">🏆</span><span><b>Star Test</b><small>' + (ISL.length + 2) + ' mixed questions from all chapters</small></span><span class="stars">' + (tq ? tq.best + "/" + tq.of : "") + '</span></button><button class="kd-row" data-a="rep"><span class="ic" style="background:#fde68a">📊</span><span><b>My Report</b><small>See what is strong and what needs practice</small></span></button></div>' +
+      '<p class="kd-note">Original games made by YourEduSphere to practise the ideas in the Class 5 Mathematics syllabus. Progress is saved on this device.</p>');
+    mood("cheer");
+  }
+  function vIsland(id) {
+    G = null; Q = null; var s = ISL.filter(function (x) { return x.id === id; })[0], P = load(), q = P.q[id];
+    var rows = s.games.map(function (g) { var gm = GAMES[g]; return '<button class="kd-row" data-a="game:' + g + '"><span class="ic" style="background:' + s.c + '33">' + gm.ic + "</span><span><b>" + gm.t + "</b><small>" + gm.sub + '</small></span><span class="stars">' + stars(P.g[g] || 0, 3) + "</span></button>"; }).join("");
+    render(topRow("home", "Islands") + mb("Welcome to " + s.t + "! Choose a game. Finish the games, then try the quiz.") + '<h2 class="kd-h">' + s.ic + " " + s.t + '</h2><div class="kd-list">' + rows + '<button class="kd-row quiz" data-a="quiz:' + id + '"><span class="ic">📝</span><span><b>Island Quiz</b><small>5 questions. Choose the right answer.</small></span><span class="stars">' + (q ? q.best + "/" + q.of : "") + "</span></button></div>");
+  }
+
+  /* ---- game runner ---- */
+  function startGame(id) {
+    var g = GAMES[id]; G = { id: id, g: g, r: 0, rights: 0, nums: shuf([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].slice(0, g.type === "make" ? 10 : 9)), seq: shuf([0, 1, 2, 3, 4, 5, 6, 7]) };
+    if (g.type === "memo") return memoStart();
+    G.intro = true; nextRound();
+  }
+  function prog() { var s = ""; for (var i = 0; i < 5; i++) s += '<i class="' + (i < G.r - 1 || (i === G.r - 1 && G.locked) ? "on" : i === G.r - 1 ? "now" : "") + '"></i>'; return '<div class="kd-prog">' + s + "</div>"; }
+  function nextRound() {
+    if (G.r >= 5) return gameEnd(G.rights >= 5 ? 3 : G.rights >= 3 ? 2 : 1);
+    G.cur = G.g.gen(G.r, G); G.r++; G.first = true; G.locked = false; G.cnt = 0; drawRound();
+  }
+  function drawRound() {
+    var c = G.cur, area = "";
+    if (c.kind === "count") {
+      var o = ""; for (var i = 0; i < c.n; i++) o += '<button class="kd-obj" data-a="c:' + i + '">' + c.e + "<i></i></button>";
+      area = '<div class="kd-objs">' + o + '</div><div id="kdCnt" class="kd-big">0</div><div class="kd-opts" id="kdCo" style="display:none">' + optsHtml(c) + "</div>";
+    } else if (c.kind === "make") {
+      var cells = ""; for (var j = 0; j < 10; j++) cells += '<button class="kd-cell" data-a="m:' + j + '" aria-label="box ' + (j + 1) + '"></button>';
+      area = '<div class="kd-frame">' + cells + '</div><button class="kd-tick" data-a="chk">Check ✔</button>';
+    } else if (c.svg) area = c.svg;
+    else area = (c.vis ? '<div class="kd-vis">' + c.vis + "</div>" : "") + '<div class="kd-opts">' + optsHtml(c) + "</div>";
+    var intro = G.intro ? G.g.intro + " " : ""; G.intro = false;
+    render(topRow("isl:" + G.g.isl, "Back") + prog() + mb(intro + c.q) + '<div class="kd-area" id="kdArea">' + area + "</div>");
+    speak(intro + c.q);
+  }
+  function optsHtml(c) { return c.opts.map(function (o, i) { return '<button class="' + (c.oc === "b" ? "kd-basket" : "kd-opt" + (c.oc === "t" ? " t" : "")) + '" data-a="o:' + i + '">' + o.h + "</button>"; }).join(""); }
+  function answer(ok, el, hint) {
+    if (!G || G.locked) return;
+    if (ok) { G.locked = true; if (G.first) G.rights++; if (el) el.classList.add("ok"); good(); mood("cheer"); talk(G.cur.say || pick(PRAISE)); confetti(18); var done = $(".kd-prog"); if (done) { var ii = done.querySelectorAll("i")[G.r - 1]; if (ii) ii.className = "on"; } setTimeout(nextRound, 1700); }
+    else { G.first = false; if (el) { el.classList.add("no"); el.disabled = true; } bad(); mood("oops"); talk(hint || G.cur.hint || pick(TRY)); }
+  }
+  function gameEnd(st) {
+    var P = load(), prev = P.g[G.id] || 0; P.g[G.id] = Math.max(prev, st); save(P); var g = G.g, list = ISL.filter(function (x) { return x.id === g.isl; })[0].games, ix = list.indexOf(G.id), nx = list[ix + 1];
+    var msg = st === 3 ? "Wow! Perfect! You are a maths star!" : st === 2 ? "Very good! You can try again for 3 stars." : "Good try! Let us play once more and get more stars.";
+    render(topRow("isl:" + g.isl, "Island") + mb(msg) + '<div class="kd-area"><div class="kd-stars-big">' + stars(st, 3) + "</div><h2 class=\"kd-h\" style=\"margin-top:0\">" + g.t + " finished!</h2><p class=\"kd-sub\">" + (G.memoMiss != null ? "Mistakes: " + G.memoMiss : "Right on the first try: " + G.rights + " out of 5") + '</p><div class="kd-opts"><button class="kd-tick" data-a="game:' + G.id + '">Play again 🔁</button>' + (nx ? '<button class="kd-tick alt" data-a="game:' + nx + '">Next game ▶</button>' : '<button class="kd-tick alt" data-a="quiz:' + g.isl + '">Take the quiz 📝</button>') + '<button class="kd-tick alt" data-a="isl:' + g.isl + '">Island map</button></div></div>');
+    good(); mood("cheer"); confetti(st * 25); speak(msg);
+  }
+
+  /* ---- memory game ---- */
+  function memoStart() {
+    var ns = shuf([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 5), deck = [];
+    ns.forEach(function (n) { deck.push({ n: n, k: "n" }); deck.push({ n: n, k: "d" }); });
+    G.deck = shuf(deck); G.open = []; G.matched = 0; G.miss = 0; G.locked = false; G.cur = {};
+    var cards = G.deck.map(function (c, i) { var f = c.k === "n" ? c.n : mini(c.n); return '<button class="kd-mc" data-a="f:' + i + '"><span class="bk">?</span><span class="fr">' + f + "</span></button>"; }).join("");
+    render(topRow("isl:" + G.g.isl, "Back") + mb(G.g.intro) + '<div class="kd-area"><div class="kd-memo">' + cards + '</div><p class="kd-sub" id="kdMiss" style="margin-top:14px">Mistakes: 0</p></div>');
+    speak(G.g.intro);
+  }
+  function flip(i) {
+    if (G.locked) return; var el = B.querySelectorAll(".kd-mc")[i]; if (!el || el.classList.contains("up")) return;
+    el.classList.add("up"); G.open.push(i); tone(520, 0.1);
+    if (G.open.length === 2) {
+      var a = G.deck[G.open[0]], b = G.deck[G.open[1]], els = B.querySelectorAll(".kd-mc"), x = G.open[0], y = G.open[1]; G.open = [];
+      if (a.n === b.n && a.k !== b.k) { G.matched++; els[x].classList.add("done"); els[y].classList.add("done"); good(); mood("cheer"); talk("Yes! " + a.n + " and its dots are a pair!"); if (G.matched === 5) { G.locked = true; setTimeout(function () { G.memoMiss = G.miss; gameEnd(G.miss <= 3 ? 3 : G.miss <= 6 ? 2 : 1); }, 1400); } }
+      else { G.miss++; G.locked = true; bad(); mood("oops"); talk("Not a pair. Look and remember!"); var m = $("#kdMiss"); if (m) m.textContent = "Mistakes: " + G.miss; setTimeout(function () { els[x].classList.remove("up"); els[y].classList.remove("up"); G.locked = false; }, 1000); }
+    }
+  }
+
+  /* ---- quizzes ---- */
+  function startQuiz(id) { Q = { id: id, qs: buildQuiz(id), i: 0, pick: [] }; G = null; drawQ(); }
+  function qTitle(id) { return id === "test" ? "Star Test" : ISL.filter(function (x) { return x.id === id; })[0].t + " Quiz"; }
+  function drawQ() {
+    var q = Q.qs[Q.i], n = Q.qs.length, sel = Q.pick[Q.i], L = ["A", "B", "C"], dots_ = "";
+    for (var i = 0; i < n; i++) dots_ += '<i class="' + (i < Q.i ? "on" : i === Q.i ? "now" : "") + '"></i>';
+    render(topRow(Q.id === "test" ? "home" : "isl:" + Q.id, "Exit") + '<h2 class="kd-h" style="font-size:26px">📝 ' + qTitle(Q.id) + '</h2><div class="kd-prog">' + dots_ + '</div><div class="kd-area"><div class="kd-q"><div class="kd-qn">Question ' + (Q.i + 1) + " of " + n + '</div><div class="kd-qt">' + q.t + "</div>" + (q.v ? '<div style="text-align:center;margin-bottom:14px">' + q.v + "</div>" : "") + '<div class="kd-qopts">' + q.o.map(function (o, i) { return '<button class="kd-qo' + (sel === i ? " sel" : "") + '" data-a="qo:' + i + '"><b>' + L[i] + "</b><span>" + o.h + "</span></button>"; }).join("") + '</div><div style="text-align:center;margin-top:16px"><button class="kd-tick" id="kdNext" data-a="qn" ' + (sel == null ? 'disabled style="opacity:.4"' : "") + ">" + (Q.i === n - 1 ? "Submit ✔" : "Next &#9654;") + "</button></div></div></div>");
+  }
+  function endQuiz() {
+    var sc = 0, rev = ""; Q.qs.forEach(function (q, i) { var p = Q.pick[i], ok = q.o[p] && q.o[p].ok, cor = q.o.filter(function (o) { return o.ok; })[0]; if (ok) sc++; rev += '<div class="' + (ok ? "" : "bad") + '"><b>' + (ok ? "✔ " : "✖ ") + "Q" + (i + 1) + ". " + esc(plain(q.t)) + "</b>" + (ok ? "" : "Your answer: " + esc(plain(q.o[p].h)) + ". ") + "Right answer: " + esc(plain(cor.h)) + ". " + esc(q.w) + "</div>"; });
+    var n = Q.qs.length, pct = sc / n, st = pct >= 0.9 ? 3 : pct >= 0.6 ? 2 : sc > 0 ? 1 : 0, P = load(), prev = P.q[Q.id];
+    P.q[Q.id] = { best: prev && prev.of === n ? Math.max(prev.best, sc) : sc, of: n, att: (prev ? prev.att : 0) + 1, last: sc }; save(P);
+    var msg = pct >= 0.9 ? "Fantastic! You did so well!" : pct >= 0.6 ? "Good work! Practise a little more." : "Nice try! Play the games again and then come back.";
+    render(topRow("home", "Islands") + mb(msg) + '<div class="kd-area"><h2 class="kd-h" style="margin-top:0">' + qTitle(Q.id) + ' result</h2><div class="kd-score">' + sc + " / " + n + '</div><div class="kd-stars-big">' + stars(st, 3) + '</div><div class="kd-opts"><button class="kd-tick" data-a="quiz:' + Q.id + '">Try again 🔁</button><button class="kd-tick alt" data-a="home">Islands</button><button class="kd-tick alt" data-a="rep">My Report</button></div></div><h3 class="kd-h" style="font-size:22px">Check your answers</h3><div class="kd-rev">' + rev + "</div>");
+    good(); mood("cheer"); confetti(pct >= 0.6 ? 70 : 10); speak(msg);
+  }
+
+  /* ---- report ---- */
+  function vRep() {
+    G = null; Q = null; var P = load(), played = Object.keys(P.g).length, tot = totalStars(P);
+    function lab(p) { return p == null ? "Not tried yet" : p >= 0.8 ? "Strong" : p >= 0.5 ? "Growing" : "Needs practice"; }
+    var rows = ISL.map(function (s) { var st = 0; s.games.forEach(function (g) { st += P.g[g] || 0; }); var q = P.q[s.id], p = q ? q.best / q.of : null; return '<div class="kd-rep"><h3>' + s.ic + " " + s.t + " &middot; " + lab(p) + '</h3><div class="kd-bar"><i style="width:' + Math.round(st / (s.games.length * 3) * 100) + '%"></i></div><p>Games: ⭐ ' + st + " of " + s.games.length * 3 + " stars. Quiz best: " + (q ? q.best + " of " + q.of : "not taken yet") + "." + (p != null && p < 0.8 || p == null ? " Tip: " + s.tip : "") + "</p></div>"; }).join("");
+    var t = P.q.test;
+    render(topRow("home", "Islands") + mb("Here is how you are doing, " + esc(firstName()) + "!") + '<h2 class="kd-h">📊 Progress report</h2><div class="kd-rep"><h3>' + esc(firstName()) + " &middot; Class 5 Mathematics</h3><p>Games played: " + played + " of " + Object.keys(GAMES).length + " &middot; Stars: " + tot + " of " + MAXST + " &middot; Star Test best: " + (t ? t.best + " of " + t.of : "not taken yet") + "</p></div>" + rows + '<div class="kd-opts" style="margin-top:18px"><button class="kd-tick" onclick="window.print()">🖨️ Print report</button><button class="kd-tick alt" data-a="home">Back to islands</button></div><p class="kd-note">For parents: strong means 4 or 5 out of 5 in the island quiz. Needs practice means 2 or fewer. Progress is saved on this device only.</p>');
+  }
+
+  /* ---------- events ---------- */
+  function onClick(e) {
+    var it = e.target.closest && e.target.closest(".it");
+    if (it && G && G.cur && G.cur.svg && !G.locked) { if (it.classList.contains("no")) return; answer(it.getAttribute("data-ok") === "1", it); return; }
+    var t = e.target.closest("[data-a]"); if (!t) return;
+    var a = t.getAttribute("data-a").split(":"), k = a[0], v = a[1];
+    if (k === "exit") { if (window.openJunior) window.openJunior(true); else window.showScreen("home"); }
+    else if (k === "home") vHome();
+    else if (k === "isl") vIsland(v);
+    else if (k === "game") startGame(v);
+    else if (k === "quiz") startQuiz(v);
+    else if (k === "rep") vRep();
+    else if (k === "voice") { S.voice = !S.voice; t.textContent = S.voice ? "🔊 Voice on" : "🔇 Voice off"; if (S.voice) speak("Hello! I am Mithu.", true); else if (window.speechSynthesis) speechSynthesis.cancel(); }
+    else if (k === "snd") { S.snd = !S.snd; t.textContent = S.snd ? "🎵 Sound on" : "🎵 Sound off"; if (S.snd) good(); }
+    else if (k === "speak") { var tx = $("#kdTxt"); if (tx) speak(tx.textContent, true); }
+    else if (k === "o") { var c = G && G.cur; if (c && c.opts) answer(c.opts[+v].ok, t); }
+    else if (k === "c") { if (!G || G.locked || t.classList.contains("on")) return; G.cnt++; t.classList.add("on"); t.querySelector("i").textContent = G.cnt; $("#kdCnt").textContent = G.cnt; tone(400 + G.cnt * 40, 0.12); speak("" + G.cnt); if (G.cnt === G.cur.n) { $("#kdCo").style.display = "flex"; talk("Now tell me: how many are there in all?"); } }
+    else if (k === "m") { t.classList.toggle("f"); tone(500, 0.06); }
+    else if (k === "chk") { var f = B.querySelectorAll(".kd-cell.f").length, n = G.cur.n; answer(f === n, null, f < n ? "You have " + f + ". We need " + n + ". Add " + (n - f) + " more." : "You have " + f + ". We need " + n + ". Take away " + (f - n) + "."); }
+    else if (k === "f") flip(+v);
+    else if (k === "qo") { Q.pick[Q.i] = +v; B.querySelectorAll(".kd-qo").forEach(function (b, i) { b.classList.toggle("sel", i === +v); }); var nb = $("#kdNext"); if (nb) { nb.disabled = false; nb.style.opacity = 1; } tone(500, 0.06); }
+    else if (k === "qn") { if (Q.pick[Q.i] == null) return; if (Q.i < Q.qs.length - 1) { Q.i++; drawQ(); } else endQuiz(); }
+  }
+  function init() { B = document.querySelector("#kidsBody5"); if (B && !B.__kd) { B.__kd = 1; B.addEventListener("click", onClick); } }
+  if (window.__KDTEST5) window.__KDTEST5({ GAMES: GAMES, ISL: ISL, QP: QP, buildQuiz: buildQuiz });
+  window.openKids5 = function () { init(); window.showScreen("kids5"); vHome(); };
+})();
+</script>
+<style id="adminTopCss">
+@media (max-width: 760px) {
+  #screen-admin .topbar { height: auto; min-height: 56px; flex-wrap: wrap; padding: 8px 12px; gap: 6px 8px; }
+  #screen-admin .topbar > span { display: none; }
+  #screen-admin .topbar-actions { flex-wrap: wrap; width: 100%; margin-left: 0; gap: 6px; justify-content: flex-start; }
+  #screen-admin .topbar-actions > span { display: none; }
+  #screen-admin .topbar-actions .btn { white-space: nowrap; }
+}
+</style>
+<script id="adminJrJs">
+(function () {
+  "use strict";
+  var ON = false;
+  function isAdmin() { try { return typeof adminUser !== "undefined" && !!adminUser; } catch (e) { return false; } }
+  function labels() {
+    document.querySelectorAll('[data-jr="subj"]').forEach(function (b) { if (!b.__t) b.__t = b.textContent; b.textContent = ON ? "Back to admin" : b.__t; });
+    document.querySelectorAll('[data-jr="out"]').forEach(function (b) { b.style.display = ON ? "none" : ""; });
+  }
+  window.openAdminJunior = function () {
+    if (!isAdmin()) { if (typeof showToast === "function") showToast("Admin login required.", "warning"); return; }
+    ON = true; document.body.classList.add("admin-jr"); labels();
+    window.openJunior(true);
+  };
+  window.exitAdminJunior = function () {
+    ON = false; document.body.classList.remove("admin-jr"); labels();
+    showScreen("admin");
+  };
+  window.jrSubjects = function () { if (ON) window.exitAdminJunior(); else showScreen("home"); };
+  window.jrLogout = function () { if (ON) window.exitAdminJunior(); else logout(); };
+})();
 </script>
 <script id="juniorJs">
 (function () {
