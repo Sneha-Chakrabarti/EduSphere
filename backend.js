@@ -1487,6 +1487,333 @@
     lo.parentNode.insertBefore(c, lo);
   });
 
+  // ---------- feedback and queries ----------
+  // Visitors (not logged in) and students can write to the admin. Students see the reply on their home screen.
+  // Visitors are answered on the email or phone they give. The admin sees everything in the "Feedback & Queries" tab.
+  var FB = { mine: [], all: [], loadedAt: 0, filter: 'All', kind: 'All', q: '', editing: null, fresh: {}, pick: { login: 'Question', home: 'Question' } };
+  var FB_KINDS = [['Question', '\u2753 Question'], ['Feedback', '\uD83D\uDCA1 Feedback'], ['Problem', '\u26A0\uFE0F Problem']];
+  var FB_LAST = 'edu_fb_last';
+  var FB_QUICK = [
+    ['Thanks', 'Thank you for your feedback. We have noted it.'],
+    ['Payment', 'Please send your Student ID and the payment UTR number and we will check it today.'],
+    ['Fixed', 'This is fixed now. Please reload the page and try again.']
+  ];
+  function fbWhen(d) {
+    var x = new Date(d);
+    return x.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) + ', ' + x.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  }
+  function fbCss() {
+    if (document.getElementById('fbCss')) return;
+    var s = document.createElement('style'); s.id = 'fbCss';
+    s.textContent =
+      '#screen-login.active .omr-panel{align-self:stretch}' +
+      '.fb-loginbox{background:#fff;border:1px solid var(--border,#e2e8f0);border-radius:20px;box-shadow:var(--shadow-lg);padding:40px;width:380px;max-width:95vw;box-sizing:border-box}@media(max-width:480px){.fb-loginbox{padding:26px 18px}}' +
+      '.fb-box h2{font-size:18px;font-weight:700;margin-bottom:6px}.fb-sub{font-size:12px;color:var(--text-muted);margin:0 0 14px;line-height:1.5}' +
+      '.fb-kinds{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}' +
+      '.fb-chip{border:1px solid var(--border);background:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;color:var(--text-muted);cursor:pointer;font-family:inherit}' +
+      '.fb-chip.on{background:var(--primary-light);border-color:var(--primary);color:var(--primary-dark)}' +
+      '.fb-count{font-size:11px;color:var(--text-muted);text-align:right;margin-top:3px}' +
+      '.fb-msg{font-size:12px;margin-top:10px;line-height:1.5;display:none;border-radius:8px;padding:9px 11px}' +
+      '.fb-msg.good{display:block;background:#dcfce7;border:1px solid #86efac;color:#166534}.fb-msg.bad{display:block;background:#fee2e2;border:1px solid #fca5a5;color:#b91c1c}' +
+      '.fb-home{width:100%;max-width:640px;display:flex;flex-direction:column;gap:18px}' +
+      '.fb-card{background:#fff;border-radius:16px;box-shadow:var(--shadow-lg);padding:24px}' +
+      '.fb-card h2{font-size:18px;font-weight:700;margin-bottom:6px}' +
+      '.fb-item{border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-top:10px;background:#fff}' +
+      '.fb-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px}.fb-date{color:var(--text-muted);font-size:11px}' +
+      '.fb-text{font-size:13px;margin-top:8px;white-space:pre-wrap;word-break:break-word;line-height:1.55}' +
+      '.fb-reply{margin-top:10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px 12px;font-size:13px}' +
+      '.fb-reply b{color:#166534;font-size:12px}.fb-wait{margin-top:8px;font-size:12px;color:var(--text-muted)}' +
+      '.fb-tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:14px}' +
+      '.fb-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}' +
+      '.fb-edit{margin-top:10px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px}' +
+      '.fb-edit textarea{width:100%;box-sizing:border-box}' +
+      '.fb-reach{margin-top:10px;font-size:12px;color:var(--text-muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center}';
+    document.head.appendChild(s);
+  }
+  function fbForm(c, guest) {
+    var kinds = FB_KINDS.map(function (k) {
+      return '<button type="button" class="fb-chip' + (FB.pick[c] === k[0] ? ' on' : '') + '" onclick="fbKind(\'' + c + '\',\'' + k[0] + '\')">' + k[1] + '</button>';
+    }).join('');
+    return '<div class="fb-kinds" id="fbk_' + c + '">' + kinds + '</div>' +
+      (guest
+        ? '<div class="form-group"><label>Your name (optional)</label><input id="fbn_' + c + '" maxlength="80" autocomplete="name"></div>' +
+          '<div class="form-group"><label id="fbcl_' + c + '">Email or phone for the reply</label><input id="fbc_' + c + '" maxlength="120" autocomplete="off" placeholder="name@email.com or 10-digit mobile"></div>'
+        : '') +
+      '<div class="form-group"><label>Your message</label><textarea id="fbm_' + c + '" rows="4" maxlength="1000" placeholder="Write your question, feedback or problem here." oninput="fbCount(\'' + c + '\')"></textarea><div class="fb-count" id="fbt_' + c + '">0 / 1000</div></div>' +
+      '<input id="fbh_' + c + '" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">' +
+      '<button class="btn btn-primary" id="fbs_' + c + '" type="button" style="width:100%;justify-content:center;padding:10px" onclick="fbSend(\'' + c + '\')">Send</button>' +
+      '<div class="fb-msg" id="fbr_' + c + '" role="status"></div>';
+  }
+  window.fbKind = function (c, k) {
+    FB.pick[c] = k;
+    var box = document.getElementById('fbk_' + c);
+    if (box) Array.prototype.forEach.call(box.children, function (b, i) { b.className = 'fb-chip' + (FB_KINDS[i][0] === k ? ' on' : ''); });
+    var l = document.getElementById('fbcl_' + c);
+    if (l) l.textContent = k === 'Feedback' ? 'Email or phone (optional)' : 'Email or phone for the reply';
+  };
+  window.fbCount = function (c) {
+    var m = document.getElementById('fbm_' + c), t = document.getElementById('fbt_' + c);
+    if (m && t) t.textContent = m.value.length + ' / 1000';
+  };
+  window.fbSend = async function (c) {
+    if (ADMIN_MODE) return;
+    var guest = c === 'login';
+    var $ = function (p) { return document.getElementById(p + '_' + c); };
+    var out = $('fbr'), btn = $('fbs');
+    var say = function (m, bad) { out.className = 'fb-msg ' + (bad ? 'bad' : 'good'); out.textContent = m; };
+    if ($('fbh').value) { say('Thank you.'); return; }
+    var kind = FB.pick[c], msg = $('fbm').value.trim();
+    var name = guest ? $('fbn').value.trim() : '', contact = guest ? $('fbc').value.trim() : '';
+    if (msg.length < 5) return say('Please write a little more (at least 5 characters).', true);
+    if (guest && kind !== 'Feedback' && !contact) return say('Please add your email or phone so we can reply.', true);
+    if (contact && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) && contact.replace(/\D/g, '').length < 10) return say('Enter a valid email or a 10-digit phone number.', true);
+    var last = 0; try { last = +localStorage.getItem(FB_LAST) || 0; } catch (e) {}
+    if (Date.now() - last < 20000) return say('Please wait a few seconds before you send another message.', true);
+    if (!guest && !(currentUser && currentUser.uid)) return say('Please log in again to send a message.', true);
+    btn.disabled = true; btn.textContent = 'Sending...';
+    var r;
+    try { r = await sb.from('feedback').insert({ kind: kind, message: msg, name: name || null, contact: contact || null }); }
+    catch (e) { r = { error: { message: 'network' } }; }
+    btn.disabled = false; btn.textContent = 'Send';
+    if (r.error) {
+      var em = String(r.error.message || '');
+      if (/too many/i.test(em)) return say(em, true);
+      if (/schema cache|does not exist|PGRST205|42P01/i.test(em + ' ' + (r.error.code || ''))) return say('This form is not switched on yet. Please email edusphere.admin@gmail.com.', true);
+      return say('Could not send. Check your internet and try again.', true);
+    }
+    try { localStorage.setItem(FB_LAST, String(Date.now())); } catch (e) {}
+    $('fbm').value = ''; fbCount(c);
+    say(guest ? (contact ? 'Thank you. We will reply on ' + contact + '.' : 'Thank you for your feedback.') : 'Thank you. Our reply will appear below under Your messages.');
+    if (!guest) { await fbLoadMine(); fbRenderMine(); }
+  };
+
+  // student side: own messages and replies
+  async function fbLoadMine() {
+    if (!currentUser || !currentUser.uid) { FB.mine = []; return; }
+    try {
+      var r = await sb.from('feedback').select('*').eq('user_id', currentUser.uid).order('created_at', { ascending: false }).limit(30);
+      if (!r.error) FB.mine = r.data || [];
+    } catch (e) {}
+  }
+  function fbStatusBadge(s) { return s === 'Replied' ? '<span class="badge badge-green">Replied</span>' : s === 'Closed' ? '<span class="badge badge-gray">Closed</span>' : '<span class="badge badge-orange">Waiting</span>'; }
+  function fbKindLabel(k) { var f = FB_KINDS.filter(function (x) { return x[0] === k; })[0]; return f ? f[1] : escH(k); }
+  function fbRenderMine() {
+    var box = document.getElementById('fbMine'); if (!box) return;
+    if (!FB.mine.length) { box.innerHTML = ''; return; }
+    var unread = FB.mine.filter(function (x) { return x.reply && !x.reply_seen; });
+    unread.forEach(function (x) { FB.fresh[x.id] = 1; });
+    box.innerHTML = '<div class="fb-card"><h2>Your messages</h2>' + FB.mine.map(function (x) {
+      return '<div class="fb-item"><div class="fb-top"><strong>' + fbKindLabel(x.kind) + '</strong><span class="fb-date">' + fbWhen(x.created_at) + '</span>' + fbStatusBadge(x.status) + '</div>' +
+        '<div class="fb-text">' + escH(x.message) + '</div>' +
+        (x.reply
+          ? '<div class="fb-reply"><b>Reply from YourEduSphere</b> <span class="fb-date">' + fbWhen(x.replied_at || x.created_at) + '</span>' + (FB.fresh[x.id] ? ' <span class="badge badge-red">New</span>' : '') + '<div class="fb-text" style="margin-top:6px">' + escH(x.reply) + '</div></div>'
+          : (x.status === 'Closed' ? '' : '<div class="fb-wait">Waiting for a reply. It will show here.</div>')) +
+        '</div>';
+    }).join('') + '</div>';
+    if (unread.length) {
+      showToast('You have ' + unread.length + ' new repl' + (unread.length > 1 ? 'ies' : 'y') + ' under Your messages.', 'success');
+      try { sb.rpc('feedback_mark_seen').then(function () {}, function () {}); } catch (e) {}
+      unread.forEach(function (x) { x.reply_seen = true; });
+    }
+  }
+  async function fbHomeEnter() { await fbLoadMine(); fbRenderMine(); }
+
+  function mountFeedback() {
+    if (ADMIN_MODE) return;
+    fbCss();
+    var lb = document.querySelector('#screen-login .login-box');
+    if (lb && !document.getElementById('fbLoginBox')) {
+      lb.style.marginBottom = '20px';
+      var b = document.createElement('div'); b.className = 'fb-box fb-loginbox'; b.id = 'fbLoginBox'; b.style.cssText = 'margin:0 auto 60px';
+      b.innerHTML = '<h2>\uD83D\uDCAC Feedback or question</h2><p class="fb-sub">Have a question or a suggestion? Write to us. You do not need to log in. We reply on the email or phone you give.</p>' + fbForm('login', true);
+      lb.parentNode.insertBefore(b, lb.nextSibling);
+    }
+    var hw = document.querySelector('#screen-home .hub-wrap');
+    if (hw && !document.getElementById('fbHome')) {
+      var h = document.createElement('div'); h.className = 'fb-home'; h.id = 'fbHome';
+      h.innerHTML = '<div class="fb-card fb-box"><h2>\uD83D\uDCAC Feedback or question</h2><p class="fb-sub">Write to us here. Our reply will show under Your messages.</p>' + fbForm('home', false) + '</div><div id="fbMine"></div>';
+      hw.appendChild(h);
+    }
+  }
+
+  // admin side
+  function fbAcc(x) { return x.student_id ? (accounts.filter(function (a) { return a.id === x.student_id; })[0] || null) : null; }
+  function fbReach(x) {
+    var acc = fbAcc(x), c = x.contact || '', email = '', phone = '';
+    if (/@/.test(c)) email = c; else if (c.replace(/\D/g, '').length >= 10) phone = c.replace(/\D/g, '').slice(-10);
+    if (acc) { if (!email) email = acc.email || ''; if (!phone && acc.mobile) phone = String(acc.mobile).replace(/\D/g, '').slice(-10); }
+    return { email: email, phone: phone };
+  }
+  window.fbReachGo = function (id, how) {
+    var x = FB.all.filter(function (r) { return r.id === id; })[0]; if (!x || !x.reply) return;
+    var t = fbReach(x), who = x.name || (fbAcc(x) || {}).name || '';
+    var body = 'Hello' + (who ? ' ' + who : '') + ',\n\n' + x.reply + '\n\nYourEduSphere';
+    if (how === 'mail' && t.email) window.open('mailto:' + t.email + '?subject=' + encodeURIComponent('Re: your ' + String(x.kind).toLowerCase() + ' on YourEduSphere') + '&body=' + encodeURIComponent(body), '_blank');
+    else if (how === 'wa' && t.phone) window.open('https://wa.me/91' + t.phone + '?text=' + encodeURIComponent(body), '_blank');
+    else if (how === 'copy') {
+      var done = function () { showToast('Reply copied.', 'success'); };
+      var fallback = function () { var a = document.createElement('textarea'); a.value = x.reply; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); done(); } catch (e) { showToast('Could not copy.', 'error'); } a.remove(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(x.reply).then(done, fallback); else fallback();
+    }
+  };
+  function fbCard(x) {
+    var guest = !x.user_id && !x.student_id, acc = fbAcc(x), t = fbReach(x);
+    var who = guest
+      ? '<strong>' + escH(x.name || 'Visitor') + '</strong> <span class="badge badge-gray">Not logged in</span>'
+      : '<strong>' + escH(x.name || (acc && acc.name) || 'Student') + '</strong> <code>' + escH(x.student_id || '') + '</code>';
+    var reach = [];
+    if (t.email) reach.push('\u2709\uFE0F ' + escH(t.email));
+    if (t.phone) reach.push('\uD83D\uDCDE ' + escH(t.phone));
+    var badge = x.status === 'New' ? '<span class="badge badge-orange">New</span>' : x.status === 'Replied' ? '<span class="badge badge-green">Replied</span>' : '<span class="badge badge-gray">Closed</span>';
+    var h = '<div class="fb-item" id="fbi_' + x.id + '"><div class="fb-top"><strong>' + fbKindLabel(x.kind) + '</strong>' + badge + '<span class="fb-date">' + fbWhen(x.created_at) + '</span></div>' +
+      '<div style="font-size:13px;margin-top:6px">' + who + (reach.length ? ' &nbsp; <span style="font-size:12px;color:var(--text-muted)">' + reach.join(' &nbsp; ') + '</span>' : (guest ? ' &nbsp; <span style="font-size:12px;color:var(--text-muted)">No contact given</span>' : '')) + '</div>' +
+      '<div class="fb-text">' + escH(x.message) + '</div>';
+    if (x.reply) h += '<div class="fb-reply"><b>Your reply</b> <span class="fb-date">' + fbWhen(x.replied_at || x.created_at) + (x.replied_by ? ' by ' + escH(x.replied_by) : '') + '</span>' + (x.user_id ? ' <span class="fb-date">' + (x.reply_seen ? '\u2022 seen by student' : '\u2022 not seen yet') + '</span>' : '') + '<div class="fb-text" style="margin-top:6px">' + escH(x.reply) + '</div></div>';
+    if (FB.editing === x.id) {
+      h += '<div class="fb-edit"><div class="fb-reach" style="margin:0 0 8px">' + FB_QUICK.map(function (q, i) { return '<button type="button" class="fb-chip" onclick="fbQuick(' + i + ')">' + q[0] + '</button>'; }).join('') + '</div>' +
+        '<textarea id="fbre" rows="4" maxlength="2000" placeholder="Write your reply">' + escH(x.reply || '') + '</textarea>' +
+        '<div class="fb-acts"><button class="btn btn-primary btn-sm" onclick="fbSaveReply(\'' + x.id + '\')">Send reply</button><button class="btn btn-secondary btn-sm" onclick="fbEdit(null)">Cancel</button></div>' +
+        '<div style="font-size:11px;color:var(--text-muted);margin-top:6px">' + (x.user_id ? 'The student will see this on the home screen.' : 'This visitor is not logged in. After you save, send it by email or WhatsApp with the buttons shown.') + '</div></div>';
+    } else {
+      h += '<div class="fb-acts"><button class="btn btn-primary btn-sm" onclick="fbEdit(\'' + x.id + '\')">' + (x.reply ? 'Edit reply' : 'Reply') + '</button>' +
+        '<button class="btn btn-secondary btn-sm" onclick="fbStatus(\'' + x.id + '\')">' + (x.status === 'Closed' ? 'Reopen' : 'Mark closed') + '</button>' +
+        '<button class="btn btn-secondary btn-sm" style="color:var(--danger)" onclick="fbDelete(\'' + x.id + '\')">Delete</button></div>';
+      if (x.reply && (t.email || t.phone)) {
+        h += '<div class="fb-reach">Also send the reply by: ' + (t.email ? '<button class="btn btn-secondary btn-sm" onclick="fbReachGo(\'' + x.id + '\',\'mail\')">\u2709\uFE0F Email</button>' : '') +
+          (t.phone ? '<button class="btn btn-secondary btn-sm" onclick="fbReachGo(\'' + x.id + '\',\'wa\')">WhatsApp</button>' : '') +
+          '<button class="btn btn-secondary btn-sm" onclick="fbReachGo(\'' + x.id + '\',\'copy\')">Copy</button></div>';
+      }
+    }
+    return h + '</div>';
+  }
+  function fbCounts() {
+    var n = { All: FB.all.length, New: 0, Replied: 0, Closed: 0 };
+    FB.all.forEach(function (x) { n[x.status] = (n[x.status] || 0) + 1; });
+    return n;
+  }
+  function fbBadge() {
+    var b = document.getElementById('fbBadge'); if (!b) return;
+    var k = fbCounts().New; b.textContent = k; b.style.display = k ? 'inline-flex' : 'none';
+  }
+  function fbRenderList() {
+    var box = document.getElementById('fbList'); if (!box) return;
+    var q = FB.q.toLowerCase();
+    var rows = FB.all.filter(function (x) {
+      if (FB.filter !== 'All' && x.status !== FB.filter) return false;
+      if (FB.kind !== 'All' && x.kind !== FB.kind) return false;
+      if (q && (x.message + ' ' + (x.name || '') + ' ' + (x.student_id || '') + ' ' + (x.contact || '') + ' ' + (x.reply || '')).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    box.innerHTML = rows.length ? rows.map(fbCard).join('') : '<div style="text-align:center;color:var(--text-muted);padding:30px 0;font-size:13px">' + (FB.all.length ? 'Nothing matches this filter.' : 'No messages yet.') + '</div>';
+    var n = fbCounts();
+    ['All', 'New', 'Replied', 'Closed'].forEach(function (s) {
+      var c = document.getElementById('fbf_' + s); if (c) { c.className = 'fb-chip' + (FB.filter === s ? ' on' : ''); c.textContent = s + ' (' + n[s] + ')'; }
+    });
+    fbBadge();
+  }
+  function fbRenderShell() {
+    var box = document.getElementById('admin-feedback'); if (!box) return;
+    box.innerHTML = '<div class="page-header"><h1>Feedback &amp; Queries</h1><p>Messages from visitors and students. Reply here. Students see the reply on their home screen.</p></div>' +
+      '<div class="fb-tabs">' + ['All', 'New', 'Replied', 'Closed'].map(function (s) { return '<button type="button" class="fb-chip" id="fbf_' + s + '" onclick="fbFilter(\'' + s + '\')">' + s + '</button>'; }).join('') +
+      '<select id="fbkind" onchange="fbKindFilter(this.value)" style="width:auto;padding:6px 10px;font-size:12px"><option value="All">All types</option><option>Question</option><option>Feedback</option><option>Problem</option></select>' +
+      '<input id="fbq" placeholder="Search messages" oninput="fbSearch(this.value)" style="width:180px;padding:6px 10px;font-size:12px">' +
+      '<button type="button" class="btn btn-secondary btn-sm" onclick="fbAdminReload(true)">Refresh</button></div><div id="fbList"></div>';
+    document.getElementById('fbkind').value = FB.kind; document.getElementById('fbq').value = FB.q;
+    fbRenderList();
+  }
+  window.fbFilter = function (s) { FB.filter = s; fbRenderList(); };
+  window.fbKindFilter = function (k) { FB.kind = k; fbRenderList(); };
+  window.fbSearch = function (v) { FB.q = v || ''; fbRenderList(); };
+  window.fbEdit = function (id) { FB.editing = id; fbRenderList(); if (id) { var t = document.getElementById('fbre'); if (t) t.focus(); } };
+  window.fbQuick = function (i) { var t = document.getElementById('fbre'); if (t) { t.value = (t.value ? t.value + '\n' : '') + FB_QUICK[i][1]; t.focus(); } };
+  window.fbSaveReply = async function (id) {
+    var t = document.getElementById('fbre'); if (!t) return;
+    var txt = t.value.trim();
+    if (!txt) return showToast('Write a reply first.', 'warning');
+    var r = await sb.rpc('feedback_reply', { p_id: id, p_reply: txt });
+    if (r.error) return showToast('Could not save the reply: ' + (r.error.message || 'try again'), 'error');
+    var x = FB.all.filter(function (y) { return y.id === id; })[0];
+    if (x) { x.reply = txt; x.status = 'Replied'; x.replied_at = new Date().toISOString(); x.replied_by = adminUser ? adminUser.id : null; x.reply_seen = false; }
+    FB.editing = null; fbRenderList();
+    try { logEvent(adminUser.id, 'FEEDBACK_REPLY', 'admin_panel', 'OK'); } catch (e) {}
+    showToast(x && x.user_id ? 'Reply sent. The student will see it on the home screen.' : 'Reply saved. Send it with the Email or WhatsApp button.', 'success');
+  };
+  window.fbStatus = async function (id) {
+    var x = FB.all.filter(function (y) { return y.id === id; })[0]; if (!x) return;
+    var ns = x.status === 'Closed' ? (x.reply ? 'Replied' : 'New') : 'Closed';
+    var r = await sb.from('feedback').update({ status: ns }).eq('id', id);
+    if (r.error) return showToast('Could not update: ' + (r.error.message || 'try again'), 'error');
+    x.status = ns; fbRenderList();
+  };
+  window.fbDelete = async function (id) {
+    if (!window.confirm('Delete this message for good?')) return;
+    var r = await sb.from('feedback').delete().eq('id', id);
+    if (r.error) return showToast('Could not delete: ' + (r.error.message || 'try again'), 'error');
+    FB.all = FB.all.filter(function (y) { return y.id !== id; }); if (FB.editing === id) FB.editing = null; fbRenderList();
+  };
+  async function fbLoadAll() {
+    try {
+      var r = await sb.from('feedback').select('*').order('created_at', { ascending: false }).limit(500);
+      if (!r.error) { FB.all = r.data || []; FB.loadedAt = Date.now(); FB.err = ''; }
+      else FB.err = String(r.error.message || 'error');
+    } catch (e) { FB.err = 'network'; }
+  }
+  function fbTabOpen() { var b = document.getElementById('admin-feedback'); return !!(b && b.style.display === 'block'); }
+  window.fbAdminReload = async function (force) {
+    if (!adminUser) return;
+    if (!force && Date.now() - FB.loadedAt < 15000) return;
+    await fbLoadAll();
+    if (FB.err && /schema cache|does not exist|PGRST205|42P01/i.test(FB.err)) {
+      var b = document.getElementById('admin-feedback');
+      if (b && fbTabOpen()) b.innerHTML = '<div class="page-header"><h1>Feedback &amp; Queries</h1></div><div class="card card-p">The feedback table is not set up yet. Run <code>feedback.sql</code> once in the Supabase SQL editor, then press Refresh.<br><br><button class="btn btn-secondary btn-sm" onclick="fbAdminReload(true).then(fbRenderShell)">Refresh</button></div>';
+      return;
+    }
+    if (fbTabOpen()) { if (FB.editing) { fbBadge(); } else if (document.getElementById('fbList')) fbRenderList(); else fbRenderShell(); } else fbBadge();
+  };
+  function ensureFeedbackTab() {
+    var nav = document.querySelector('#screen-admin .sidebar-nav');
+    var ref = document.getElementById('admin-payments');
+    if (!nav || !ref) return;
+    if (!document.getElementById('admin-feedback')) {
+      fbCss();
+      var d = document.createElement('div');
+      d.id = 'admin-feedback'; d.className = 'admin-tab-content'; d.style.display = 'none';
+      ref.parentNode.insertBefore(d, ref.parentNode.firstChild);
+    }
+    if (!document.getElementById('navFeedback')) {
+      var a = document.createElement('a');
+      a.id = 'navFeedback'; a.innerHTML = '\uD83D\uDCAC&nbsp; Feedback &amp; Queries <span class="badge badge-red" id="fbBadge" style="display:none;margin-left:6px">0</span>';
+      a.onclick = function () { switchAdminTab('feedback', a); };
+      var ref2 = document.getElementById('navLibrary') || document.getElementById('navApprovals');
+      nav.insertBefore(a, ref2 ? ref2.nextSibling : nav.firstChild);
+      fbBadge();
+    }
+  }
+  var _swFb = switchAdminTab;
+  switchAdminTab = function (tab, el) {
+    if (adminUser) ensureFeedbackTab();
+    _swFb(tab, el);
+    if (!adminUser) return;
+    if (tab === 'feedback') { if (!FB.err) fbRenderShell(); fbAdminReload(true).then(function () { if (!FB.err && document.getElementById('fbList') == null && fbTabOpen()) fbRenderShell(); }); }
+    else fbAdminReload(false);
+  };
+  var _refFb = refreshAdmin;
+  refreshAdmin = function () { _refFb(); if (adminUser) { ensureFeedbackTab(); fbAdminReload(false); } };
+  setInterval(function () {
+    if (ADMIN_MODE && adminUser) fbAdminReload(true);
+    else if (!ADMIN_MODE && currentUser && currentUser.uid && typeof currentScreen !== 'undefined' && currentScreen === 'home') fbHomeEnter();
+  }, 60000);
+  var _showFb = showScreen;
+  showScreen = function (id) {
+    _showFb(id);
+    if (ADMIN_MODE) return;
+    if (id === 'home' && currentUser && currentUser.uid) fbHomeEnter();
+    if (id === 'login') { var r = document.getElementById('fbr_login'); if (r) { r.className = 'fb-msg'; r.textContent = ''; } }
+  };
+  var _logoutFb = logout;
+  logout = async function () { FB.mine = []; FB.fresh = {}; var m = document.getElementById('fbMine'); if (m) m.innerHTML = ''; await _logoutFb(); };
+  mountFeedback();
+
   // ---------- admin page: only the admin form is shown ----------
   function mountAdminLogin() {
     var box = document.querySelector('#screen-login .login-box');
